@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+% Source: weak_tables_a4/heldout_lift/heldout_lift_concepts.csv + heldout_lift_summary.csv (Oracle proxy); c5_concepts.csv.
+\caption{Held-out validation of the top five concepts (DistilRoBERTa, Oracle proxy, 15 seeds). Test-set lift uses slice thresholds fixed on the pool. Parentheses in the lift column give the number of seeds with lift $>1$. The right column lists the two concepts most often in the top five, with seed counts and mean held-out lift.}
+\label{tab:concepts_heldout}
+\begin{tabular}{@{}llp{0.62\textwidth}@{}}
+\toprule
+Dataset & Held-out lift & Most frequent top concepts \\ \midrule
+ADE & 1.39$\times$ (14/15) & Hypersensitivity reactions to medications (14; 1.28$\times$); Neurologic disturbances post-medication changes (10; 1.56$\times$) \\
+Amazon & 1.46$\times$ (14/15) & Differing user experiences lead to mixed reviews (15; 1.67$\times$); Frustration due to unclear instructions (12; 0.85$\times$) \\
+IMDB & 0.99$\times$ (8/15) & Rehashed themes (13; 1.37$\times$); Weak narratives (10; 0.74$\times$) \\
+AG News & 1.54$\times$ (15/15) & Global terrorism concerns (13; 1.39$\times$); Aid economic implications (12; 1.98$\times$) \\
+Tweet Eval & 0.91$\times$ (3/15) & Expressions of Frustration (15; 0.70$\times$); Frustration over Issues (15; 0.65$\times$) \\
+Civil Comments & 2.94$\times$ (15/15) & Name-calling and personal attacks (15; 3.98$\times$); Sarcasm and aggressive rhetoric (15; 3.57$\times$) \\
+\bottomrule
+\end{tabular}
+\end{table*}

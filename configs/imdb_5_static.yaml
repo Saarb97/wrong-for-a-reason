@@ -1,0 +1,54 @@
+data:
+  csv_path: IGNORE_IF_OFFICIAL_USED.csv
+  text_col: text
+  label_col: label
+model:
+  name: distilbert/distilroberta-base
+  adapter: hf_bert
+  freeze_encoder: false
+  max_len: 512
+  batch_size: 32
+  epochs: 12
+  lr: 2.0e-05
+  early_patience: 4
+pipe:
+  do_clean: true
+  do_cluster_pipeline: true
+  embeddings_parquet: clusters/full_embeddings.parquet
+  diagnostics_json: clusters/cluster_diagnostics.json
+  embed_recompute: false
+  max_workers: 50
+  max_requests_per_minute: 3000
+  time_window: 62
+  umap:
+    enabled: true
+    n_components: 30
+    n_neighbors: 30
+    min_dist: 0.1
+    metric: cosine
+    random_state: 42
+  kmeans:
+    k_list:
+    - 1
+    n_init: 10
+    random_state: 42
+  single_cluster_ablation: true
+  static_llm_features_path: static_llm_features/imdb_llm_features.csv
+  llm_instruction: |
+    Analyze this collection of IMDb movie reviews to identify exactly five main recurring themes.
+    These themes should capture common aspects that reviewers evaluate—such as story,
+    acting performances, visual style, pacing, or emotional impact—reflecting patterns in evaluative language and viewpoints.
+    Include both explicit sentiments and nuanced cues embedded in the descriptions of the films.
+    After identifying the five main themes, expand on each theme by identifying exactly five specific and coherent subthemes
+    that provide more detail and depth. Ensure each theme is accompanied by precisely five subthemes, with no overlaps or omissions.
+    Do not skip or summarize steps, and ensure the output strictly adheres to the required structure.
+  openai_model: gpt-4o-mini
+exp:
+  seed: 46
+  out_dir: runs/imdb_5_static
+  official_train_path: data/imdb_train.csv
+  official_test_path: data/imdb_test.csv
+  train_n: 2000
+  val_n: 1000
+  reuse_saved_splits: true
+  do_augmentation: true

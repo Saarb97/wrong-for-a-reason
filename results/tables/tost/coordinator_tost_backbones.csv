@@ -1,0 +1,25 @@
+variant,method,dataset,n,d_bar,ci90_lo,ci90_hi,tost_d1,paired_p
+modernbert,H_bound,ADE,15,1.179,-0.227,2.585,0.0163,0.1619
+modernbert,S_bound,ADE,15,0.696,-0.661,2.052,0.04495,0.3816
+modernbert,H_bound,AG News,15,0.056,-0.182,0.294,0.0,0.6837
+modernbert,S_bound,AG News,15,-0.204,-0.421,0.014,0.0,0.1219
+modernbert,H_bound,Amazon,15,0.243,-0.036,0.523,0.0,0.1468
+modernbert,S_bound,Amazon,15,0.176,-0.096,0.448,0.0,0.2737
+modernbert,H_bound,Civil Comments,15,0.135,-0.141,0.411,0.0,0.4023
+modernbert,S_bound,Civil Comments,15,-0.764,-1.405,-0.123,0.00026,0.0545
+modernbert,H_bound,IMDB,15,-0.117,-0.458,0.224,5e-05,0.5552
+modernbert,S_bound,IMDB,15,-0.847,-1.326,-0.368,1e-05,0.0076
+modernbert,H_bound,Tweet Eval,15,-0.421,-1.536,0.693,0.04137,0.5165
+modernbert,S_bound,Tweet Eval,15,-0.559,-1.699,0.581,0.03039,0.4025
+qwen3_1.7b_lora,H_bound,ADE,15,-0.536,-1.221,0.149,0.00145,0.1899
+qwen3_1.7b_lora,S_bound,ADE,15,-1.392,-2.112,-0.671,4e-05,0.0043
+qwen3_1.7b_lora,H_bound,AG News,15,-0.025,-0.394,0.345,0.00024,0.9085
+qwen3_1.7b_lora,S_bound,AG News,15,-0.523,-0.901,-0.145,1e-05,0.0288
+qwen3_1.7b_lora,H_bound,Amazon,15,-0.841,-1.316,-0.366,1e-05,0.0075
+qwen3_1.7b_lora,S_bound,Amazon,15,-0.849,-1.184,-0.513,0.0,0.0005
+qwen3_1.7b_lora,H_bound,Civil Comments,15,0.537,-0.005,1.079,0.0002,0.1032
+qwen3_1.7b_lora,S_bound,Civil Comments,15,-0.029,-0.643,0.585,0.01053,0.9353
+qwen3_1.7b_lora,H_bound,IMDB,15,-0.845,-1.49,-0.2,0.00018,0.0368
+qwen3_1.7b_lora,S_bound,IMDB,15,-1.118,-1.477,-0.759,0.0,0.0001
+qwen3_1.7b_lora,H_bound,Tweet Eval,15,0.675,-1.06,2.411,0.11112,0.5042
+qwen3_1.7b_lora,S_bound,Tweet Eval,15,0.542,-0.426,1.51,0.01402,0.3408

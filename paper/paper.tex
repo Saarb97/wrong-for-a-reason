@@ -1,0 +1,1420 @@
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[sigconf, anonymous, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart}.
+%%
+%% Camera-ready copy of ../main.tex (submission version, frozen). Build via cr.tex / extended.tex.
+\documentclass[sigconf]{acmart}
+
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{cc}
+\setcctype{by}
+\copyrightyear{2027}
+\acmYear{2027}
+\acmDOI{10.1145/3862868.3871362}
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[KDD '27]{Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1}{August 01--05, 2027}{San Jose, CA, USA}
+\acmBooktitle{Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27), August 01--05, 2027, San Jose, CA, USA}
+\acmISBN{979-8-4007-3134-1/2027/08}
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event.
+%%\acmSubmissionID{123-A56-BU3}
+
+%% User packages
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\graphicspath{{../}{./}}  % ../ = local layout (figures in kdd_paper/figures); ./ = Overleaf repo (figures/ next to paper.tex)
+
+%% Two builds from one source: cr.tex (\extendedfalse, 9+3 pages) and extended.tex (\extendedtrue, full appendix).
+%% \extref{label}: an appendix item that only the extended version contains.
+\ifextended
+  \newcommand{\extref}[1]{Appendix~\ref{#1}}
+  \newcommand{\extrefs}[2]{Appendices~\ref{#1} and~\ref{#2}}
+  \newcommand{\exttab}[1]{Table~\ref{#1}}
+  \newcommand{\extnote}{}
+\else
+  %% build/extended-labels.tex holds the extended build's \newlabel lines with an "ext-" prefix
+  %% (written by check_pages.py after the extended build). \ref* = no link: the target is in the other PDF.
+  \makeatletter
+  \InputIfFileExists{build/extended-labels.tex}{}{\PackageWarningNoLine{paper}{build/extended-labels.tex missing: build extended.tex first (check_pages.py)}}
+  \makeatother
+  \newcommand{\extref}[1]{App.~\ref*{ext-#1} of~\citep{extended_version}}
+  \newcommand{\extrefs}[2]{Apps.~\ref*{ext-#1} and~\ref*{ext-#2} of~\citep{extended_version}}
+  \newcommand{\exttab}[1]{Table~\ref*{ext-#1} of~\citep{extended_version}}
+  \newcommand{\extnote}{ An extended version with the full appendix is available~\citep{extended_version}.}
+\fi
+\raggedbottom
+
+% Permissive float parameters to avoid empty pages and float stacking
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.15}
+\renewcommand{\floatpagefraction}{.66}
+\renewcommand{\dbltopfraction}{.66}
+\renewcommand{\dblfloatpagefraction}{.66}
+\setcounter{topnumber}{9}
+\setcounter{bottomnumber}{9}
+\setcounter{totalnumber}{20}
+\setcounter{dbltopnumber}{9}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{2pt}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+%\sloppy
+
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+%\title{Beyond Uncertainty: Diagnosing Semantically Coherent Error Regions in Text Classifiers}
+\title{Wrong for a Reason: Semantic Attribution of Systematic Errors in Text Classifiers}
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+\author{Saar Buium}
+\affiliation{%
+  \institution{Ben Gurion University of the Negev}
+  \city{Beer Sheva}
+  \country{Israel}}
+\email{saarbu@post.bgu.ac.il}
+
+\author{Lior Rokach}
+\affiliation{%
+  \institution{Ben Gurion University of the Negev}
+  \city{Beer Sheva}
+  \country{Israel}}
+\email{liorrk@post.bgu.ac.il}
+
+\author{Bracha Shapira}
+\affiliation{%
+  \institution{Ben Gurion University of the Negev}
+  \city{Beer Sheva}
+  \country{Israel}}
+\email{bshapira@bgu.ac.il}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list of authors' names for this purpose.
+\renewcommand{\shortauthors}{Buium et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Text classifiers make systematic errors, but understanding the patterns underlying these failures remains difficult. Uncertainty-based methods such as Least Confidence identify individual error-prone samples but do not explain the underlying failure patterns; 
+error-discovery methods provide such explanations but do not quantify which semantic features drive failures or rank their relative importance.
+Across six binary and multiclass text-classification datasets spanning biomedical, sentiment, news, toxicity, and social-media domains, and across multiple model architectures, we find that errors cluster non-randomly around interpretable semantic features.
+We implement a diagnostic pipeline using a proxy model and SHAP attribution to map model errors to specific semantic features. Experiments demonstrate that targeting these features achieves accuracy comparable to uncertainty sampling by addressing a statistically distinct set of failure modes.
+We observe a consistent "Hardness Trap": naive difficulty-based selection degrades performance across all six datasets, while semantic selection avoids this when confidently-wrong outliers are penalized.
+In a weakly supervised deployment setting, disagreement between the classifier and a large language model (LLM) replaces the ground-truth error indicator as the proxy target. In this setting, hybrid semantic and uncertainty selection shows no significant accuracy difference from Least Confidence on any of the six datasets.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10010147.10010178.10010179</concept_id>
+  <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257.10010258.10010259.10010263</concept_id>
+  <concept_desc>Computing methodologies~Supervised learning by classification</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257.10010321.10010333</concept_id>
+  <concept_desc>Computing methodologies~Ensemble methods</concept_desc>
+  <concept_significance>100</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Computing methodologies~Supervised learning by classification}
+\ccsdesc[100]{Computing methodologies~Ensemble methods}
+
+\keywords{error analysis, semantic slices, SHAP, targeted data selection, text classification, interpretability}
+
+\maketitle
+
+\section{Introduction}
+
+Modern Natural Language Understanding (NLU) models achieve strong performance on commonly-used leaderboards, yet these aggregate scores often mask systematic reliability issues \citep{d2022underspecification}.
+Model errors are rarely random; they concentrate around specific semantic or structural properties \citep{Azimuth2022, eyuboglu2022domino}.
+For instance, a sentiment classifier may consistently fail on reviews containing ``qualified praise within criticism'' (e.g., ``I thought this was a disgrace... but funny enough to make it worth watching''), a systematic blind spot rather than random noise.
+
+In practice, a common heuristic for selecting data is uncertainty sampling \citep{settles2009active}, which selects examples where the model is least confident.
+However, uncertainty scores indicate only \textit{that} a model is uncertain, not \textit{why}. These methods conflate aleatoric noise (inherent label ambiguity) with epistemic gaps (learnable patterns), causing selection to target both unlearnable outliers and solvable failures indiscriminately \citep{H_llermeier_2021}.
+
+This paper investigates whether model errors carry interpretable semantic structure that enables practitioners to understand failure patterns and prioritize remediation efforts.
+Prior work quantifies example difficulty through instance hardness \citep{smith2014instance} and training dynamics \citep{swayamdipta2020}, but these metrics measure how hard an example is without explaining what makes it hard.
+We ask whether the semantic component of errors can be isolated from irreducible noise and made actionable for targeted remediation.
+
+To address this, we develop a diagnostic pipeline using surrogate attribution to identify semantic error types in text classifiers.\footnote{Our codebase and pre-computed features are available at \url{https://anonymous.4open.science/r/anon_paper_repo-37B4/}.\extnote} 
+We train a proxy model to predict classifier errors from interpretable semantic features, then use SHapley Additive exPlanations  \citep{Lundberg2017} (SHAP) to produce ranked, per-feature explanations. 
+Unlike slice-discovery methods that provide binary membership (sample X belongs to error group Y), our approach quantifies how much each semantic concept contributes to failures.
+We validate the identified error regions through targeted data acquisition: we add samples sharing highly attributed features and measure whether classifier accuracy improves.
+Our primary analysis uses an \textit{Oracle} setting, in which the proxy target is the ground-truth classifier-error indicator.
+We then evaluate a deployable weak-supervision setting, in which classifier--Large Language Model (LLM) disagreement replaces this target while the proxy retains the same semantic and surface-level feature inputs.
+
+We evaluate this framework across six binary and multiclass text classification datasets spanning biomedical, sentiment, news, toxicity,
+and social-media domains, and across multiple model architectures, including ModernBERT \citep{warner2024modernbert} and
+Qwen3 \citep{yang2025qwen3}. Our core contributions are:
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Semantic Error Clustering.} Model errors cluster non-randomly in the most error-predictive semantic features on 5 of 6 datasets (one-sided t-test, $p < 0.001$, lift 1.46--2.95$\times$ compared to a random baseline), corresponding to interpretable failure modes.
+    \item \textbf{Complementarity of Error Types.} Adding training samples selected by semantic targeting versus uncertainty sampling yields comparable test accuracy after retraining (mean differences within 1 percentage point on 5 of 6 datasets, Table~\ref{tab:tost_ci}) but fix largely different errors (Jaccard $= 0.56$). A hybrid strategy combining both signals achieves non-statistical difference from Least confidence (LC) on 5 of 6 datasets while preserving semantic interpretability.
+    \item \textbf{Practical Deployment via Weak Supervision.} Classifier--LLM disagreement replaces the ground-truth error indicator as the weakly supervised proxy target. Without gold labels for the evaluation pool, the hybrid strategy shows no significant difference from LC on any of the six datasets. The hybrid strategy is equivalent to LC within 1 pp on five of the six datasets (Table~\ref{tab:weak_compact}).
+\end{itemize}
+
+We also observe a consistent negative result: selecting examples based on statistical difficulty (High Loss or Confident Errors) for remediation frequently degrades performance compared to random baselines across all six datasets.
+While difficulty-based selection is often effective for general representation learning, these benefits do not transfer to the failure remediation regime in our setting.
+We term this the \textit{Hardness Trap}: in the context of correcting converged models, statistical hardness becomes an unreliable proxy for informational value. This motivates the Boundary-Aware design of the Semantic Selection.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/arch2.pdf}
+    \caption{The Retrospective Diagnostic Pipeline. We extract latent semantic features  and surface-level linguistic metrics to train a Proxy Model. A True Negative (correctly predicted failures) Filter isolates systematic structural failures from random noise. The resulting Out-of-Fold (OOF) SHAP values guide remediation strategies.}
+    \Description{A flowchart showing the diagnostic pipeline from data through feature extraction, proxy model training, SHAP analysis, and remediation protocols.}
+    \label{fig:architecture}
+\end{figure*}
+
+
+\section{Related Work}
+\label{sec:related_work}
+
+Our work connects three areas: systematic error discovery, data hardness characterization, and active learning. We review each below.
+
+\subsection{Systematic Failure Discovery}
+Standard evaluation metrics (accuracy, F1) often mask coherent failure regions in NLU models. Diagnostic frameworks like Azimuth \citep{Azimuth2022} and Domino \citep{eyuboglu2022domino} surface these regions by partitioning data into error cohorts, while InfEmbed \citep{Wang2023} clusters influence embeddings to group samples that fail for similar reasons. CheckList \citep{ribeiro2020accuracy} takes a complementary approach, testing model behavior against manually designed linguistic templates to expose systematic gaps. These methods identify \textit{where} errors concentrate but do not validate whether those regions contain learnable patterns or irreducible noise.
+
+Recent work extends slice discovery toward explanation. LADDER \citep{Ladder2024} uses LLMs to generate bias hypotheses from vision-language metadata, DISCERN \citep{Zhu2024discern} produces natural-language slice predicates and uses them for predicate-guided augmentation, and MetaTox \citep{zhao2024metatox} uses a curated knowledge graph for toxicity false-positive reduction. MCSD \citep{Gao2024mcsd} formalizes slice quality via manifold compactness and optimizes a joint risk-coherence objective. These approaches discover error regions through clustering, optimization, or hypothesis validation, but produce slice membership rather than feature-level attribution: they identify \textit{which} samples belong to an error subgroup without ranking the specific semantic properties that strongly correlate with failures. Our pipeline takes a different approach, using \textit{surrogate attribution}: we train a proxy model to predict errors from interpretable features and use SHAP \citep{Lundberg2017} to attribute failures to specific semantic concepts, yielding ranked, per-feature explanations that slice-membership methods do not provide.
+
+These slice-discovery methods and our attribution pipeline serve complementary purposes: slice membership identifies error-prone subpopulations, while attribution quantifies which semantic features correlate with failures within those subpopulations. A practitioner could use Domino \citep{eyuboglu2022domino} or DISCERN \citep{Zhu2024discern} to discover slices, then apply our attribution pipeline to understand the \textit{semantic signatures} of those failing slices, and allocate remediation budgets across these correlates. Direct performance comparison is infeasible because the outputs differ fundamentally (binary membership vs.\ continuous attribution).
+
+\subsection{Data Valuation and Hardness}
+\label{sec:hardness_trap}
+A separate line of work characterizes example difficulty through training dynamics. Datamaps \citep{swayamdipta2020} and AUM \citep{pleiss2020identifyingmislabeleddatausing} map samples by variability and margin, identifying hard-to-learn regions. Notably, Datamaps already showed that ``hard-to-learn'' samples are often mislabeled or ambiguous. Select Augment \citep{lin2023selectaugment} and EL2N \citep{paul2023deeplearningdatadiet} rank data by loss magnitude.
+These methods quantify difficulty without attributing it to specific causes.
+Our contribution is an alternative selection criterion:
+semantic attribution targets samples sharing interpretable semantic properties, which on 5 of 6 datasets avoids the detrimental outliers that difficulty-based selection encounters.
+
+A related line of work focuses on sample-level noise detection. Tools such as CleanLab \citep{cleanlab} use confident learning to identify likely mislabeled samples, and AUM \citep{pleiss2020identifyingmislabeleddatausing} can similarly flag samples with persistently low margins for removal. These methods operate at the individual sample level, identifying \textit{which} samples are noisy without characterizing the semantic regions where noise concentrates. Our approach operates at the region level: it identifies coherent subpopulations (e.g., ``Complex drug interactions'') where errors cluster, enabling targeted data collection for an entire failure mode rather than point-wise filtering. Noise-detection methods like CleanLab and AUM-based removal serve a complementary purpose: they prune mislabeled or noisy samples from the training set, while our method performs additive selection to supplement the training set with informative samples from identified semantic regions.
+
+The term ``hard sample'' carries different meanings across subfields. 
+We use ``Hardness Trap'' to refer specifically to the failure of hardness as a criterion for selecting which samples to \textit{add} to training data. This complements prior work that uses hardness for data \textit{pruning} (removing samples) or \textit{characterization} (understanding data properties).
+In contrastive and metric learning, hard negatives are informative and improve representation quality \citep{robinson2020contrastive}. In loss re-weighting, Focal Loss \citep{lin2017focal} improves performance by up-weighting hard examples, but in that setting ``hard'' means under-represented foreground instances with correct labels, not noisy or ambiguous samples. Curriculum Learning \citep{bengio2009curriculum} showed that training order (easy examples first) affects convergence, but operates on presentation scheduling rather than data selection. None of these settings involves choosing which samples to \textit{add} for remediation. In this regime, we find that raw statistical hardness often reflects annotation noise or ambiguity rather than learnable signal. Consequently, applying pruning metrics to acquisition may prioritize outliers, motivating our boundary-aware penalty.
+
+\subsection{Active Learning and Diversity-Aware Selection}
+Uncertainty sampling \citep{settles2009active} is the standard active learning baseline. Diversity-aware methods such as CoreSet \citep{sener2018activelearningconvolutionalneural}, BADGE \citep{ash2020deepbatchactivelearning}, and Bayesian approaches like BALD \citep{houlsby2011bayesianactivelearningclassification} and BatchBALD \citep{kirsch2019batchbaldefficientdiversebatch} extend this by maximizing input-space coverage or reducing posterior uncertainty. These methods are designed for iterative querying over multiple rounds.
+
+Our setting is a single-round retrospective protocol, which limits comparison with methods that rely on sequential model updates. BADGE requires gradient embeddings computed during selection (incompatible with our pre-extracted feature pipeline), and BALD/BatchBALD require Bayesian inference mechanisms (e.g., MC dropout) to estimate posterior uncertainty. We include a \textbf{feature-space CoreSet \citep{sener2018activelearningconvolutionalneural}} baseline as the most directly applicable diversity-aware comparison. Our LC comparison serves as validation, not competition: the fact that we match LC accuracy while selecting distinct samples and resolving different classifier errors confirms that the discovered semantic structure contains a genuine, independent signal.
+
+\section{Methodology: The Retrospective Diagnostic Pipeline}
+\label{sec:methodology}
+
+Our pipeline (Figure~\ref{fig:architecture}) operates in four phases: (1) extracting interpretable features from text, (2) training a proxy model to predict base-model errors using ground-truth labels (the oracle assumption), (3) using SHAP attribution to identify which semantic concepts best explain predicted failures, and (4) selecting samples for remediation based on these attributions. We describe each phase in the following subsections.
+
+\subsection{Phase 1: Feature Extraction Strategy}
+\label{sec:feature_extraction}
+We employ a hybrid extraction pipeline combining surface-level linguistic indicators with LLM-generated semantic features.
+
+\subsubsection{Surface-Level Linguistic Features}
+We extract surface-level linguistic features using standard NLP libraries (spaCy \citep{honnibal2020spacy}, TextBlob \citep{loria2018textblob}, TextStat), covering readability indices, grammatical construct densities, sentiment and subjectivity scores, and surface statistics (sentence length, punctuation, lexical diversity). These capture structural patterns that might be correlated with model failure but independent of deep semantics. 
+
+\subsubsection{Semantic Features (LLM Map-Reduce)}
+To identify semantic failure patterns beyond surface indicators, we use a Map-Reduce pipeline implemented with DSPy \citep{khattab2023dspycompilingdeclarativelanguage} with GPT-4o Mini. Hypotheses are generated once, from the evaluation pool of one seed, and reused for all seeds. The test set is never passed to the LLM. In the Map stage, the pool is packed greedily, in its original order, into chunks of about 117k text tokens: the 128k-token context minus the instruction, 8k reserved tokens, and 2.5k tokens for the output. For each chunk, the LLM proposes 25 candidate hypotheses, natural-language descriptions of concepts that may appear in the text. In the Reduce stage, related candidates are merged across chunks into one global inventory of 96--151 hypotheses per dataset. Examples are plot originality and predictability (IMDB), durability issues and misleading product descriptions (Amazon), skin reactions and gastrointestinal complications (ADE), and pop culture references and informal language (Tweet Eval). Chunking is deterministic, but LLM outputs are not, so we release the generated inventories. Prompts and design details are in \extref{sec:appendix_prompts} (ADE chunking example in Table~\ref{tab:chunk_case}).
+
+\subsubsection{NLI-Based Feature Grounding}
+To operationalize these hypotheses as a quantitative feature space, we ground each hypothesis against individual samples using the TaskSource ModernBERT-large-nli model \citep{warner2024modernbert, sileo-2024-tasksource}, a Cross-Encoder NLI model.
+
+NLI grounding gives \textit{graded} rather than binary scores. It separates a concept's \textit{presence} (positive scores) from its explicit \textit{absence} (negative scores). As a cross-encoder, it is also more accurate than bi-encoder alternatives for fine-grained semantic similarity \citep{reimers2019sentencebert}.
+For each sample $x_i$ and hypothesis $h_j$, we compute a semantic relatedness score by contrasting the entailment and contradiction probabilities:
+\begin{equation}
+    X_{meta}^{(i,j)} = P_{\text{NLI}}(\text{Ent} \mid x_i, h_j) - P_{\text{NLI}}(\text{Con} \mid x_i, h_j)
+\end{equation}
+This produces a score in $[-1, 1]$ for each sample-hypothesis pair. Positive values indicate semantic alignment, values near zero denote neutral or indeterminate relationships, and negative values indicate contradiction. These semantic scores are concatenated with the surface-level linguistic features to form the input to the diagnostic proxy model.
+
+\subsection{Phase 2: The Diagnostic Proxy Model}
+We train an XGBoost proxy model \citep{Chen2016} on a labeled evaluation set to predict model failure from the combined feature representation.
+For a sample $(x, y_{true})$ with classifier prediction $y_{pred}$, the proxy target is $y_{meta} = 1$ if $y_{pred} = y_{true}$ (success) and $y_{meta} = 0$ otherwise (failure).
+
+\paragraph{Metric-Aware Optimization \& Threshold Moving.} Given the extreme class imbalance ($<10\%$ failure rate), standard accuracy metrics degenerate into trivial majority-class prediction \citep{he2009learning}. We address this via a two-stage strategy. First, we utilize Bayesian Optimization (Optuna) \citep{akiba2019optuna} to tune hyperparameters (\exttab{tab:xgb_params}) maximizing Balanced Accuracy. Second, we apply Fold-Specific Threshold Moving: for each cross-validation split, we empirically determine the decision threshold $\tau^*$ that maximizes Balanced Accuracy. This ensures that the proxy model can detect failures rather than trivially predicting the majority class. Proxy model discrimination and calibration metrics are reported in \extref{sec:appendix_metamodel}.
+
+\subsection{Phase 3: Precision-Filtered Out-of-Fold Attribution}
+To ensure diagnostic reliability, we restrict our analysis to the correctly-predicted failures of the proxy model, which we refer to as the True Negative (TN) slice. These are instances where the classifier failed ($y_{meta}=0$) and the proxy model correctly predicted that failure. This restriction acts as a validity filter; it discards random errors that the proxy model could not anticipate. This correctly-predicted failure filter trades coverage for precision: the proxy achieves a Balanced Accuracy of 0.75--0.80 across datasets, capturing a failure recall of 79--80\% of true failures, as detailed in \extref{sec:appendix_metamodel}. We exclude failures that the proxy misses (false positives, where errors are predicted as successes). While this may omit failure modes invisible to the semantic feature space, expanding to all predicted failures would introduce noise from incorrectly flagged successes. This would dilute the signal that makes attribution reliable.
+
+\textbf{SHAP Attribution.} We aim to map systematic failures to interpretable semantic features. We compute SHAP values in an Out-of-Fold (OOF) manner \citep{antwarg2023shapley}. We train $K=5$ separate proxy models. For each fold $k$, we use the model trained on the remaining $K-1$ folds to compute SHAP values \emph{only} for the hold-out fold. This constructs a global SHAP matrix $\Phi_{eval}$ where every sample is explained by a model that never saw it during training, preventing leakage. We use XGBoost's built-in exact TreeSHAP, which needs no background samples. Its cost is polynomial in tree count and depth and linear in the number of samples. In our experiments, it takes under 2\,s per run on one GPU. Correlated features share SHAP credit rather than each receiving it in full. Strong correlations are rare between LLM and NLP features (0.1\% of pairs above $|r|{=}0.5$) but more common among LLM features (14\% of pairs; six datasets, 15 seeds; \extref{sec:appendix_complementarity}). We therefore use the targeted data acquisition probe as an external validity check.
+
+\subsection{Phase 4: Remediation Protocols}
+\label{sec:strategies}
+
+To test whether the semantic error regions identified by our pipeline correspond to genuinely learnable patterns, we design three selection protocols that target these regions with varying degrees of confidence filtering. We use post-selection accuracy as a \textit{probe}: if targeting semantic regions improves the model, it confirms these regions contain learnable structure.
+
+We use a two-stage selection process: \textbf{Global Budgeting} and \textbf{Local Ranking}. Let $\phi_{ij}$ denote the entry of the OOF SHAP matrix $\Phi_{eval}$ for sample $x_i$ and feature $j$. SHAP values are computed with respect to the positive class ($y_{meta} = 1$, success), so features that push predictions towards failure have negative values. We consider only the correctly predicted failures (TN) and keep up to 20 features whose median SHAP value over them is negative, the most negative first. For $\mathcal{S}_{bound}$, we further keep only features whose SHAP values are lower on correctly predicted failures than on the proxy's false alarms (one-sided Mann--Whitney $U$ test, $\alpha = 0.05$; all 20 are kept if none pass). We then allocate the total \textbf{Remediation Budget} $B$ over the kept features $F$ in proportion to their negative SHAP mass:
+{
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\begin{equation}
+b_j = B \cdot
+\frac{\sum_{i \in \mathrm{TN}} |\min(0,\phi_{ij})|}
+{\sum_{j' \in F}\sum_{i \in \mathrm{TN}} |\min(0,\phi_{ij'})|}
+\end{equation}
+}
+The operator $\min(0, \phi_{ij})$ keeps only failure-associated attributions. Each $b_j$ is capped by the number of TN samples whose $|\min(0, \phi_{ij})|$ exceeds the mean plus one standard deviation of $|\phi_{ij}|$ over TN. The budget freed by a cap is redistributed over the other features. A worked example is in \extref{sec:appendix_budget_example}. Each feature then selects its top $b_j$ samples by attribution magnitude ($\mathcal{S}_{mass}$) or boundary-weighted score ($\mathcal{S}_{bound}$). These per-feature selections are pooled and sorted globally by their selection score; a sample selected by several features keeps only its highest-scoring instance. The target budget is filled from this deduplicated ranked list.
+
+We then fill these quotas using our primary remediation strategies (Sampling Strategies on Figure~\ref{fig:architecture}).
+
+\subsubsection{Primary Strategy: Boundary-Aware Semantic Selection ($\mathcal{S}_{\text{bound}}$)}
+
+We hypothesize that failure-associated semantic features are more diagnostic
+when the model is uncertain (confidence near 0.5) rather than confidently
+wrong. We rank samples by failure attribution magnitude scaled by
+proximity to the decision boundary:
+
+\begin{equation}
+    \text{Rank}_j(x_i) = |\min(0, \phi_{ij})| \cdot s(x_i), \qquad s(x_i) = (1 - m_i)^{\beta},
+\end{equation}
+where $m_i = p_{\text{max}} - p_{\text{next}}$ is the classifier's margin between its two most probable classes. In the binary case, $m_i = 2|p_i - 0.5|$ for the positive-class probability $p_i$, so $s(x_i) = (1 - |p_i - 0.5|/0.5)^{\beta}$. Samples at the decision boundary ($m_i = 0$) keep their full SHAP score, and maximally confident samples ($m_i = 1$) receive zero, which down-weights confidently-wrong outliers. We set $\beta = 1$ by default.
+
+The penalty is a heuristic designed to meet three requirements: boundary invariance ($s = 1$ at $m_i = 0$), suppression of confident errors ($s \to 0$ as $m_i \to 1$), and monotonicity in the margin. Confident errors are suppressed because they hurt retraining (the Hardness Trap). Among samples with equal margin, the penalty keeps the attribution order. We tried only this power family, with $\beta \in \{0.5, 1, 2\}$. Across six datasets and 15 seeds, mean accuracy varies by at most about 1\,pp across $\beta$. In paired comparisons of the gap to LC, no contrast is significant after Holm correction; uncorrected, $\beta = 2$ is better on ADE ($p = 0.017$; Appendix~\ref{sec:appendix_beta}). Within this family, the exponent thus has little effect on accuracy. $\mathcal{S}_{mass}$, which drops both the penalty and the feature filter, is 0.35--1.66\,pp less accurate than $\mathcal{S}_{bound}$ (paired $t$-test; $p < 0.05$ on 5 of 6 datasets uncorrected, 3 of 6 after Holm correction).
+
+The boundary proximity term is a \textit{safeguard}, not a selection criterion: unlike LC, which selects \textit{by} uncertainty, $\mathcal{S}_{\text{bound}}$ selects by semantic attribution and uses confidence only to exclude confidently-wrong outliers (the Hardness Trap). Empirically, $\mathcal{S}_{\text{bound}}$ and LC select nearly disjoint samples (Jaccard $= 0.22$).
+
+\paragraph{Ablation: The Hardness Trap ($\mathcal{S}_{mass}$).}
+As an ablation, $\mathcal{S}_{mass}$ prioritizes the ``purest'' examples of each failure mode while ignoring model confidence. For each feature $j$, it selects the top $b_j$ correctly predicted failures by $\text{Rank}_j(x_i) = |\min(0, \phi_{ij})|$. It skips the statistical feature filter. It therefore differs from $\mathcal{S}_{bound}$ mainly in the penalty and the filter. This targets the strongest semantic outliers. As shown in Section~\ref{sec:results}, this naive approach frequently degrades performance, consistent with the Hardness Trap.
+
+\paragraph{Complementary Strategy: Hybrid Remediation ($\mathcal{H}_{bound}$).}
+To reduce sensitivity to noise in semantic selection and leverage the orthogonality of semantic and uncertainty methods, we employ an equal-weight portfolio. We allocate 50\% of the budget to $\mathcal{S}_{bound}$ to target structural semantic failure regions, and 50\% to standard LC (selecting from the full evaluation set) to maintain global refinement, defining hybrid selection as $\mathcal{H}_{bound} = \mathcal{S}_{bound}(B/2) \cup \text{LC}(B/2)$.
+
+\subsection{Practical Deployment via Weak Supervision}
+\label{sec:deployment}
+
+The diagnostic protocols above operate in an Oracle setting, requiring ground-truth labels for the evaluation pool to compute failures ($y_{meta}$). While this isolates the semantic signal, it is impractical for low-label deployment, because finding sparse errors in highly accurate models requires evaluating large datasets.
+
+For deployment, a moderately sized open-weights LLM (Qwen3.5-9B \citep{yang2025qwen3}) generates weak supervision labels for the unlabeled evaluation pool. For each example $x_i$, the LLM produces a task label $\tilde{y}_i$. We set $z_i = 0$ for disagreement, analogous to an Oracle failure, when the base prediction $\hat{y}_i^{\text{base}}$ differs from $\tilde{y}_i$, and $z_i = 1$ otherwise. An unparsed or missing LLM label counts as agreement ($z_i = 1$). An XGBoost model is trained on all pool examples to predict $z_i$ from the same LLM-grounded semantic and surface-level NLP features used in the Oracle pipeline. Thus, disagreement is the supervision target for the proxy model, not an input feature.
+
+\textbf{Operational Details.} The few-shot system prompt requests brief reasoning in \texttt{<think>} tags and a final prediction in \texttt{<label>} tags. Each dataset uses two labeled demonstrations. Greedy decoding (temperature $=0$) allows up to 1024 new tokens for the reasoning trace. We take the last valid \texttt{<label>} match to avoid prompt echoes. Parsed agreement with gold labels ranges from 82.2\% (Civil Comments) to 94.7\% (Amazon). Unparsed rates are 2--7\% on 5 of 6 datasets and 12.5\% on Civil Comments (\exttab{tab:weak_label_quality}). Disagreement is useful as a proxy only if it enriches for base errors. With valid binary predictions, disagreement flags exactly the cases where one model errs and the other is correct. Base-only errors are true flags, and LLM-only errors are false alarms. With independent errors at rates $u$ (base) and $v$ (LLM), the base error rate among flags is $u(1-v)/[u(1-v)+(1-u)v]$. This exceeds $u$ if $v<1/2$ and exceeds $1/2$ only if $v<u$. A less accurate LLM can thus still enrich for base errors. Positive error correlation lowers recall because flags miss shared errors. All six weak-supervision datasets use binary labels, including binned AG News. With more classes, distinct wrong predictions can also disagree. For DistilRoBERTa, base errors account for 20--58\% of flags (2.9--8.1$\times$ the base error rate). Flags cover 28--65\% of base errors in the pool.
+
+Crucially, we do not use these weak labels to directly train the base classifier. Standard knowledge distillation \citep{hinton2015distillingknowledgeneuralnetwork} and pseudo-labeling often suffer from confirmation bias \citep{arazo2020pseudolabelingconfirmationbiasdeep} and degraded performance \citep{ahn-etal-2022-knowledge}. Furthermore, we do not use the LLM directly as the primary classifier due to prohibitive inference latency and computational cost. Instead, our goal is to improve the capability of a lightweight, efficient model, such as a BERT-based classifier.
+
+In deployment, once the targeted error regions are identified and ranked, we ask a human annotator to label only this focused, high-value subset, keeping the downstream training data fully human-verified. Drawing on confident learning paradigms \citep{northcutt2022confidentlearningestimatinguncertainty}, we use disagreement between the lightweight classifier's predictions and the LLM labels to train a proxy model and extract SHAP-based error slices. On Civil Comments, the LLM is less accurate than the base classifier. The base error rate among disagreements is still 2.9$\times$ the pool rate. Section~\ref{sec:results} reports the resulting accuracy.
+
+\section{Experiments}
+\label{sec:experiments}
+\label{sec:results}
+\subsection{Setup}
+We adopt a retrospective data addition protocol across six datasets using DistilRoBERTa-base \citep{Sanh2019DistilBERTAD}, Qwen3-1.7B-Base \citep{yang2025qwen3} and ModernBERT-base \citep{warner2024modernbert} backbones. For each dataset, we run $N=15$ independent experiments with different random seeds. Each experiment initializes the classifier on a training set ($N_{train}=2{,}000$) and validation set ($N_{val}=1{,}000$) drawn via stratified sampling. The remaining labeled data constitutes an evaluation set ($N_{eval}$: ADE 15.8k, IMDB 21.9k, Tweet Eval 23k, Amazon/AG News/Civil Comments 47k). From this evaluation set, each protocol (Section~\ref{sec:strategies}) selects up to $B=1{,}000$ samples. In the main DistilRoBERTa runs, the number of exemplars selected by $\mathcal{S}_{bound}$ sets the budget (833--1{,}000 in the Oracle runs, 685--1{,}000 in the weak-supervision runs). $\mathcal{H}_{bound}$ and Random+LC use this number. LC, Random and the difficulty baselines also use it, except in two Oracle AG News runs (943 and 955 samples). CoreSet and $\mathcal{S}_{mass}$ can select a different number.
+
+We retrain the classifier from scratch \citep{ash2020warmstartingneuralnetworktraining} on the union of the original training set and selected samples to isolate the data value. Final performance is evaluated on a held-out test set ($N_{test}$: ADE 4.7k, AG News 3.8k, IMDB 25k, Amazon 50k, Tweet Eval 6.3k, Civil Comments 52.9k). We provide full hyperparameters in \extref{sec:appendix_params} and secondary metrics (Macro-F1, PR-AUC, ECE) in \extref{sec:appendix_results}.
+
+Our dataset suite spans distinct domains, rhetorical structures, and error regimes:
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{ADE Corpus:} Adverse Drug Event detection from medical text containing specialized terminology and complex drug interactions.
+    \item \textbf{Amazon Polarity:} Sentiment classification of product reviews frequently containing mixed sentiment and sarcasm.
+    \item \textbf{IMDB Reviews:} Sentiment classification of longer movie reviews with nuanced rhetorical structures.
+    \item \textbf{Tweet Eval:} Twitter sentiment classification featuring informal language, abbreviations, and social media conventions.
+    \item \textbf{Civil Comments:} Toxicity detection from online comments.
+    \item \textbf{AG News:} News topic classification evaluated on both the binned binary version and the native 4-class multiclass version.
+\end{enumerate}
+
+We present results from our retrospective diagnostic study across six datasets with $N=15$ runs per dataset. To evaluate the Hardness Trap hypothesis and the utility of semantic targeting, we compare our strategies against five baseline classes:
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Seed:} The classifier trained only on the seed set.
+    \item \textbf{Random Sampling:} Establishing expected improvement from uninformed selection.
+    \item \textbf{LC:} The standard uncertainty sampling baseline \citep{settles2009active}.
+    \item \textbf{Difficulty-based:} High Loss (samples with largest training loss), Confident Wrong (high-confidence errors), and EL2N \citep{paul2023deeplearningdatadiet}.
+    \item \textbf{Diversity-aware:} CoreSet\citep{sener2018activelearningconvolutionalneural} (feature-space k-center greedy on Qwen embeddings).
+\end{enumerate}
+We include LC as a strong, widely-used selection heuristic. Matching LC accuracy validates that semantic error regions contain signal comparable to model-internal uncertainty. The interpretability advantage, outputting \textit{named} error subpopulations with feature-level explanations, distinguishes our approach. Mean accuracy and standard deviation are reported across $N{=}15$ independent runs (Table~\ref{tab:main_results}), with statistical significance determined via paired t-tests on per-seed accuracies under Holm-Bonferroni correction. To analyze which errors each method uniquely addresses, we evaluate discordant pairs (contingency counts $n_{10}$ and $n_{01}$ for McNemar's test) aggregated across seeds (Figure~\ref{fig:complementarity}).
+
+\begin{table*}[t]
+\centering
+\caption{Diagnostic Remediation Performance (Mean Accuracy $\pm$ Std Dev, $N=15$ seeds). \textbf{Bold} indicates numerically best method per row; $^\dagger$ indicates not significantly different from best (paired t-test $p > 0.05$ after Holm-Bonferroni correction).
+The Hybrid strategy ($\mathcal{H}_{bound}$) achieves statistical parity with LC on 5/6 datasets (excluding Civil Comments), while the Ablation ($\mathcal{S}_{mass}$) falls below random on four of six datasets, confirming the Hardness Trap.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \multicolumn{1}{c}{\textbf{Reference}} & \multicolumn{5}{c}{\textbf{Baselines}} & \multicolumn{1}{c}{\textbf{Uncertainty}} &
+\multicolumn{1}{c}{\textbf{Control}} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-9} \cmidrule(lr){10-12}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{High Loss} & \textbf{Conf Wrong} & \textbf{EL2N} &
+\textbf{Least Conf}  & \textbf{Random+LC} & \textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{ADE Corpus} & 88.0 $\pm$ 0.9 & 89.2 $\pm$ 1.3 & 88.9 $\pm$ 0.6 & 86.2 $\pm$ 4.6 & 88.8 $\pm$ 1.8 & 89.3 $\pm$ 2.0 & 91.1 $\pm$ 1.0$^\dagger$ & 90.3 $\pm$ 0.7 & 89.8 $\pm$ 1.6 & 90.8 $\pm$ 0.8$^\dagger$ & \textbf{91.4 $\pm$ 0.6} \\
+\textbf{Amazon Polarity} & 92.8 $\pm$ 0.5 & 93.2 $\pm$ 0.3 & 93.1 $\pm$ 0.3 & 90.3 $\pm$ 1.6 & 89.5 $\pm$ 1.9 & 93.3 $\pm$ 0.3 & \textbf{93.9 $\pm$ 0.2} & 93.5 $\pm$ 0.4 & 92.7 $\pm$ 0.8 & 93.7 $\pm$ 0.3$^\dagger$ & 93.8 $\pm$ 0.6$^\dagger$ \\
+\textbf{IMDB Reviews} & 91.7 $\pm$ 0.5 & 91.7 $\pm$ 0.7 & 91.3 $\pm$ 0.7 & 89.9 $\pm$ 1.4 & 89.9 $\pm$ 1.4 & 91.8 $\pm$ 0.6 & \textbf{92.4 $\pm$ 0.4} & 91.9 $\pm$ 0.7$^\dagger$ & 91.9 $\pm$ 0.5$^\dagger$ & 92.2 $\pm$ 0.5$^\dagger$ & 92.2 $\pm$ 1.3$^\dagger$ \\
+\textbf{AG News} & 94.9 $\pm$ 0.4 & 95.3 $\pm$ 0.3 & 95.6 $\pm$ 0.4 & 92.0 $\pm$ 1.6 & 91.1 $\pm$ 1.4 & 95.5 $\pm$ 0.5 & \textbf{96.4 $\pm$ 0.4} & 96.0 $\pm$ 0.4 & 94.6 $\pm$ 1.0 & 95.7 $\pm$ 0.6 & \textbf{96.4 $\pm$ 0.3} \\
+\textbf{Tweet Eval} & 90.5 $\pm$ 1.6$^\dagger$ & 91.3 $\pm$ 1.0$^\dagger$ & 91.0 $\pm$ 0.1 & 89.6 $\pm$ 2.5 & 88.1 $\pm$ 2.2 & 89.8 $\pm$ 2.8$^\dagger$ & \textbf{91.7 $\pm$ 0.5} & 91.4 $\pm$ 0.8$^\dagger$ & 90.8 $\pm$ 1.1$^\dagger$ & 91.3 $\pm$ 2.0$^\dagger$ & 91.6 $\pm$ 0.7$^\dagger$ \\
+\textbf{Civil Comments} & 93.1 $\pm$ 0.6 & 92.9 $\pm$ 0.8 & 93.2 $\pm$ 0.6 & 88.6 $\pm$ 3.5 & 87.2 $\pm$ 4.2 & 92.1 $\pm$ 0.9 & \textbf{94.1 $\pm$ 0.3} & 93.4 $\pm$ 1.0 & 91.4 $\pm$ 0.8 & 93.1 $\pm$ 1.0 & 93.4 $\pm$ 0.7 \\
+\textbf{AG News (4-class)} & 89.5 $\pm$ 0.6 & 89.8 $\pm$ 0.4 & 90.2 $\pm$ 0.4 & 86.2 $\pm$ 2.1 & 85.8 $\pm$ 1.8 & 89.9 $\pm$ 0.4 & 90.6 $\pm$ 0.3$^\dagger$ & 90.6 $\pm$ 0.6$^\dagger$ & 89.9 $\pm$ 0.6 & \textbf{90.9 $\pm$ 0.6} & 90.8 $\pm$ 0.6$^\dagger$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/complementarity_grouped_bars.pdf}
+  \caption{Complementarity of semantic and uncertainty selection. For each dataset, we show the percentage of classifier errors (errors before adding training data) uniquely fixed by each method. $\mathcal{S}_{bound}$ fixes 12--19\% of classifier errors that LC misses (blue), while LC fixes 6--12\% that $\mathcal{S}_{bound}$ misses (orange). $\mathcal{H}_{bound}$ fixes 11--16\% that LC misses (purple), while LC fixes 6--11\% that $\mathcal{H}_{bound}$ misses (red). The consistent gap demonstrates that semantic and uncertainty methods provide orthogonal signals, addressing genuinely distinct error types.}
+  \Description{Grouped bar chart showing classifier errors uniquely fixed by S_bound, LC (vs S_bound), H_bound, and LC (vs H_bound) across six datasets.}
+  \label{fig:complementarity}
+\end{figure*}
+
+\subsection{Remediation Efficacy and Complementarity}
+Our primary finding is that the Hardness Trap ablation ($\mathcal{S}_{mass}$) falls below random in four of six datasets, whereas the Boundary-Aware strategy ($\mathcal{S}_{bound}$) outperforms random in 5 of 6 (excluding Civil Comments). This indicates that the identified semantic regions contain learnable structure when selection uses the boundary penalty and the feature filter of $\mathcal{S}_{bound}$. The Hybrid strategy ($\mathcal{H}_{bound}$) consistently outperforms random selection across all six datasets. CoreSet does not significantly exceed random on any dataset, confirming that input-space diversity alone is insufficient without semantic guidance.
+
+We evaluate LC as a collaborative uncertainty signal rather than a competitor. $\mathcal{S}_{bound}$ achieves statistical parity with LC on four datasets (ADE, IMDB, Amazon, Tweet Eval) and trails on two (AG News, Civil Comments), while the Hybrid strategy ($\mathcal{H}_{bound}$) achieves parity with LC on 5 of 6 datasets, excluding Civil Comments. This parity is not driven solely by $\mathcal{H}_{bound}$'s LC component: 58\% of its unique fixes (relative to LC) are also fixed by $\mathcal{S}_{bound}$, confirming the semantic signal's complementary value. Random+LC replaces the semantic half with random selection. In the Oracle setting, Random+LC has lower accuracy than LC on 5 of 6 datasets (paired $t$-test, $p < 0.05$ uncorrected; 2 of 6 after Holm correction). $\mathcal{H}_{bound}$ has higher accuracy than Random+LC on ADE and AG News (Holm-corrected). This supports a contribution from the semantic half.
+
+\subsection{Deployment and Regime Analysis}
+In weakly supervised deployment (Section~\ref{sec:deployment}; Table~\ref{tab:weak_compact}), classifier--LLM disagreement (Qwen3.5-9B) serves as the proxy target (DistilRoBERTa; binary AG News). After Holm correction, $\mathcal{H}_{bound}$ shows no significant accuracy difference from the LC reference on any of the six datasets. $\mathcal{S}_{bound}$ shows the same pattern. Both are equivalent on five datasets (per-dataset TOST without multiplicity correction, 95\% paired CI within $\pm$1 pp). Tweet Eval is inconclusive ($[-0.95,+1.13]$ and $[-0.78,+1.14]$ pp). Accuracy comparisons are within run because weak and Oracle budgets differ. On held-out test data, weak-proxy and Oracle concepts have similar lift for true errors on ADE, Tweet Eval and Civil Comments (mean lift 1.45, 0.93 and 2.84 vs.\ 1.39, 0.91 and 2.94). Weak-proxy lift is slightly lower on AG News (1.43 vs.\ 1.54). It is lower on Amazon and IMDB (1.08 vs.\ 1.46; 0.74 vs.\ 0.99). There, weak-proxy concepts partly track LLM labeling errors in the evaluation pool. Weak supervision removes the need for gold labels on the evaluation pool.
+
+In the Oracle setting, we identify three diagnostic regimes (\extref{sec:appendix_regime}):
+(1)~\textbf{Boundary Confusion} (IMDB, Tweet Eval): Semantic targeting matches LC. IMDB shows no error clustering, while Tweet Eval shows significant clustering (lift 1.63$\times$) that does not translate to remediation gains.
+(2)~\textbf{Semantic Blind Spots} (Amazon, AG News, ADE): Errors cluster in named regions (e.g., ``Mixed sentiment with sarcasm'', ``Complex drug interactions''). Both LC and semantic targeting capture this signal; Amazon shows parity while ADE and AG News favor LC.
+(3)~\textbf{Annotation Ambiguity} (Civil Comments): The pipeline identifies strong semantic structure (lift 2.95$\times$), but semantic targeting underperforms LC ($-$1.03pp). The top features (e.g., ``Name-calling'' at 3.9$\times$ lift) isolate samples with annotator disagreement, which the remediation probe correctly flags as unlearnable (\extref{sec:appendix_civil}).
+
+High Loss and Confident Wrong baselines underperform random selection across all six datasets, reinforcing the Hardness Trap: statistical difficulty can be an unreliable proxy for informational value in our diagnostic remediation setting (\extref{sec:appendix_discussion}).
+
+\subsection{Statistical Validation: Semantic Error Clustering}
+\label{sec:clustering_results}
+
+We conducted permutation tests to verify that errors cluster non-randomly with respect to semantic features. We rank SHAP-selected concepts by absolute Spearman correlation with proxy mistakes and compute lift from base-classifier errors. For positive correlation, the \textit{high-score slice} $S_j = \{x_i : X_{meta}^{(i,j)} \geq Q_{90}(X_{meta}^{(\cdot,j)})\}$ contains the top 10\% by NLI score (90th percentile). We use the bottom 10\% otherwise (83 of 446 tests). The \textit{lift} for feature $j$ is the ratio of the error rate inside the slice to the evaluation-set-wide error rate: $\text{Lift}_j = \text{err}(S_j)/\text{err}(\text{eval})$, where $\text{err}(A) = |\{x \in A : y_{pred} \neq y_{true}\}|/|A|$. Lift $> 1$ indicates error concentration; lift $= 1$ corresponds to random distribution. Lift is equivalent to a relative risk computed over a semantic slice: both quantify the departure from statistical independence. To test significance, we permute error labels 1{,}000 times and compute $p$-values per feature. A one-sided $t$-test assesses mean lift $> 1$ for the top five features per run (15 runs). The shared pool and errors make lifts within each run dependent. Across datasets, 27--100\% of feature-by-seed tests (75 per dataset, 71 on ADE) reach significance at $p < 0.05$ (IMDB: 27\%, Amazon: 63\%, Tweet Eval: 89\%, ADE: 92\%, AG News: 100\%, Civil Comments: 100\%). The 90th percentile threshold is fixed across all datasets.
+
+Dataset-level $p$-values are nominal because the $t$-test pools dependent within-run lifts. After Bonferroni correction across six datasets (adjusted $\alpha = 0.008$), results suggest clustering on 5 of 6 datasets. These are Civil Comments (lift 2.95$\times$, effect size 38.2 SD), AG News (1.68$\times$, 11.0 SD), Tweet Eval (1.63$\times$, 10.6 SD), ADE Corpus (1.56$\times$, 7.7 SD), and Amazon (1.46$\times$, 9.1 SD). IMDB shows no significant mean enrichment ($p = 0.92$, lift 0.96$\times$, $-0.57$ SD). These conclusions are robust to the choice of percentile threshold: repeating the analysis at the 75th, 80th, and 95th percentiles yields the same five significant datasets with all $p < 10^{-9}$ (Table~\ref{tab:cr_threshold}). Per-slice error concentration metrics are visualized in \exttab{tab:per_slice}.
+
+\subsection{Complementarity of Semantic and Uncertainty Selection}
+\label{sec:complementarity}
+
+A central question is whether semantic failure structure is simply a proxy for uncertainty, or whether it identifies a genuinely distinct class of errors. We quantify complementarity through discordant pair analysis (counting samples where method A corrects but B breaks, and vice versa). \exttab{tab:full_overlap} and Figure~\ref{fig:complementarity} show substantial complementarity: on IMDB, $\mathcal{S}_{bound}$ uniquely fixes 16\% of aggregated baseline errors that LC misses, while LC uniquely fixes 11\% that $\mathcal{S}_{bound}$ misses; the mean fix Jaccard across datasets is 0.56, indicating distinct error sets. Per-dataset unique fix rates range from 12--19\% for $\mathcal{S}_{bound}$ and 6--12\% for LC, demonstrating that the methods address genuinely different failures.
+
+$\mathcal{H}_{bound}$ (50\% semantic, 50\% LC) preserves this complementarity: 58\% of its unique fixes (relative to LC) are also fixed by $\mathcal{S}_{bound}$, showing the semantic budget contributes genuine value rather than acting as diluted LC. $\mathcal{H}_{bound}$ uniquely fixes 11--16\% of baseline errors that LC misses.
+
+Complementarity extends to sample selection: semantic methods show low overlap with LC (mean Jaccard $= 0.22$). Both LC and $\mathcal{S}_{bound}$ concentrate improvement in semantic failure regions on held-out test data (difference non-significant, paired $t$-test, all $p > 0.25$; \exttab{tab:test_specificity}). Detailed tables, prediction examples, and qualitative analysis of failure modes are provided in \extrefs{sec:appendix_complementarity}{sec:appendix_qualitative}.
+
+\subsection{Robustness Validation: Cross-Feature Convergence and Stability}
+\label{sec:robustness_validation}
+
+To verify stability, we evaluate convergence across extraction paradigms, seeds, and LLM backbones. Independent feature extraction approaches (LLM themes vs.\ NLP metrics) show high agreement, converging on the same failure regions (Jaccard $= 0.69$). Feature ablation confirms that LLM-only, NLP-only, and combined feature sets achieve comparable remediation accuracy (all pairwise $p > 0.05$; Table~\ref{tab:cr_feature}). Top SHAP features remain stable across independent runs (mean Jaccard 0.52--0.78) and sliced samples show higher embedding coherence than random error samples (\extref{sec:appendix_quantitative_coherence}). Finally, replacing GPT-4o-mini with GPT-5-mini for hypothesis generation yields statistically indistinguishable downstream remediation accuracy (paired $t$-test, $p > 0.05$; \extref{sec:appendix_gpt5}).
+
+\section{Discussion}
+\label{sec:discussion}
+
+The pipeline's primary value is diagnostic: it identifies \textit{which} semantic properties correlate with failures, not just which samples are error-prone (\extref{sec:appendix_slice_coherence}). For example, instead of a generic LC confidence (e.g., ``0.52''), our pipeline attributes the error to ``qualified praise within criticism'' (SHAP: $-$0.38). Targeting these regions improves accuracy on 5 of 6 datasets, supporting that they contain learnable signal.
+
+Because semantic and uncertainty selection target distinct samples (Jaccard $= 0.22$) and fix different errors (Jaccard $= 0.56$), they are complementary. $\mathcal{H}_{bound}$ exploits this, matching LC accuracy while preserving interpretability. Our offline diagnostic pipeline runs in 0.5--3.8 GPU hours per dataset with nominal LLM fees (Table~\ref{tab:cr_compute}). This compute is dominated by a one-time NLI grounding; once computed, active selection ($\mathcal{H}_{bound}$) executes in 2.2--4.3 minutes. This upfront cost is justified whenever practitioners require semantic transparency. Sensitivity analyses show robustness across $\beta \in \{0.5, 1.0, 2.0\}$ (Appendix~\ref{sec:appendix_beta}), low budget sensitivity on ADE ($p > 0.30$), and peak performance at $B{=}1{,}000$ on IMDB ($p < 0.01$; \extref{sec:appendix_target_n}). Label-free transfer results are in \extref{sec:appendix_label_free}.
+
+\subsection{Practitioner Guide}
+For practitioners, we recommend a three-step workflow: (1)~extract a global hypothesis inventory using the LLM Map-Reduce pipeline; (2)~ground these hypotheses using local NLI and train the XGBoost proxy; and (3)~if permutation tests show significant clustering (lift $> 1.3\times$), deploy Hybrid Boundary ($\mathcal{H}_{bound}$) for targeted data acquisition. If the audit shows high lift but low remediation gains (e.g., Civil Comments), practitioners should inspect top features for annotation ambiguity rather than attempting to resolve the errors through additional data.
+
+\section*{Limitations and Future Work}
+Our diagnostic pipeline identifies correlational surface features rather than mechanistic causal pathways within the base classifier. For remediation, however, correlational features are sufficient, as functional intervention validates that targeting them successfully improves performance. Furthermore, while diagnostic capacity is bounded by the scope of the LLM-generated hypothesis inventory, compact models (GPT-4o-mini) achieve remediation parity with larger engines (GPT-5-mini), and NLI-based grounding successfully filters out uninformative candidates. Finally, our implementation uses Cross-Encoder NLI for grounding, trading speed for accuracy.
+
+We highlight three promising directions for future work: (1) tailoring LLM prompts to focus on label-boundary cases and domain confusions, (2) extracting SHAP interaction values to capture compound failure modes, and (3) closing the loop between diagnosis and intervention via iterative, multi-round hypothesis refinement.
+
+\section*{Conclusion}
+We presented a diagnostic pipeline that maps text-classifier errors to interpretable semantic features through surrogate attribution, together with a weakly supervised LLM-based deployment strategy. Permutation tests show that errors cluster non-randomly in semantic feature space on 5 of 6 datasets. Semantic targeting and uncertainty sampling achieve comparable accuracy while correcting largely different errors, demonstrating that semantic structure provides an independent signal for remediation. Finally, in the Oracle setting, difficulty-based selection (High Loss, Confident Wrong) degrades performance across all six datasets. This supports the Hardness Trap finding that statistical hardness is an unreliable guide for remediation. $\mathcal{H}_{bound}$ offers practitioners a conservative default. In the Oracle setting, it shows no significant accuracy difference from the LC reference on 5 of 6 datasets. It identifies explicit error subpopulations with feature-level explanations.
+
+% \begin{acks}
+% To be added.
+% \end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+%% ===== Camera-ready appendix: in BOTH builds. Budget: references + this part <= 3 pages. =====
+\section{Sensitivity to the Boundary Penalty}
+\label{sec:appendix_beta}
+We reran the pipeline with $\beta \in \{0.5, 2\}$ on all six datasets with 15 seeds each (Table~\ref{tab:beta_sweep}). Retrained accuracies in the $\beta$ runs, including that of LC, differ from those of the $\beta = 1$ runs. We therefore compare the within-run gap $\mathcal{S}_{bound} - \text{LC}$ rather than raw accuracy, paired over seeds. No contrast is significant after Holm correction over the 12 comparisons. Uncorrected, $\beta = 2$ is better on ADE ($+0.79$\,pp, $p = 0.017$), and all other $p \geq 0.13$. Mean $\mathcal{S}_{bound}$ accuracy varies by at most 0.96\,pp across $\beta$ (ADE; 0.09--0.60\,pp elsewhere).
+
+\begin{table}[H]
+\centering\small
+\caption{Boundary-penalty sweep. Within-run gap $\mathcal{S}_{bound} - \text{LC}$ (pp, mean over 15 seeds) at each $\beta$, and its paired change relative to $\beta = 1$ (paired $t$-test $p$ in parentheses).}
+\label{tab:beta_sweep}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Gap to LC}} & \multicolumn{2}{c}{\textbf{Change vs.\ $\beta{=}1$}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-6}
+\textbf{Dataset} & $\beta{=}0.5$ & $\beta{=}1$ & $\beta{=}2$ & $\beta{=}0.5$ & $\beta{=}2$ \\ \midrule
+ADE Corpus & $-0.41$ & $-0.30$ & $+0.49$ & $-0.11$ (0.79) & $+0.79$ (0.017) \\
+AG News & $-0.68$ & $-0.66$ & $-0.48$ & $-0.02$ (0.93) & $+0.18$ (0.41) \\
+Amazon & $-0.14$ & $-0.19$ & $+0.08$ & $+0.05$ (0.83) & $+0.27$ (0.13) \\
+Civil Comments & $-0.76$ & $-1.03$ & $-0.76$ & $+0.27$ (0.53) & $+0.27$ (0.33) \\
+IMDB & $-0.47$ & $-0.22$ & $-0.34$ & $-0.25$ (0.31) & $-0.12$ (0.64) \\
+Tweet Eval & $-0.47$ & $-0.41$ & $+0.17$ & $-0.05$ (0.96) & $+0.58$ (0.36) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%% ===== Extended-version-only appendix =====
+\ifextended
+\section{Experimental Hyperparameters}
+\label{sec:appendix_params}
+
+\subsection{Classifier Implementation}
+For all experiments, we utilize DistilRoBERTa-base \citep{Sanh2019DistilBERTAD}, Qwen3-1.7B-Base \citep{yang2025qwen3} and ModernBERT-base \citep{warner2024modernbert} backbones, fine-tuned for classification using the HuggingFace \texttt{transformers} library.
+
+\subsection{Optuna Search Space for XGBoost Proxy Model}
+\begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Hyperparameter} & \textbf{Search Space / Value} \\ \midrule
+    Objective & \texttt{binary:logistic} \\
+    Eval Metric & AUC \\
+    Tree Method & \texttt{hist} \\
+    \midrule
+    \textit{Optuna Search Space} & \\
+    Learning Rate & LogUniform $[0.01, 0.3]$ \\
+    Max Depth & Int $[3, 12]$ \\
+    Subsample & Uniform $[0.5, 1.0]$ \\
+    Colsample By Tree & Uniform $[0.5, 1.0]$ \\
+    Min Child Weight & Int $[1, 10]$ \\
+    Gamma & LogUniform $[10^{-8}, 1.0]$ \\
+    Lambda (L2) & LogUniform $[10^{-8}, 1.0]$ \\
+    Alpha (L1) & LogUniform $[10^{-8}, 1.0]$ \\
+    Scale Pos Weight & $[r, r \cdot 1.5]$ where $r=\text{imbalance\_ratio}$ \\
+    \bottomrule
+    \end{tabular}
+    \caption{\textbf{Oracle XGBoost Search Space.} The proxy model is tuned separately for each fold to prevent leakage.}
+    \label{tab:xgb_params}
+\end{table}
+
+\section{SHAP Budget Allocation Example}
+\label{sec:appendix_budget_example}
+
+Suppose the total negative SHAP mass across the kept features is $-100.0$ and the remediation budget is $B{=}1{,}000$ samples. If ``Complex
+drug interactions'' contributes negative mass of $-12.5$ (i.e., 12.5\% of total), it receives $b_j = 125$ samples. If ``Qualified praise
+within criticism'' contributes $-8.0$ (8\%), it receives $b_j = 80$ samples. Features with negligible negative mass receive proportionally
+small or zero quotas.
+
+\section{LLM Prompts \& Pipelines}
+\label{sec:appendix_prompts}
+
+We employ a Map-Reduce pipeline using \texttt{dspy} to extract semantic features. Below we detail the structural signatures and the dataset-specific instructions used for the ``Map'' phase, followed by the global ``Reduce'' prompt.
+
+\subsection{Map Phase: Feature Extraction}
+The extraction uses a \texttt{dspy.Signature} that enforces a structured output of 5 main themes $\times$ 5 subthemes each.
+
+\begin{small}
+\begin{verbatim}
+class SubthemeExtraction(dspy.Signature):
+    """
+    Extract exactly 25 distinct subthemes from
+    the provided text.
+    """
+    instruction: str = dspy.InputField(
+        desc="The instruction."
+    )
+    texts: str = dspy.InputField(
+        desc="The texts to analyze."
+    )
+
+    # Output: Nested dictionary of themes
+    themes: dict[str, list[str]] = dspy.OutputField(
+        desc=(
+            "A dictionary where each key is a "
+            "main theme (string), and the value "
+            "is a list of five specific subthemes. "
+            "Exactly five themes are required, "
+            "and each theme must have exactly "
+            "five subthemes."
+        ),
+        validator=lambda themes: (
+            isinstance(themes, dict) and
+            len(themes) == 5 and
+            all(len(s) == 5 for s in themes.values())
+        )
+    )
+\end{verbatim}
+\end{small}
+
+\noindent The \texttt{instruction} field above is populated with dataset-specific prompts. For example, the ADE Corpus prompt asks the model to identify five main recurring themes in medical texts, covering adverse drug reactions, patient symptoms, dosage information, drug efficacy, and related observations. Similar domain-adapted prompts are used for Amazon (product quality, usability, shipping), IMDB (story, acting, visual style, pacing, emotional impact), and other datasets.
+
+\subsection{Reduce Phase: Feature Compression}
+After the Map phase generates candidate hypotheses across chunks,
+we compress them into a consolidated set using the following prompt:
+
+\begin{quote}
+\textit{``You are given candidate features (one per line). Compress them
+into EXACTLY 100 unique, specific, non-overlapping features.
+\textbf{Rules:}
+Merge duplicates/paraphrases; prefer the most precise phrasing.
+Do NOT invent concepts that are not represented in the input.
+Keep each feature $\le$ 12 words. No numbering or bullets.
+Return a JSON array of 100 strings.''}
+\end{quote}
+
+In practice, the consolidated set contains 96--151 hypotheses per dataset.
+We use the resulting set directly for downstream NLI grounding and SHAP analysis.
+
+\paragraph{Hardware Specifications.}
+All diagnostic experiments were conducted on a compute node equipped with:
+\begin{itemize}
+    \setlength\itemsep{0em}
+    \item \textbf{CPU:} 8 vCPUs
+    \item \textbf{GPU:} NVIDIA RTX 6000
+    \item \textbf{RAM:} 60 GB
+\end{itemize}
+
+\paragraph{Regime Discrepancy.}
+The \textbf{IMDB} pipeline requires substantially more compute time ($\approx$ 3.0h) than \textbf{Amazon Polarity} ($\approx$ 2.2h), despite IMDB having a smaller evaluation set (22k vs.\ 47k). This is due to the substantially longer average sequence length in movie reviews, which dominates the cost of the NLI Cross-Encoder (ModernBERT) and the stylometric extraction.
+
+\begin{table}[h]
+    \centering
+    \small
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Runtime Stage} & \textbf{ADE} & \textbf{Tweet Eval} & \textbf{AG News} & \textbf{Civil Comments} & \textbf{Amazon} & \textbf{IMDB} \\
+    & \textbf{(16k)} & \textbf{(23k)} & \textbf{(47k)} & \textbf{(47k)} & \textbf{(47k)} & \textbf{(22k)} \\ \midrule
+    \textbf{Fresh Total Pipeline} & 30.9 min & 44.4 min & 1.78h & 2.31h & 2.74h & 3.79h \\
+    \textbf{Cached Total Pipeline} & 18.7 min & 25.4 min & 0.90h & 1.07h & 1.93h & 2.79h \\ \midrule
+    \textbf{One-Time NLI Cost} & $\approx$12.2 min & $\approx$19.0 min & $\approx$52.8 min & $\approx$1.24h & $\approx$48.8 min & $\approx$1.00h \\
+    \textbf{Protocol III Retraining} & \textbf{4.3 min} & \textbf{2.2 min} & \textbf{3.3 min} & \textbf{3.6 min} & \textbf{2.8 min} & \textbf{3.0 min} \\
+    \bottomrule
+    \end{tabular}}
+    \caption{\textbf{Empirical Runtime Benchmarking.} Measured wall-clock times across all six datasets on an NVIDIA RTX 6000 GPU. ``Fresh Total'' measures execution from scratch including base training, feature extraction, and NLI grounding. ``Cached Total'' reuses constant NLI entailment scores. Crucially, active selection and model retraining (Protocol III, $\mathcal{H}_{bound}$) executes in just 2.2--4.3 minutes per round.}
+    \label{tab:compute_budget}
+\end{table}
+
+\section{Supplementary Results}
+\label{sec:appendix_results}
+
+Table~\ref{tab:ci_comparison} provides the detailed paired difference comparison metrics (mean accuracy difference $\bar{d}$, 95\% confidence intervals, and Cohen's $d$) for Protocol II ($\mathcal{S}_{bound}$) and Protocol III ($\mathcal{H}_{bound}$) versus the LC baseline across all six datasets.
+
+\begin{table}[t]
+\centering
+\caption{Paired comparisons vs.\ LC (Accuracy, $N=15$). * = CI excludes zero.}
+\label{tab:ci_comparison}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Dataset} & $\bar{d}$ (pp) & \textbf{95\% CI} & Cohen's $d$ \\ \midrule
+\multirow{6}{*}{P-II $-$ LC}
+& IMDB & $-$0.22 & [$-$0.52, +0.09] & $-$0.39 \\
+& Amazon & $-$0.19 & [$-$0.44, +0.07] & $-$0.41 \\
+& Tweet Eval & $-$0.41 & [$-$1.47, +0.64] & $-$0.22 \\
+& ADE & $-$0.30 & [$-$1.10, +0.51] & $-$0.21 \\
+& AG News & $-$0.66 & [$-$1.11, $-$0.22]* & $-$0.82 \\
+& Civil Comments & $-$1.03 & [$-$1.56, $-$0.50]* & $-$1.08 \\ \midrule
+\multirow{6}{*}{P-III $-$ LC}
+& IMDB & $-$0.19 & [$-$0.82, +0.43] & $-$0.17 \\
+& Amazon & $-$0.18 & [$-$0.47, +0.11] & $-$0.34 \\
+& Tweet Eval & $-$0.08 & [$-$0.51, +0.34] & $-$0.11 \\
+& ADE & +0.30 & [$-$0.21, +0.82] & +0.33 \\
+& AG News & $-$0.03 & [$-$0.27, +0.21] & $-$0.07 \\
+& Civil Comments & $-$0.68 & [$-$1.04, $-$0.31]* & $-$1.03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Annotation Ambiguity Validation (Civil Comments)}
+\label{sec:appendix_civil}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Annotation Ambiguity in Civil Comments Semantic Slices} ($N{=}15$ seeds). We recover the original continuous toxicity score (mean of crowd-worker ratings, 0--1) and compare distributions inside vs.\ outside the semantic failure region (top-3 features, top 25\%). Distance = $|$toxicity $- 0.5|$; lower distance indicates greater annotator disagreement. Near-threshold = toxicity $\in [0.35, 0.65]$.}
+\label{tab:annotation_ambiguity}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{In Slice} & \textbf{Outside Slice} \\ \midrule
+\multicolumn{3}{l}{\textit{All samples}} \\
+Mean toxicity score & 0.214 $\pm$ 0.042 & 0.063 $\pm$ 0.014 \\
+Mean dist from 0.5 & 0.361 $\pm$ 0.017 & 0.451 $\pm$ 0.008 \\
+Frac near threshold & 14.9\% & 4.1\% \\
+Near-threshold enrichment & \multicolumn{2}{c}{3.66$\times$} \\
+\midrule
+\multicolumn{3}{l}{\textit{Error samples only (representative seed)}} \\
+Mean toxicity of errors & 0.526 & 0.467 \\
+Mean dist from 0.5 of errors & 0.235 & 0.274 \\
+Frac errors near threshold & 37.8\% & 32.2\% \\
+\midrule
+\multicolumn{3}{l}{\textit{Statistical tests}} \\
+Cohen's $d$ (distance) & \multicolumn{2}{c}{$-$0.73} \\
+Paired $t$-test ($N{=}15$ seeds) & \multicolumn{2}{c}{$p = 6.6 \times 10^{-9}$} \\
+Per-seed KS test & \multicolumn{2}{c}{all $p < 10^{-17}$} \\
+Error lift (in/out) & \multicolumn{2}{c}{4.48$\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Filtering Experiment.}
+To test whether removing ambiguous samples improves semantic targeting, we re-ran the pipeline after excluding evaluation set samples with toxicity scores in $[0.35, 0.65]$ ($\sim$3\% of evaluation set). Across 3 seeds, filtering did not improve $\mathcal{S}_{bound}$ accuracy (91.1\% filtered vs.\ 92.4\% unfiltered, high variance), while LC remained stable (94.3\% in both conditions). This suggests that annotation ambiguity in the evaluation set affects the proxy model's ability to learn clean error patterns, and simple threshold-based filtering is insufficient to resolve the issue.
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Feature Ablation: Remediation Accuracy} ($N{=}5$ seeds). Comparison of full (LLM + NLP), LLM-only, and NLP-only feature sets. LC is shown for reference. No pairwise differences are statistically significant ($p > 0.05$, paired $t$-test); however, with $N{=}5$ seeds statistical power is limited and the absence of significance should not be interpreted as evidence of equivalence.}
+\label{tab:feature_ablation}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Full} & \textbf{LLM-only} & \textbf{NLP-only} & \textbf{LC} \\ \midrule
+\textbf{IMDB} & 92.84 $\pm$ 0.20 & 92.65 $\pm$ 0.13 & 92.63 $\pm$ 0.18 & 92.68 \\
+\textbf{ADE} & 91.06 $\pm$ 0.45 & 90.75 $\pm$ 0.50 & 89.74 $\pm$ 1.35 & 91.45 \\
+\textbf{Amazon} & 93.81 $\pm$ 0.20 & 93.58 $\pm$ 0.34 & 93.55 $\pm$ 0.32 & 93.74 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Expected Calibration Error (ECE $\downarrow$, lower is better) across methods and datasets (mean $\pm$ std, $N=15$ seeds).
+\textbf{Bold} indicates numerically best method per row; $^\dagger$ indicates not significantly different from best ($p > 0.05$, paired
+$t$-test with Holm-Bonferroni correction). High Loss and Confident Wrong substantially degrade calibration across all datasets.}
+\label{tab:ece}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \textbf{Ref.} & \multicolumn{5}{c}{\textbf{Baselines}} & \textbf{Unc.} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-11}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{H.\ Loss} & \textbf{C.\ Wrong} & \textbf{EL2N} & \textbf{LC} &
+\textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{IMDB} & .0221 $\pm$ .0076$^\dagger$ & .0217 $\pm$ .0094$^\dagger$ & .0229 $\pm$ .0066$^\dagger$ & .0459 $\pm$ .0223 & .0469 $\pm$ .0328 & .0208 $\pm$ .0116$^\dagger$ &
+\textbf{.0172 $\pm$ .0092} & .0202 $\pm$ .0121$^\dagger$ & .0224 $\pm$ .0113$^\dagger$ & .0196 $\pm$ .0072$^\dagger$ \\
+\textbf{ADE Corpus} & .0363 $\pm$ .0117$^\dagger$ & .0265 $\pm$ .0071$^\dagger$ & .0335 $\pm$ .0109$^\dagger$ & .0399 $\pm$ .0233$^\dagger$ & .0325 $\pm$ .0129$^\dagger$ & .0280 $\pm$ .0092$^\dagger$ &
+.0261 $\pm$ .0101$^\dagger$ & .0263 $\pm$ .0112$^\dagger$ & .0249 $\pm$ .0076$^\dagger$ & \textbf{.0249 $\pm$ .0102} \\
+\textbf{Amazon} & .0221 $\pm$ .0085$^\dagger$ & .0166 $\pm$ .0070$^\dagger$ & .0229 $\pm$ .0097$^\dagger$ & .0473 $\pm$ .0265 & .0345 $\pm$ .0241$^\dagger$ & .0192 $\pm$ .0086$^\dagger$ &
+.0175 $\pm$ .0095$^\dagger$ & .0162 $\pm$ .0147$^\dagger$ & .0153 $\pm$ .0095$^\dagger$ & \textbf{.0131 $\pm$ .0071} \\
+\textbf{AG News} & .0231 $\pm$ .0072 & .0192 $\pm$ .0059 & .0220 $\pm$ .0062 & .0337 $\pm$ .0187 & .0333 $\pm$ .0197 & .0182 $\pm$ .0070 &
+.0186 $\pm$ .0044 & .0190 $\pm$ .0041 & \textbf{.0127 $\pm$ .0038} & .0140 $\pm$ .0048$^\dagger$ \\
+\textbf{Tweet Eval} & \textbf{.0281 $\pm$ .0116} & .0326 $\pm$ .0201$^\dagger$ & .0309 $\pm$ .0124$^\dagger$ & .0655 $\pm$ .0338 & .0668 $\pm$ .0437 & .0467 $\pm$ .0220$^\dagger$ &
+.0285 $\pm$ .0103$^\dagger$ & .0469 $\pm$ .0213$^\dagger$ & .0378 $\pm$ .0433$^\dagger$ & .0398 $\pm$ .0269$^\dagger$ \\
+\textbf{Civil Comments} & .0202 $\pm$ .0085$^\dagger$ & .0187 $\pm$ .0068$^\dagger$ & .0196 $\pm$ .0084$^\dagger$ & .0493 $\pm$ .0329 & .0631 $\pm$ .0258 & .0208 $\pm$ .0085$^\dagger$ &
+\textbf{.0163 $\pm$ .0076} & .0284 $\pm$ .0217$^\dagger$ & .0215 $\pm$ .0082$^\dagger$ & .0168 $\pm$ .0062$^\dagger$ \\ \bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{PR-AUC and Macro-F1}
+
+\begin{table*}[t]
+\centering
+\caption{PR-AUC across methods and datasets (mean $\pm$ std, $N=15$ seeds). \textbf{Bold} indicates numerically best method per row;
+$^\dagger$ indicates not significantly different from best ($p > 0.05$, paired $t$-test with Holm-Bonferroni correction). PR-AUC captures ranking quality and is particularly informative for imbalanced datasets (Civil Comments, ADE).}
+\label{tab:pr_auc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \textbf{Ref.} & \multicolumn{5}{c}{\textbf{Baselines}} & \textbf{Unc.} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-11}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{H.\ Loss} & \textbf{C.\ Wrong} & \textbf{EL2N} & \textbf{LC} &
+\textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{IMDB} & .9730 $\pm$ .0025 & .9735 $\pm$ .0029$^\dagger$ & \textbf{.9750 $\pm$ .0015} & .9704 $\pm$ .0048 & .9711 $\pm$ .0043 & .9736 $\pm$ .0029$^\dagger$ &
+.9745 $\pm$ .0039$^\dagger$ & .9737 $\pm$ .0030$^\dagger$ & .9745 $\pm$ .0039$^\dagger$ & .9744 $\pm$ .0038$^\dagger$ \\
+\textbf{ADE Corpus} & .8770 $\pm$ .0113$^\dagger$ & .8838 $\pm$ .0158$^\dagger$ & .8746 $\pm$ .0149$^\dagger$ & .8683 $\pm$ .0237$^\dagger$ & .8768 $\pm$ .0125$^\dagger$ & .8811 $\pm$ .0193$^\dagger$ &
+\textbf{.8918 $\pm$ .0254} & .8859 $\pm$ .0183$^\dagger$ & .8892 $\pm$ .0218$^\dagger$ & .8915 $\pm$ .0246$^\dagger$ \\
+\textbf{Amazon} & .9793 $\pm$ .0011$^\dagger$ & .9801 $\pm$ .0014$^\dagger$ & .9788 $\pm$ .0016$^\dagger$ & .9757 $\pm$ .0069$^\dagger$ & .9757 $\pm$ .0074$^\dagger$ & .9796 $\pm$ .0012$^\dagger$ &
+.9803 $\pm$ .0017$^\dagger$ & .9797 $\pm$ .0011$^\dagger$ & \textbf{.9804 $\pm$ .0018} & .9803 $\pm$ .0017$^\dagger$ \\
+\textbf{AG News} & .9767 $\pm$ .0049 & .9819 $\pm$ .0029 & .9858 $\pm$ .0030$^\dagger$ & .9682 $\pm$ .0074 & .9760 $\pm$ .0064 & .9797 $\pm$ .0057 & \textbf{.9864 $\pm$ .0032} & .9775 $\pm$ .0055 & .9776 $\pm$ .0057 & .9775 $\pm$ .0054 \\
+\textbf{Tweet Eval} & .9526 $\pm$ .0056$^\dagger$ & .9530 $\pm$ .0045$^\dagger$ & .9538 $\pm$ .0032$^\dagger$ & .9354 $\pm$ .0104 & .9430 $\pm$ .0083 & .9523 $\pm$ .0045$^\dagger$ & \textbf{.9574 $\pm$ .0046} & .9545 $\pm$ .0052$^\dagger$ & .9536 $\pm$ .0049$^\dagger$ & .9540 $\pm$ .0053$^\dagger$ \\
+\textbf{Civil Comments} & .5505 $\pm$ .0305 & .5771 $\pm$ .0554 & .5810 $\pm$ .0227 & .2813 $\pm$ .0482 & .4832 $\pm$ .0797 & .4984 $\pm$ .0490 & \textbf{.6347 $\pm$ .0189} & .5485 $\pm$ .0310 & .5549 $\pm$ .0357 & .5569 $\pm$ .0403 \\ \bottomrule
+\end{tabular}
+}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\caption{Macro-F1 (\%) across methods and datasets (mean $\pm$ std, $N=15$ seeds). \textbf{Bold} indicates numerically best method per
+row; $^\dagger$ indicates not significantly different from best ($p > 0.05$, paired $t$-test with Holm-Bonferroni correction). Macro-F1 is
+more discriminating on imbalanced datasets.}
+\label{tab:macro_f1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \textbf{Ref.} & \multicolumn{5}{c}{\textbf{Baselines}} & \textbf{Unc.} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-11}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{H.\ Loss} & \textbf{C.\ Wrong} & \textbf{EL2N} & \textbf{LC} &
+\textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{ADE Corpus} & 84.9$\pm$1.4 & 87.0$\pm$1.6 & 85.7$\pm$1.3 & 83.5$\pm$2.4 & 87.0$\pm$1.3 & 86.9$\pm$3.6$^\dagger$ & \textbf{89.4$\pm$0.8} &
+88.0$\pm$1.4 & 88.5$\pm$1.6$^\dagger$ & 89.3$\pm$1.1$^\dagger$ \\
+\textbf{Amazon} & 92.8$\pm$0.5 & 93.2$\pm$0.3 & 93.1$\pm$0.3 & 90.2$\pm$1.7 & 89.5$\pm$2.0 & 93.3$\pm$0.3 & \textbf{93.9$\pm$0.2} & 92.7$\pm$0.8 &
+93.7$\pm$0.3$^\dagger$ & 93.8$\pm$0.6$^\dagger$ \\
+\textbf{IMDB} & 91.7$\pm$0.5 & 92.1$\pm$0.4 & 91.6$\pm$0.5 & 90.0$\pm$1.1 & 90.4$\pm$0.9 & 91.4$\pm$1.0 & 92.7$\pm$0.4$^\dagger$ & 91.9$\pm$0.7
+& 92.7$\pm$0.3$^\dagger$ & \textbf{92.7$\pm$0.3} \\
+\textbf{AG News} & 95.0$\pm$0.3 & 95.4$\pm$0.3 & 95.7$\pm$0.4 & 91.0$\pm$2.2 & 91.7$\pm$1.4 & 95.3$\pm$0.6 & \textbf{96.4$\pm$0.4} & 94.4$\pm$1.1 &
+95.7$\pm$0.5 & 96.3$\pm$0.4$^\dagger$ \\
+\textbf{Tweet Eval} & 90.8$\pm$1.1$^\dagger$ & 89.9$\pm$2.9$^\dagger$ & 90.2$\pm$1.3 & 85.1$\pm$7.5 & 88.0$\pm$3.2 & 89.3$\pm$2.3 & 91.2$\pm$0.8$^\dagger$ &
+89.3$\pm$3.0$^\dagger$ & \textbf{91.3$\pm$0.6} & 90.6$\pm$1.4$^\dagger$ \\
+\textbf{Civil Comments} & 68.4$\pm$9.5$^\dagger$ & 70.9$\pm$9.2$^\dagger$ & \textbf{75.0$\pm$1.6} & 60.8$\pm$6.9 & 69.8$\pm$4.7 & 68.7$\pm$7.8$^\dagger$ & 74.9$\pm$3.7$^\dagger$ & 71.2$\pm$4.6 &
+74.3$\pm$7.2$^\dagger$ & 74.5$\pm$5.2$^\dagger$ \\ \bottomrule
+\end{tabular}
+}
+\end{table*}
+
+On balanced datasets (IMDB, Amazon, AG News), Macro-F1 closely mirrors accuracy since both classes contribute equally. The metric becomes more discriminating on imbalanced tasks: on Civil Comments, the gap between the no-augmentation seed baseline (68.4) and LC (74.9) is 6.5 Macro-F1 points, compared to only 1.0pp in accuracy, showing that augmentation disproportionately improves minority-class recall. The Hardness Trap is amplified under Macro-F1: High Loss drops to 60.8 on Civil Comments (vs.\ 88.2 accuracy), confirming that hardness-based selection disproportionately harms minority-class recall.
+
+% \begin{figure}[t]
+%       \centering
+%       \includegraphics[width=\columnwidth]{figures/lift_comparison.pdf}
+%       \caption{Semantic lift (error concentration ratio) for top SHAP-identified slices. 5 of 6 datasets show lift $>1$, confirming that the
+%   proxy model identifies genuine error-dense regions. IMDB (lift 0.96$\times$) is the exception, consistent with its non-significant permutation test ($p = 0.92$).}
+%       \Description{Horizontal bar chart showing semantic lift values across datasets.}
+%       \label{fig:lift}
+%   \end{figure}
+
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Error Concentration in Semantic Slices} (mean over $N{=}15$ seeds). Slices defined as top 25\% of aggregate SHAP-selected feature scores. Lift = error rate inside slice / error rate outside. Values $> 1$ confirm that errors concentrate in semantically defined regions.}
+\label{tab:per_slice}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Slice \%} & \textbf{Err In} & \textbf{Err Out} & \textbf{Lift} \\ \midrule
+\textbf{IMDB}\textsuperscript{$\dagger$} & 25.0\% & 8.8\% & 8.9\% & 1.05$\times$ \\
+\textbf{ADE} & 25.0\% & 18.4\% & 8.6\% & 2.24$\times$ \\
+\textbf{Amazon} & 25.0\% & 8.8\% & 6.4\% & 1.39$\times$ \\
+\textbf{AG News} & 25.0\% & 5.1\% & 4.7\% & 1.10$\times$ \\
+\textbf{Tweet Eval} & 25.0\% & 14.3\% & 8.7\% & 1.78$\times$ \\
+\textbf{Civil Comments} & 25.0\% & 12.4\% & 5.0\% & 2.67$\times$ \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $\dagger$ IMDB per-slice lift (1.05$\times$) uses SHAP-selected top-25\% slices;} \\
+\multicolumn{5}{l}{\footnotesize permutation test lift (0.96$\times$) uses aggregate feature-level thresholds.}
+\end{tabular}
+\end{table}
+
+\section{Detailed Regime Analysis}
+\label{sec:appendix_regime}
+
+\subsection{Boundary Confusion (IMDB)}
+IMDB represents a regime where errors do not cluster in semantic feature space (one-sided t-test, $p = 0.92$, lift 0.96$\times$). The Semantic Boundary strategy ($\mathcal{S}_{bound}$) shows no significant accuracy difference from LC. They reach 92.2\% and 92.4\% accuracy, respectively ($p = 0.15$, paired t-test).
+
+This parity masks an important distinction: the net difference of $-$811 predictions corresponds to $-$0.22 percentage points (pp) across the aggregated test sets. Furthermore, the methods show substantial divergence in \textit{which} errors they resolve: of 31,230 aggregated baseline errors, $\mathcal{S}_{bound}$ uniquely fixes 4,936 (15.8\%) that LC does not, while LC uniquely fixes 3,404 (10.9\%) that $\mathcal{S}_{bound}$ does not (Jaccard of fixed sets $= 0.48$). Semantic targeting identifies errors that uncertainty sampling misses, and vice versa.
+
+\subsection{Semantic Blind Spots (Amazon)}
+On Amazon Polarity, errors cluster in semantic feature space (permutation test: $p < 0.001$, mean lift 1.46$\times$). LC maintains a modest, non-significant lead over $\mathcal{S}_{bound}$ ($-$1,408 net predictions, $-$0.19pp on the 750k aggregated test set, $p = 0.13$), though both substantially outperform the baseline (+8,366 and +6,958 net predictions, or +1.12pp and +0.93pp, respectively).
+
+The pure semantic approach ($\mathcal{S}_{mass}$) fails on this dataset, underperforming LC by 9,006 predictions. This is consistent with the Hardness Trap: naive SHAP-based selection can pick confidently wrong samples. $\mathcal{S}_{bound}$ down-weights such samples with its boundary penalty. It also applies the statistical feature filter that $\mathcal{S}_{mass}$ lacks.
+
+\subsection{Semantic Blind Spots (ADE)}
+The ADE Corpus exhibits strong semantic structure (91.5\% of features show significant error clustering, mean lift 1.56$\times$). In this regime, both LC and our methods achieve large gains over the baseline (+2,184 and +1,974 net predictions, or +3.10pp and +2.80pp, respectively). LC leads slightly but non-significantly head-to-head ($-$210 net predictions vs.\ $\mathcal{S}_{bound}$, $-$0.30pp, $p = 0.44$), while the Hybrid strategy ($\mathcal{H}_{bound}$) directionally outperforms LC (+214 net predictions, +0.30pp, $p = 0.22$).
+
+\subsection{Boundary Confusion (Tweet Eval)}
+Tweet Eval represents a regime where semantic targeting achieves statistical parity with uncertainty sampling. Our Semantic Boundary strategy ($\mathcal{S}_{bound}$) shows a non-significant difference from LC ($-$0.41pp, Cohen's $d = -0.22$, paired CI [$-$1.47, +0.64] crosses zero), reaching 91.3\% accuracy versus LC's 91.7\%. The permutation test confirms strong semantic structure (89\% of features show significant clustering, mean lift 1.63$\times$, $p < 0.001$). However, as with IMDB, this semantic structure does not translate to statistically significant gains over LC, resulting in effective parity.
+
+\subsection{Annotation Ambiguity (Civil Comments)}
+\label{sec:civil_comments}
+Civil Comments exhibits the highest semantic structure of any dataset (100\% of features significant, lift 2.95$\times$), yet our Semantic Boundary strategy underperforms LC by 3,865 predictions ($-$1.03pp, $p < 0.001$). The cause is annotator disagreement: the pipeline's semantic slices identify subpopulations where annotators disagreed. Table~\ref{tab:annotation_ambiguity} confirms that in-slice samples sit closer to the binarization threshold (Cohen's $d = -0.73$, $p < 0.001$).
+
+\section{Extended Complementarity Analysis}
+\label{sec:appendix_complementarity}
+
+\subsection{Sample Selection Overlap Analysis}
+Semantic methods (using LLM-generated themes vs.\ NLP metrics) show high mutual agreement (mean Jaccard $= 0.69$), confirming that different feature extraction approaches converge on the same underlying error regions. In contrast, semantic methods show low overlap with LC (mean Jaccard $= 0.22$), a 3.1$\times$ difference. On average, $\sim$850 samples selected by semantic targeting are \textit{not} selected by LC.
+
+\subsection{Feature Independence Analysis}
+We computed pairwise Pearson correlations between all LLM features and NLP features across three datasets (IMDB, ADE, Amazon) with $N=5$ seeds each. Only 0.3\% of correlations exceed $|r|=0.5$, and 97\% fall below $|r|=0.3$. While correlated hypothesis clusters within the LLM feature family could still affect SHAP mass allocation, the feature ablation (Table~\ref{tab:feature_ablation}) provides a robustness check: if multicollinearity were distorting budget allocation, we would expect combined features to produce different remediation outcomes than single-family features, yet all three configurations (LLM-only, NLP-only, combined) achieve statistically indistinguishable accuracy.
+
+\subsection{Feature Ablation: Accuracy Comparison}
+All three feature configurations achieve comparable remediation accuracy, with no statistically significant differences (all pairwise $p > 0.05$). Combined with the sample overlap analysis (Jaccard $= 0.40$--$0.93$), this demonstrates that independent feature extraction methods converge on the same error regions.
+
+\subsection{The Hardness Trap Mechanism}
+
+\paragraph{Quantifying the Hardness Trap.}
+Table~\ref{tab:confidence_profile} directly measures the classifier's confidence on the samples each method selects (Figure~\ref{fig:cw_bar}). Confident Wrong selects samples with 91.2\% mean confidence and 68.0\% confidently wrong rate. $\mathcal{S}_{bound}$ reduces the confidently wrong rate to just 6.1\% (a $5.5\times$ reduction vs.\ $\mathcal{S}_{mass}$) while shifting selections toward the decision boundary. 
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/confidently_wrong_bar.pdf}
+  \caption{Fraction of confidently wrong samples in each method's selection set. Semantic Mass and Confidently Wrong baselines select
+2--3$\times$ more confidently wrong samples than Semantic Boundary.}
+  \Description{Bar chart showing percentage of confidently wrong samples per selection method.}
+  \label{fig:cw_bar}
+\end{figure*}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Confidence Profile of Selected Samples} (mean across 3 datasets $\times$ 15 seeds). Avg Conf.\ = mean $\max(p, 1{-}p)$ over selected samples. \%\,CW = fraction with confidence $> 0.9$ among errors. \%\,Boundary = fraction with margin $|p{-}0.5| < 0.1$. \%\,Errors = fraction that are actual errors.}
+\label{tab:confidence_profile}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Avg Conf.} & \textbf{\% CW} & \textbf{\% Bndry} & \textbf{\% Err} \\ \midrule
+$\mathcal{S}_{bound}$ & 0.698 & 6.1 & 27.0 & 99.3 \\
+$\mathcal{S}_{mass}$ (Pure SHAP) & 0.793 & 33.4 & 15.4 & 100.0 \\
+LC & 0.575 & 0.0 & 70.8 & 45.7 \\
+Conf.\ Wrong & 0.912 & 68.0 & 0.0 & 100.0 \\
+High Loss & 0.853 & 45.7 & 7.0 & 85.0 \\
+EL2N & 0.802 & 14.8 & 13.6 & 46.8 \\
+Random & 0.934 & 2.9 & 3.3 & 9.1 \\
+$\mathcal{H}_{bound}$ & 0.621 & 2.9 & 60.6 & 67.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Test-Set Specificity Analysis} Test Lift = error concentration in semantic slices on held-out test data. LC Spec.\ and Det Spec.\ = mean specificity ratio. Paired $p$ = paired $t$-test comparing Det vs.\ LC specificity.}
+\label{tab:test_specificity}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Test Lift} & \textbf{LC Spec.} & \textbf{Det Spec.} & \textbf{Paired $p$} & \textbf{Det${>}1$ $p$} \\ \midrule
+ADE & 2.28$\times$ & 8.42 & 9.51 & 0.77 & 0.014* \\
+Civil Comments & 2.97$\times$ & 6.87 & 9.28 & 0.76 & 0.18 \\
+Tweet Eval & 1.14$\times$ & 2.52 & 3.12 & 0.65 & 0.028* \\
+IMDB & 1.10$\times$ & 3.08 & 7.20 & 0.41 & 0.13 \\
+AG News & 0.85$\times$ & 0.82 & 0.97 & 0.25 & 0.58 \\
+Amazon & 0.71$\times$ & 2.28 & 2.07 & 0.88 & 0.10 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize * $p < 0.05$. Both methods concentrate improvement in semantic slices} \\
+\multicolumn{6}{l}{\footnotesize where errors exist (4/6 datasets). No significant difference between methods.}
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Complementarity Analysis via Discordant Pairs ($N=15$ seeds, aggregated). Large discordant counts indicate methods target different errors.}
+\label{tab:full_overlap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Comparison} & \textbf{A wins} & \textbf{B wins} & \textbf{Discordant} & \textbf{Net} & \textbf{Net \%} \\ \midrule
+\textbf{IMDB} & $\mathcal{S}_{bound}$ vs LC & 9,626 & 10,437 & 20,063 & $-$811 & $-$0.22\% \\
+& $\mathcal{S}_{bound}$ vs HL & 20,348 & 11,624 & 31,972 & +8,724 & +2.33\% \\
+& $\mathcal{S}_{bound}$ vs CW & 20,880 & 12,035 & 32,915 & +8,845 & +2.36\% \\ \midrule
+\textbf{Amazon} & $\mathcal{S}_{bound}$ vs LC & 13,500 & 14,908 & 28,408 & $-$1,408 & $-$0.19\% \\
+& $\mathcal{S}_{bound}$ vs HL & 43,433 & 17,258 & 60,691 & +26,175 & +3.49\% \\
+& $\mathcal{S}_{bound}$ vs CW & 52,925 & 21,401 & 74,326 & +31,524 & +4.20\% \\ \midrule
+\textbf{ADE} & $\mathcal{S}_{bound}$ vs LC & 2,778 & 2,988 & 5,766 & $-$210 & $-$0.30\% \\
+& $\mathcal{S}_{bound}$ vs HL & 6,218 & 2,933 & 9,151 & +3,285 & +4.66\% \\ \midrule
+\textbf{Tweet Eval} & $\mathcal{S}_{bound}$ vs LC & 2,376 & 2,771 & 5,147 & $-$395 & $-$0.42\% \\ \midrule
+\textbf{AG News} & $\mathcal{S}_{bound}$ vs LC & 742 & 1,121 & 1,863 & $-$379 & $-$0.66\% \\ \midrule
+\textbf{Civil Comments} & $\mathcal{S}_{bound}$ vs LC & 6,445 & 10,310 & 16,755 & $-$3,865 & $-$1.03\% \\ \bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Why the Hybrid Strategy Works}
+The Hybrid Strategy ($\mathcal{H}_{bound}$) combines 50\% semantic selection with 50\% uncertainty selection, achieving near-parity with LC across all datasets. On ADE, $\mathcal{H}_{bound}$ outperforms LC by +442 net predictions ($p < 0.001$). $\mathcal{S}_{bound}$'s boundary penalty operates locally within semantic slices, while $\mathcal{H}_{bound}$'s LC component operates globally, capturing model-wide uncertainty patterns including high-uncertainty regions outside identified semantic slices. These roles are complementary.
+
+\subsection{Prediction-Level Validation}
+\label{sec:per_seed_mcnemar}
+
+To validate that the paired t-test conclusions hold at the individual prediction level, we additionally compute per-seed McNemar's exact tests on prediction disagreements (Table~\ref{tab:per_seed_mcnemar}). On IMDB (4 $\mathcal{S}_{bound}$ wins, 11 LC wins) and Tweet Eval (9 $\mathcal{S}_{bound}$ wins, 5 LC wins), seed-level results confirm statistical parity: neither method wins a majority of seeds, consistent with the paired t-test CIs that include zero. On ADE, Amazon, AG News, and Civil Comments, LC wins the majority of seeds, consistent with the paired t-test analysis showing LC advantage. Importantly, even on datasets where LC dominates, $\mathcal{S}_{bound}$ wins individual seeds with significance (e.g., 3 of 15 on Amazon, 2 of 15 on ADE), confirming that the complementarity reported in Section~\ref{sec:complementarity} is genuine.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Per-Seed Prediction-Level Validation: $\mathcal{S}_{bound}$ vs.\ LC.} ``$\mathcal{S}_{bound}$/LC wins'' = seeds where each method has more correct predictions. ``Sig.'' = seeds reaching $p < 0.05$ via McNemar's test (S = $\mathcal{S}_{bound}$, L = LC). ``Agg.\ $p$'' = aggregated McNemar across all seeds (supplementary to paired t-test).}
+\label{tab:per_seed_mcnemar}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{$\mathcal{S}_{bound}$} & \textbf{LC} & \textbf{Tie} & \textbf{Sig.} & \textbf{Agg.\ $p$} \\ \midrule
+\textbf{IMDB} & 4 & 11 & 0 & 3S/8L & $1.1{\times}10^{-8}$ \\
+\textbf{ADE Corpus} & 4 & 10 & 1 & 2S/7L & $5.9{\times}10^{-3}$ \\
+\textbf{Amazon} & 6 & 9 & 0 & 3S/7L & $6.9{\times}10^{-17}$ \\
+\textbf{AG News} & 3 & 11 & 1 & 0S/8L & $1.5{\times}10^{-18}$ \\
+\textbf{Tweet Eval} & 9 & 5 & 1 & 5S/3L & $3.9{\times}10^{-8}$ \\
+\textbf{Civil Comments} & 3 & 12 & 0 & 0S/12L & $1.5{\times}10^{-197}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Qualitative Analysis: Interpretable Failure Modes}
+\label{sec:appendix_qualitative}
+
+The semantic features surfaced by our pipeline correspond to interpretable failure patterns. We observe two primary mechanisms:
+
+\subsection{Conflicting Signals (Hard Negatives)}
+The pipeline frequently selects samples where semantic cues superficially align with the opposing class. For instance, the feature ``Positive feedback on usability'' receives high SHAP attribution for negative reviews containing phrases like ``Cheap plastic... lid cracked.''
+
+\subsection{Semantic Ambivalence}
+The pipeline also detects missing or ambivalent signals: mixed-sentiment reviews flagged as high-risk despite having near-zero NLI scores for satisfaction-related features. The near-zero NLI score indicates semantic ambivalence, and the positive SHAP value indicates this ambivalence is predictive of failure.
+
+\subsection{Slice Coherence Assessment}
+\label{sec:appendix_slice_coherence}
+
+To assess whether the top SHAP features describe coherent semantic patterns, we examine the highest-ranked LLM-generated features per dataset alongside the error samples that score highest on each feature via NLI grounding. Table~\ref{tab:slice_coherence} presents representative examples.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Slice Coherence: Top SHAP Features and Representative Error Samples.} For each dataset, we show the highest-importance LLM feature from the proxy model, its XGBoost importance, and two misclassified samples with the highest NLI scores for that feature. Error direction indicates whether the model produced a false positive (FP) or false negative (FN).}
+\label{tab:slice_coherence}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{1.4cm}p{3.8cm}cp{1cm}p{10cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Feature} & \textbf{Imp.} & \textbf{Dir.} & \textbf{Sample (truncated)} \\ \midrule
+\multirow{4}{*}{IMDB}
+ & \multirow{2}{3.8cm}{Failure to resonate}
+ & \multirow{2}{*}{.032}
+ & FP & ``A novel by Remarque. A cast that looks great on paper [\ldots] It's a pity there's no synergy here. The bits and pieces never coalesce.'' \\
+ & & & FN & ``Although the lead actress is strikingly beautiful, the plot stands little chance of acceptance because too many distracting details face the audience [\ldots]'' \\ \cmidrule(l){2-5}
+ & \multirow{2}{3.8cm}{Powerful performances}
+ & \multirow{2}{*}{.023}
+ & FN & ``This is a hard-boiled Warner Brothers film starring a very young Barbara Stanwyck. A consummate master at portraying Machiavellian cool [\ldots]'' \\
+ & & & FN & ``Gentleman Jim is another case of print the legend, with Errol Flynn playing the legendary boxer as a brash but charismatic social climber [\ldots]'' \\ \midrule
+\multirow{4}{*}{\shortstack[l]{ADE\\Corpus}}
+ & \multirow{2}{3.8cm}{Neurologic disturbances post-medication changes}
+ & \multirow{2}{*}{.024}
+ & FN & ``After therapy for diabetic coma with insulin [\ldots] the patient complained of increasing myalgia, developed a high fever and respiratory and metabolic acidosis and lost consciousness.'' \\
+ & & & FN & ``Neurologic symptoms resolved after stopping CAP for 4 weeks in Patient A, with no recurrence after reinitiating CAP alone at 2000 mg/m\textsuperscript{2}.'' \\ \cmidrule(l){2-5}
+ & \multirow{2}{3.8cm}{Skin reactions to medications}
+ & \multirow{2}{*}{.016}
+ & FN & ``A child in whom a phenobarbital hypersensitivity drug reaction developed which consisted of fever, a pruritic desquamating erythrodermic rash, alopecia [\ldots]'' \\
+ & & & FN & ``From 1996 to 2002 several medications were changed due to their adverse effects: indinavir (renal colic and fever), nelfinavir (cutaneous rash) [\ldots]'' \\ \midrule
+\multirow{4}{*}{\shortstack[l]{Civil\\Comm.}}
+ & \multirow{2}{3.8cm}{Name-calling and personal attacks}
+ & \multirow{2}{*}{.073}
+ & FN & ``Your comment is wholly uncivil and judgemental. But given NCR's leanings, my comment here will be deleted and yours applauded. -- telling me that I hate all women [\ldots]'' \\
+ & & & FP & ```Nate Silver is a hack?' Wow, another name-calling personal attack and uncivil comment [\ldots] You're on a roll.'' \\ \cmidrule(l){2-5}
+ & \multirow{2}{3.8cm}{Sarcasm and aggressive rhetoric}
+ & \multirow{2}{*}{.021}
+ & FN & ``Ahmad -- you'll get plenty of time to dream about those 72 virgins. You'll probably spend most waking hours, however, guarding your [\ldots]'' \\
+ & & & FP & ``Look there a hill lets plow into it. Yea Jim great ide. [\ldots] No and I'm an angry white male drunk as hell.'' \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Several patterns emerge. On IMDB, ``Powerful performances'' consistently captures false negatives where the model misreads nuanced praise (analytical language about acting craft) as negative sentiment. ``Failure to resonate'' captures errors in both directions: reviews that acknowledge technical quality while expressing emotional disconnection use mixed signals that confuse the classifier. On ADE, the medical features correspond to precise clinical categories: ``Skin reactions to medications'' surfaces exclusively dermatological ADEs (rash, erythroderma, alopecia), while ``Neurologic disturbances post-medication changes'' targets neurological symptoms triggered by dose adjustments. On Civil Comments, ``Name-calling and personal attacks'' is the dominant feature (importance 0.073, 3.5$\times$ the next feature), and it captures both direct insults and meta-commentary about insults; the model struggles to distinguish toxic language from descriptions of toxic language. These examples illustrate that the pipeline's semantic features describe genuine, interpretable failure patterns rather than arbitrary groupings.
+
+\subsection{Quantitative Slice Coherence}
+\label{sec:appendix_quantitative_coherence}
+
+We evaluate slice coherence quantitatively along two axes: \textit{seed stability} (do the same features emerge across random seeds?) and \textit{embedding coherence} (are sliced samples more similar in embedding space than random error samples?). Table~\ref{tab:quant_coherence} reports both metrics.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Quantitative Slice Coherence.} \textit{Seed stability}: pairwise Jaccard similarity of the top-10 SHAP features across
+seeds (higher = more consistent). ``Stable'' = features appearing in $\geq$50\% of seeds. \textit{Embedding coherence}: mean pairwise
+cosine similarity within top-decile slices vs.\ random error samples of equal size, with Welch's $t$-test.}
+\label{tab:quant_coherence}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Seed Stability}} & \multicolumn{3}{c}{\textbf{Embedding Coherence}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Dataset} & \textbf{$N$} & \textbf{Jaccard} & \textbf{Stable} & \textbf{Slice} & \textbf{Random} & \textbf{$p$} \\ \midrule
+IMDB & 15 & .78{\scriptsize$\pm$.09} & 9/10 & .365 & .345 & $<$\!$10^{-4}$ \\
+ADE Corpus & 15 & .52{\scriptsize$\pm$.13} & 9/10 & .460 & .429 & $<$\!$10^{-5}$ \\
+Amazon & 15 & .64{\scriptsize$\pm$.11} & 9/10 & .344 & .297 & $<$\!$10^{-5}$ \\
+AG News & 15 & .62{\scriptsize$\pm$.11} & 10/10 & .319 & .261 & $<$\!$10^{-4}$ \\
+Tweet Eval & 15 & .57{\scriptsize$\pm$.25} & 8/10 & .382 & .341 & $<$\!$10^{-4}$ \\
+Civil Comments & 15 & .63{\scriptsize$\pm$.12} & 9/10 & .371 & .346 & $<$\!$10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Seed stability.} On all six datasets, the top-10 SHAP features are consistent across seeds: mean pairwise Jaccard ranges from 0.52 (ADE) to 0.78 (IMDB), with 8--10 of 10 features appearing in the majority of seeds.
+This indicates that the proxy model identifies consistent failure-associated features regardless of random initialization, data splitting, and model training variance.
+
+\paragraph{Embedding coherence.} On all six datasets, samples in the top decile of each SHAP feature have significantly higher pairwise cosine similarity than equal-sized random error samples (all $p < 10^{-3}$, Welch's $t$-test). The effect ranges from modest (1.06$\times$ on IMDB) to substantial (1.23$\times$ on AG News), confirming that semantic slices correspond to real structure in the embedding space, not arbitrary partitions.
+
+\section{Extended Discussion}
+\label{sec:appendix_discussion}
+
+\subsection{The Hardness Trap: Why Difficulty-Based Selection Fails}
+High Loss and Confident Wrong methods select samples where the model assigned high confidence to the wrong class. Such samples are disproportionately outliers, annotation errors, or edge cases that do not generalize. By requiring that selected samples be explainable by consistent semantic features, our method applies an implicit quality filter: it targets samples that are hard for \textit{systematic} reasons (shared semantic properties) rather than hard for \textit{idiosyncratic} reasons (mislabeling, ambiguity, distributional outliers).
+
+\subsection{The Methodological Contribution of Boundary Awareness}
+Pure semantic selection ($\mathcal{S}_{mass}$) falls below random selection on four of six datasets. $\mathcal{S}_{bound}$ down-weights samples far from the decision margin and filters features statistically. It does not fall below random selection on any dataset (Table~\ref{tab:main_results}).
+
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Permutation Test Robustness to Slice Threshold.} Mean lift and $p$-values (one-sided $t$-test for mean lift $> 1$) across four percentile thresholds. All six datasets, 15 seeds each, 1{,}000 permutations.}
+\label{tab:threshold_robustness}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Mean Lift}} & \multicolumn{4}{c}{\textbf{Aggregate $p$-value}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{Dataset} & \textbf{P75} & \textbf{P80} & \textbf{P90} & \textbf{P95} & \textbf{P75} & \textbf{P{\!}80} & \textbf{P{\!}90} & \textbf{P{\!}95} \\ \midrule
+Civil Comments & 2.23 & 2.42 & 2.95 & 3.20 & $<$\!$10^{-36}$ & $<$\!$10^{-34}$ & $<$\!$10^{-30}$ & $<$\!$10^{-29}$ \\
+ADE Corpus & 1.72 & 1.72 & 1.56 & 1.47 & $<$\!$10^{-37}$ & $<$\!$10^{-35}$ & $<$\!$10^{-24}$ & $<$\!$10^{-15}$ \\
+Tweet Eval & 1.69 & 1.68 & 1.63 & 1.61 & $<$\!$10^{-38}$ & $<$\!$10^{-33}$ & $<$\!$10^{-22}$ & $<$\!$10^{-15}$ \\
+Amazon & 1.35 & 1.37 & 1.46 & 1.59 & $<$\!$10^{-11}$ & $<$\!$10^{-9}$ & $<$\!$10^{-8}$ & $<$\!$10^{-9}$ \\
+AG News & 1.49 & 1.53 & 1.68 & 1.76 & $<$\!$10^{-36}$ & $<$\!$10^{-33}$ & $<$\!$10^{-28}$ & $<$\!$10^{-22}$ \\
+IMDB & 0.97 & 0.96 & 0.96 & 0.92 & 0.96 & 0.97 & 0.92 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Sensitivity to the Remediation Budget ($B$)}
+\label{sec:appendix_target_n}
+
+We evaluate budget sensitivity on all six datasets ($N{=}5$ seeds each) across acquisition budgets $B \in \{500, 1{,}000, 2{,}000\}$. Table~\ref{tab:budget_sensitivity} reports mean accuracy $\pm$ standard deviation for key methods.
+
+\begin{table*}[h]
+\centering\small
+\caption{\textbf{Budget Sensitivity} (\%, $N{=}5$ seeds). \textbf{Bold} = best budget per method-dataset. The default budget of $B{=}1{,}000$ yields near-optimal performance across datasets, validating it as a robust default. On most datasets, increasing the budget to $B{=}2{,}000$ results in diminishing returns or slight regressions for semantic targeting due to dilution of the top semantic signal.}
+\label{tab:budget_sensitivity}
+\resizebox{0.75\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Method} & $B{=}500$ & $B{=}1{,}000$ & $B{=}2{,}000$ \\ \midrule
+\multirow{5}{*}{\textbf{ADE Corpus}}
+& Seed & 89.2 $\pm$ 0.8 & 88.0 $\pm$ 0.8 & 89.2 $\pm$ 0.8 \\
+& Random & 88.8 $\pm$ 1.3 & 89.5 $\pm$ 1.3 & 89.7 $\pm$ 1.7 \\
+& LC & 89.4 $\pm$ 0.7 & \textbf{91.4 $\pm$ 0.6} & 91.1 $\pm$ 0.6 \\
+& $\mathcal{S}_{bound}$ & 90.1 $\pm$ 1.8 & \textbf{91.1 $\pm$ 0.5} & 90.8 $\pm$ 0.4 \\
+& $\mathcal{H}_{bound}$ & 89.4 $\pm$ 1.5 & \textbf{91.6 $\pm$ 0.7} & 91.2 $\pm$ 0.9 \\ \midrule
+\multirow{5}{*}{\textbf{IMDB}}
+& Seed & 91.8 $\pm$ 0.4 & \textbf{92.1 $\pm$ 0.2} & 91.8 $\pm$ 0.4 \\
+& Random & 91.0 $\pm$ 0.7 & \textbf{92.1 $\pm$ 0.3} & 91.9 $\pm$ 0.5 \\
+& LC & 92.1 $\pm$ 0.6 & 92.7 $\pm$ 0.5 & \textbf{92.8 $\pm$ 0.5} \\
+& $\mathcal{S}_{bound}$ & 92.1 $\pm$ 0.3 & \textbf{92.8 $\pm$ 0.2} & 91.8 $\pm$ 0.7 \\
+& $\mathcal{H}_{bound}$ & \textbf{92.4 $\pm$ 0.2} & \textbf{92.8 $\pm$ 0.2} & 92.3 $\pm$ 0.9 \\ \midrule
+\multirow{5}{*}{\textbf{AG News}}
+& Seed & \textbf{94.9 $\pm$ 0.2} & 94.9 $\pm$ 0.2 & 94.9 $\pm$ 0.3 \\
+& Random & 95.0 $\pm$ 0.3 & 95.3 $\pm$ 0.3 & \textbf{95.8 $\pm$ 0.5} \\
+& LC & 95.7 $\pm$ 0.5 & 96.4 $\pm$ 0.5 & \textbf{96.8 $\pm$ 0.2} \\
+& $\mathcal{S}_{bound}$ & \textbf{95.6 $\pm$ 0.4} & 95.5 $\pm$ 0.6 & 94.0 $\pm$ 0.3 \\
+& $\mathcal{H}_{bound}$ & 95.8 $\pm$ 0.3 & \textbf{96.4 $\pm$ 0.3} & 95.7 $\pm$ 0.4 \\ \midrule
+\multirow{5}{*}{\textbf{Amazon}}
+& Seed & 92.9 $\pm$ 0.3 & 92.6 $\pm$ 0.7 & \textbf{93.0 $\pm$ 0.3} \\
+& Random & 93.0 $\pm$ 0.4 & \textbf{93.3 $\pm$ 0.4} & 93.1 $\pm$ 0.4 \\
+& LC & 93.5 $\pm$ 0.5 & 93.7 $\pm$ 0.3 & \textbf{93.9 $\pm$ 0.7} \\
+& $\mathcal{S}_{bound}$ & 93.2 $\pm$ 0.3 & \textbf{93.8 $\pm$ 0.2} & 93.0 $\pm$ 0.9 \\
+& $\mathcal{H}_{bound}$ & 93.1 $\pm$ 0.5 & \textbf{93.3 $\pm$ 0.9} & 93.1 $\pm$ 1.3 \\ \midrule
+\multirow{5}{*}{\textbf{Civil Comments}}
+& Seed & \textbf{93.5 $\pm$ 0.4} & 93.1 $\pm$ 0.7 & 93.2 $\pm$ 0.7 \\
+& Random & \textbf{93.2 $\pm$ 0.5} & 93.2 $\pm$ 0.7 & 93.1 $\pm$ 0.9 \\
+& LC & 93.7 $\pm$ 1.3 & 94.1 $\pm$ 0.4 & \textbf{94.2 $\pm$ 0.5} \\
+& $\mathcal{S}_{bound}$ & \textbf{93.3 $\pm$ 1.1} & 92.8 $\pm$ 1.2 & 91.0 $\pm$ 2.4 \\
+& $\mathcal{H}_{bound}$ & 92.9 $\pm$ 0.9 & \textbf{94.0 $\pm$ 0.5} & 93.2 $\pm$ 1.4 \\ \midrule
+\multirow{5}{*}{\textbf{Tweet Eval}}
+& Seed & 90.6 $\pm$ 1.4 & \textbf{90.8 $\pm$ 1.5} & 90.6 $\pm$ 1.4 \\
+& Random & \textbf{91.1 $\pm$ 1.0} & 90.7 $\pm$ 1.0 & 91.0 $\pm$ 0.4 \\
+& LC & 91.5 $\pm$ 0.6 & \textbf{92.0 $\pm$ 0.6} & 91.1 $\pm$ 0.7 \\
+& $\mathcal{S}_{bound}$ & 90.7 $\pm$ 1.5 & \textbf{91.9 $\pm$ 0.6} & 91.1 $\pm$ 0.6 \\
+& $\mathcal{H}_{bound}$ & \textbf{91.5 $\pm$ 1.2} & 90.9 $\pm$ 1.2 & 91.1 $\pm$ 1.0 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+$B{=}1{,}000$ is optimal or near-optimal for all methods on most datasets. On datasets like IMDB, Amazon, and Tweet Eval, $\mathcal{S}_{bound}$ shows a clear inverted-U pattern, peaking at $B{=}1{,}000$. Increasing the budget to $B{=}2{,}000$ generally causes a drop in accuracy for semantic targeting, which is expected: targeting too deeply into the failure regions dilutes the purity of the semantic signal. Combined with the $\beta$ analysis, the pipeline operates reliably with its default settings ($\beta=1.0$, $B=1{,}000$).
+
+\section{Label-Free Transfer Experiment}
+\label{sec:appendix_label_free}
+
+This experiment tests whether the semantic failure structure learned by our pipeline transfers to an unlabeled pool (without LLM weak labeling), removing the need for labels at selection time (Table~\ref{tab:transfer_aug}).
+We train the XGBoost proxy model on a labeled validation set ($N_{\text{val}}{=}1000$), then score unlabeled pool samples by predicted failure probability. We compare four label-free selection strategies:
+\begin{itemize}
+    \item \textbf{Pure LC}: selects pool samples with the highest uncertainty (no semantic features).
+    \item \textbf{LC + Semantic}: ranks by training loss, then re-ranks the top candidates using NLI-grounded semantic feature scores.
+    \item \textbf{XGBoost Transfer}: applies the proxy model trained on validation-set labels to score unlabeled pool samples by predicted error probability.
+    \item \textbf{KNN ($k{=}20$)}: propagates validation-set error labels to pool samples via $k$-nearest-neighbor lookup in the semantic feature space.
+\end{itemize}
+\noindent \textit{Seed} is the reference baseline. \textit{Oracle LC} selects $B{=}1000$ samples using labels (upper bound). ``One-shot'' selects $B$ samples in a single pass; ``Iterative'' repeats selection and retraining across 5 seeds.
+
+\begin{table*}[t]
+\centering\small
+\caption{Test accuracy after retraining on label-free selected samples. Bold indicates best label-free method per dataset.}
+\label{tab:transfer_aug}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Setting} & \textbf{Method} & \textbf{IMDB} & \textbf{ADE} & \textbf{Amazon} \\ \midrule
+\multirow{3}{*}{One-shot $B{=}100$}
+ & Pure LC & \textbf{92.29} & \textbf{88.79} & 93.38 \\
+ & LC + Semantic & \textbf{92.29} & 88.35 & 93.07 \\
+ & XGBoost Transfer & 91.57 & 88.48 & \textbf{93.43} \\ \midrule
+\multirow{3}{*}{One-shot $B{=}200$}
+ & Pure LC & 90.96 & 88.97 & \textbf{93.65} \\
+ & LC + Semantic & 90.96 & \textbf{90.07} & 93.13 \\
+ & XGBoost Transfer & \textbf{91.54} & 87.52 & 93.42 \\ \midrule
+\multirow{3}{*}{\shortstack[l]{Iterative\\($N{=}5$ seeds)}}
+ & Pure LC & 91.24 $\pm$ 0.7 & \textbf{89.24 $\pm$ 1.6} & 92.81 $\pm$ 0.4 \\
+ & LC + Semantic & 91.34 $\pm$ 0.5 & 88.02 $\pm$ 1.2 & 92.97 $\pm$ 0.1 \\
+ & KNN ($k{=}20$) & \textbf{91.47 $\pm$ 0.7} & 88.93 $\pm$ 1.1 & \textbf{93.07 $\pm$ 0.2} \\ \midrule
+\multicolumn{2}{@{}l}{Seed} & 92.15 & 89.37 & 91.41 \\
+\multicolumn{2}{@{}l}{Oracle LC ($B{=}1000$)} & 92.86 & 91.09 & 94.09 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+For pure error \textit{detection}, model uncertainty (LC) dominates semantic transfer. For \textit{remediation quality}, LC+Semantic shows numerically lower variance, though the difference is not statistically significant (Levene's test, $p > 0.29$).
+
+\section{Oracle Proxy Model Calibration}
+\label{sec:appendix_metamodel}
+
+Table~\ref{tab:metamodel_calibration} reports discrimination and calibration metrics for the XGBoost proxy model across all six datasets. The proxy achieves ROC-AUC of 0.80--0.86 and Balanced Accuracy of 0.75--0.80, indicating that semantic features carry substantial signal for predicting base-model failures. PR-AUC for the failure class (0.28--0.33) reflects the difficulty of the imbalanced prediction task ($<$10\% failure rate).
+
+\section{Alternative Backbone Analysis}
+\label{sec:appendix_backbone}
+
+\begin{table*}[t]
+\centering
+\caption{Detailed ModernBERT Remediation Performance (Mean Accuracy $\pm$ Std Dev, $N=15$ seeds). \textbf{Bold} indicates numerically best method per row; $\dagger$ indicates not significantly different from best (paired t-test $p > 0.05$ after Holm-Bonferroni correction).}
+\label{tab:detailed_modernbert}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \multicolumn{1}{c}{\textbf{Reference}} & \multicolumn{5}{c}{\textbf{Baselines}} & \multicolumn{1}{c}{\textbf{Uncertainty}} &
+\multicolumn{1}{c}{\textbf{Control}} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-9} \cmidrule(lr){10-12}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{High Loss} & \textbf{Conf Wrong} & \textbf{EL2N} &
+\textbf{Least Conf}  & \textbf{Random+LC} & \textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{ADE Corpus} & 84.9 $\pm$ 3.0 & 87.2 $\pm$ 2.2 & -- & 83.1 $\pm$ 4.8 & 84.1 $\pm$ 4.5 & 86.9 $\pm$ 3.3 & 86.9 $\pm$ 2.5 & \textbf{88.7 $\pm$ 1.7} & 87.1 $\pm$ 3.7 & 87.6 $\pm$ 2.2 & 88.1 $\pm$ 1.8 \\
+\textbf{Amazon Polarity} & 94.1 $\pm$ 0.6 & 94.6 $\pm$ 0.4 & -- & 90.0 $\pm$ 1.3 & 88.6 $\pm$ 2.4 & 94.6 $\pm$ 0.6$^\dagger$ & 94.8 $\pm$ 0.5$^\dagger$ & 95.0 $\pm$ 0.4 & 93.9 $\pm$ 0.7 & 95.0 $\pm$ 0.4$^\dagger$ & \textbf{95.1 $\pm$ 0.4} \\
+\textbf{IMDB Reviews} & 93.3 $\pm$ 0.5 & 93.7 $\pm$ 0.4 & -- & 91.8 $\pm$ 1.1 & 91.6 $\pm$ 1.2 & 93.3 $\pm$ 0.7 & \textbf{94.2 $\pm$ 0.4} & 93.7 $\pm$ 0.0 & 93.3 $\pm$ 0.8 & 93.4 $\pm$ 1.0 & 94.1 $\pm$ 0.5$^\dagger$ \\
+\textbf{AG News} & 94.6 $\pm$ 0.6 & 94.9 $\pm$ 0.8 & -- & 91.0 $\pm$ 1.2 & 91.2 $\pm$ 1.0 & 95.1 $\pm$ 0.8 & 95.7 $\pm$ 0.5$^\dagger$ & 95.1 $\pm$ 0.7 & 94.7 $\pm$ 0.6 & 95.5 $\pm$ 0.4 & \textbf{95.8 $\pm$ 0.4} \\
+\textbf{Tweet Eval} & 89.0 $\pm$ 1.7 & 89.2 $\pm$ 2.1 & -- & 84.5 $\pm$ 3.2 & 84.4 $\pm$ 4.4 & 89.0 $\pm$ 2.3 & 89.9 $\pm$ 1.9 & \textbf{90.0 $\pm$ 1.0} & 88.2 $\pm$ 3.0 & 89.3 $\pm$ 1.3 & 89.4 $\pm$ 2.1 \\
+\textbf{Civil Comments} & 92.4 $\pm$ 0.3 & 92.7 $\pm$ 0.8 & -- & 89.5 $\pm$ 2.5 & 90.4 $\pm$ 2.2 & 91.8 $\pm$ 1.0 & 93.4 $\pm$ 0.4$^\dagger$ & 93.2 $\pm$ 0.5 & 93.3 $\pm$ 0.7$^\dagger$ & 92.6 $\pm$ 1.5 & \textbf{93.5 $\pm$ 0.5} \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{table*}[!htbp]
+\centering\small
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\caption{\textbf{Oracle Proxy Model Discrimination and Calibration.} Metrics on Out-of-Fold predictions across all static runs per dataset.}
+\label{tab:metamodel_calibration}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{ROC-AUC} & \textbf{PR-AUC (Fail)} & \textbf{Bal. Acc.} & \textbf{Brier} \\ \midrule
+\textbf{IMDB} & 0.865 $\pm$ 0.036 & 0.407 $\pm$ 0.152 & 0.804 $\pm$ 0.036 & 0.0647 \\
+\textbf{ADE Corpus} & 0.849 $\pm$ 0.057 & 0.420 $\pm$ 0.185 & 0.785 $\pm$ 0.051 & 0.0810 \\
+\textbf{Amazon} & 0.848 $\pm$ 0.015 & 0.290 $\pm$ 0.030 & 0.791 $\pm$ 0.006 & 0.0601 \\
+\textbf{AG News} & 0.866 $\pm$ 0.024 & 0.311 $\pm$ 0.078 & 0.800 $\pm$ 0.021 & 0.0393 \\
+\textbf{Tweet Eval} & 0.831 $\pm$ 0.059 & 0.355 $\pm$ 0.171 & 0.774 $\pm$ 0.052 & 0.0780 \\
+\textbf{Civil Comments} & 0.851 $\pm$ 0.021 & 0.285 $\pm$ 0.081 & 0.788 $\pm$ 0.020 & 0.0578 \\
+\bottomrule
+\end{tabular}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\caption{\textbf{Alternative Backbone Results} (\%, mean). ModernBERT and Qwen3: 15 seeds. \textbf{Bold} = numerically best augmentation per row; $^\dagger$ = paired-CI parity with the row best (Holm-Bonferroni, $p > 0.05$). HL/CW degrade accuracy on all datasets.}
+\label{tab:backbone}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Backbone} & \textbf{Dataset} & \textbf{Base} & \textbf{LC} & \textbf{HL} & \textbf{CW} & \textbf{P-I} & \textbf{P-II} & \textbf{P-III} \\ \midrule
+\multirow{6}{*}{\shortstack[l]{ModernBERT\\(15 seeds)}}
+& ADE & 84.9 & 86.9$^\dagger$ & 83.1 & 84.1 & 87.1$^\dagger$ & 87.6$^\dagger$ & \textbf{88.1} \\
+& AG News & 94.6 & 95.7$^\dagger$ & 91.0 & 91.2 & 94.7 & 95.5 & \textbf{95.8} \\
+& Amazon & 94.1 & 94.8$^\dagger$ & 90.0 & 88.6 & 93.9 & 95.0$^\dagger$ & \textbf{95.1} \\
+& Civil Comments & 92.4 & 93.4$^\dagger$ & 89.5 & 90.4 & 93.3$^\dagger$ & 92.6 & \textbf{93.5} \\
+& IMDB & 93.3 & \textbf{94.2} & 91.8 & 91.6 & 93.3 & 93.4 & 94.1$^\dagger$ \\
+& Tweet Eval & 89.0$^\dagger$ & \textbf{89.9} & 84.5 & 84.4 & 88.2$^\dagger$ & 89.3$^\dagger$ & 89.4$^\dagger$ \\ \midrule
+\multirow{6}{*}{\shortstack[l]{Qwen3-1.7B\\(15 seeds)}}
+& ADE & 91.0 & 92.1$^\dagger$ & 89.1 & 87.5 & 91.2$^\dagger$ & 91.5$^\dagger$ & \textbf{92.7} \\
+& AG News & 95.3$^\dagger$ & \textbf{95.8} & 90.8 & 90.9 & 94.6 & 95.5 & 95.6$^\dagger$ \\
+& Amazon & 95.2$^\dagger$ & \textbf{95.4} & 89.4 & 90.2 & 94.2 & 95.0$^\dagger$ & 95.3$^\dagger$ \\
+& Civil Comments & 92.9 & \textbf{93.8} & 89.0 & 90.2 & 92.9$^\dagger$ & 92.9$^\dagger$ & 93.7$^\dagger$ \\
+& IMDB & 93.3 & \textbf{94.5} & 90.5 & 90.0 & 92.1 & 93.4 & 94.0$^\dagger$ \\
+& Tweet Eval & 90.5$^\dagger$ & \textbf{91.7} & 88.2 & 88.0 & 91.2$^\dagger$ & 91.7$^\dagger$ & 91.6$^\dagger$ \\
+\bottomrule
+\end{tabular}}
+\end{minipage}
+\end{table*}
+
+\paragraph{Semantic error clustering generalizes.} At P90, both models cluster errors on the same five datasets (one-sided $t$-tests against lift 1, 15 seeds, all $p<0.001$). ModernBERT leads on four. Mean lifts (ModernBERT/DistilRoBERTa) are ADE 1.98/1.56, Amazon 1.83/1.46, AG News 1.62/1.68, Tweet Eval 1.70/1.63, and Civil Comments 3.16/2.95. On IMDB, ModernBERT's lift is 0.91 ($p=1.00$).
+
+\paragraph{The Hardness Trap generalizes.} HL and CW underperform the seed baseline on all six ModernBERT datasets, with the largest gaps on Amazon (HL 90.0 vs.\ 94.1; CW 88.6 vs.\ 94.1), AG News (91.0/91.2 vs.\ 94.6), and Civil Comments (89.5/90.4 vs.\ 92.4); the pattern mirrors DistilRoBERTa. CleanLab noise-overlap analysis on ModernBERT predictions further shows HL targeting flagged-noisy IMDB samples at 7.8\% versus 1.0\% for LC. Two of three Llama datasets show the same direction. The signature is backbone-agnostic, not a DistilRoBERTa artifact.
+
+\paragraph{$\mathcal{S}_{mass}$ instability generalizes.} On ModernBERT, $\mathcal{S}_{mass}$ trails or matches Seed on Amazon (93.9 vs.\ 94.1) and Tweet Eval (88.2 vs.\ 89.0) and runs noisy across seeds on ADE (std 3.7pp). $\mathcal{S}_{bound}$ improves over $\mathcal{S}_{mass}$ on 4 of 6 ModernBERT datasets (Amazon, AG News, Civil Comments, Tweet Eval), consistent with the combined effect of the penalty and the feature filter transferring across backbones.
+
+\paragraph{Multi-backbone parity replicates.} Under N=15 ModernBERT, paired 95\% confidence intervals (Holm-Bonferroni) place $\mathcal{H}_{bound}$ at parity with LC on all six datasets, as reported in Table~\ref{tab:backbone_ci}. $\mathcal{H}_{bound}$ is the row best on 4 of 6 datasets (ADE, Amazon, AG News, Civil Comments) while LC retains IMDB and Tweet Eval; the detailed per-method performance is summarized in Table~\ref{tab:detailed_modernbert}. Mean fix-set Jaccard between $\mathcal{H}_{bound}$ and LC is 0.576, and on 5 of 6 datasets $\mathcal{H}_{bound}$'s net (fixes minus breaks) advantage over LC is positive (largest on Amazon $+$3{,}094 and Civil Comments $+$2{,}322; the exception is Tweet Eval at $-$123). The complementarity between semantic and uncertainty selection persists on a stronger backbone.
+
+\subsection{Qwen3 Decoder Fine-Tuning Implementation}
+For the decoder backbone experiments, we fine-tune Qwen3-1.7B-Base (\texttt{Qwen/Qwen3-1.7B-Base}) using Parameter-Efficient Fine-Tuning (PEFT) via LoRA. The model weights are loaded in \texttt{bfloat16} precision.
+We configure the sequence classification adapter  (\texttt{TaskType.SEQ\_CLS}) with a rank $r=16$, scaling factor $\alpha=32$, and dropout of $0.1$. To maximize learning capacity, we target all linear projection layers: \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_proj}, \texttt{up\_proj}, and \texttt{down\_proj}.
+The model is trained using the AdamW optimizer with a constant learning rate of $2 \times 10^{-4}$, a batch size of 32, and a maximum sequence length of 512 tokens. Decoder padding is applied on the left using the end-of-sequence (\texttt{<|endoftext|>}) token. Training runs for a maximum of 12 epochs with early stopping triggered after 4 epochs of non-decreasing validation loss. Gradient checkpointing is enabled to manage memory overhead, and gradients are clipped at a maximum norm of 1.0.
+
+\section{LLM Feature Generation Engine Stability}
+\label{sec:appendix_gpt5}
+
+\begin{table*}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\caption{\textbf{Paired CIs (pp), ModernBERT N=15}. 95\% paired confidence interval for the per-seed accuracy difference (positive = method beats LC). PARITY = CI crosses zero.}
+\label{tab:backbone_ci}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{P-II vs LC} & \textbf{P-III vs LC} & \textbf{Regime (P-II / P-III)} \\ \midrule
+IMDB & $-$0.85 [$-$1.43, $-$0.26] & $-$0.12 [$-$0.53, $+$0.30] & LC win / parity \\
+ADE & $+$0.70 [$-$0.96, $+$2.35] & $+$1.18 [$-$0.53, $+$2.89] & parity / parity \\
+Amazon & $+$0.18 [$-$0.16, $+$0.51] & $+$0.24 [$-$0.10, $+$0.58] & parity / parity \\
+AG News & $-$0.20 [$-$0.47, $+$0.06] & $+$0.06 [$-$0.23, $+$0.35] & parity / parity \\
+Tweet Eval & $-$0.56 [$-$1.95, $+$0.83] & $-$0.42 [$-$1.78, $+$0.94] & parity / parity \\
+Civil Comments & $-$0.76 [$-$1.54, $+$0.02] & $+$0.14 [$-$0.20, $+$0.47] & parity / parity \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\caption{\textbf{LLM Generation Engine Ablation} (\%, $N{=}15$ seeds). Mean accuracy $\pm$ standard deviation for the Boundary-Aware Semantic Selection strategy ($\mathcal{S}_{bound}$) using features generated by two different LLM engines.}
+\label{tab:gpt5_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Dataset} & \textbf{GPT-4o-mini} & \textbf{GPT-5-mini} \\ \midrule
+ADE Corpus & 90.6 $\pm$ 1.0 & 89.6 $\pm$ 1.3 \\
+AG News & 95.7 $\pm$ 0.5 & 96.0 $\pm$ 0.4 \\
+Amazon & 93.7 $\pm$ 0.3 & 93.8 $\pm$ 0.3 \\
+Civil Comments & 92.7 $\pm$ 1.2 & 93.5 $\pm$ 0.7 \\
+IMDB Reviews & 92.7 $\pm$ 0.3 & 92.2 $\pm$ 0.5 \\
+Tweet Eval & 91.8 $\pm$ 0.5 & 91.2 $\pm$ 1.6 \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}
+\end{table*}
+
+To assess the stability of the diagnostic pipeline against different LLM generation engines, we ablated the hypothesis generation component, replacing GPT-4o-mini with GPT-5-mini. Table~\ref{tab:gpt5_ablation} reports the downstream remediation accuracy ($\mathcal{S}_{bound}$) for both engines across $N{=}15$ seeds on all six datasets.
+
+While the free-text descriptions of the generated features naturally differed between the two models, the downstream remediation performance remains statistically indistinguishable (paired $t$-test, $p > 0.05$) across the datasets. This confirms that the functional remediation parity is highly robust regardless of the specific LLM used for hypothesis induction. Detailed per-method results under the GPT-5-mini engine are reported in Table~\ref{tab:detailed_gpt5}.
+
+\begin{table*}[t]
+\centering
+\caption{Detailed GPT-5-mini Remediation Performance (Mean Accuracy $\pm$ Std Dev, $N=15$ seeds). \textbf{Bold} indicates numerically best method per row; $\dagger$ indicates not significantly different from best (paired t-test $p > 0.05$ after Holm-Bonferroni correction).}
+\label{tab:detailed_gpt5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \multicolumn{1}{c}{\textbf{Reference}} & \multicolumn{5}{c}{\textbf{Baselines}} & \multicolumn{1}{c}{\textbf{Uncertainty}} &
+\multicolumn{1}{c}{\textbf{Control}} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-9} \cmidrule(lr){10-12}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{High Loss} & \textbf{Conf Wrong} & \textbf{EL2N} &
+\textbf{Least Conf}  & \textbf{Random+LC} & \textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{ADE Corpus} & 88.1 $\pm$ 0.9$^\dagger$ & 88.6 $\pm$ 1.6$^\dagger$ & -- & 87.7 $\pm$ 3.6$^\dagger$ & 87.7 $\pm$ 3.6$^\dagger$ & 89.1 $\pm$ 0.6$^\dagger$ & 88.7 $\pm$ 1.5$^\dagger$ & 89.0 $\pm$ 1.6$^\dagger$ & 89.4 $\pm$ 0.8$^\dagger$ & \textbf{90.2 $\pm$ 0.9} & 90.0 $\pm$ 1.0$^\dagger$ \\
+\textbf{Amazon Polarity} & 92.9 $\pm$ 0.4 & 93.1 $\pm$ 0.4 & -- & 90.0 $\pm$ 1.5 & 89.7 $\pm$ 1.8 & 92.8 $\pm$ 0.8 & 93.7 $\pm$ 0.3$^\dagger$ & 93.5 $\pm$ 0.3 & 92.8 $\pm$ 0.7 & 93.3 $\pm$ 0.5 & \textbf{93.8 $\pm$ 0.3} \\
+\textbf{IMDB Reviews} & 91.6 $\pm$ 0.5 & 91.7 $\pm$ 0.5 & -- & 89.6 $\pm$ 1.4 & 89.6 $\pm$ 1.4 & 91.6 $\pm$ 0.7 & \textbf{92.4 $\pm$ 0.5} & 92.2 $\pm$ 0.4$^\dagger$ & 91.1 $\pm$ 1.2 & 92.2 $\pm$ 0.6$^\dagger$ & \textbf{92.4 $\pm$ 0.3} \\
+\textbf{AG News} & 94.9 $\pm$ 0.3 & 95.3 $\pm$ 0.3 & -- & 91.4 $\pm$ 1.2 & 91.4 $\pm$ 1.2 & 95.7 $\pm$ 0.4 & \textbf{96.3 $\pm$ 0.4} & 96.1 $\pm$ 0.4$^\dagger$ & 94.5 $\pm$ 0.6 & 95.8 $\pm$ 0.4 & 96.1 $\pm$ 0.5$^\dagger$ \\
+\textbf{Tweet Eval} & 90.5 $\pm$ 1.6$^\dagger$ & \textbf{91.5 $\pm$ 1.1} & -- & 88.2 $\pm$ 4.1$^\dagger$ & 88.2 $\pm$ 4.9$^\dagger$ & 90.8 $\pm$ 1.7$^\dagger$ & 91.2 $\pm$ 1.4$^\dagger$ & 91.1 $\pm$ 1.2$^\dagger$ & 90.3 $\pm$ 1.6$^\dagger$ & 91.2 $\pm$ 1.5$^\dagger$ & 91.2 $\pm$ 1.5$^\dagger$ \\
+\textbf{Civil Comments} & 93.3 $\pm$ 0.5 & 93.2 $\pm$ 0.8 & -- & 86.8 $\pm$ 4.7 & 86.7 $\pm$ 4.8 & 92.0 $\pm$ 1.1 & \textbf{94.1 $\pm$ 0.3} & 93.7 $\pm$ 0.6$^\dagger$ & 91.0 $\pm$ 2.5 & 93.0 $\pm$ 1.0 & 93.5 $\pm$ 0.6 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+To evaluate whether our failure discovery pipeline benefits from more advanced hypothesis generators, we evaluated GPT-5-mini on all datasets. Replacing GPT-4o-mini with GPT-5-mini for hypothesis generation yields statistically indistinguishable downstream remediation accuracy across all datasets (paired $t$-test, all $p > 0.05$; Table~\ref{tab:detailed_gpt5}).
+
+However, we observe a distinct qualitative trade-off in the complexity of the generated features. In general domains (Amazon, Tweet Eval, AG News, Civil Comments), the more descriptive and clean categories produced by GPT-5-mini significantly improve the error-predictor's discrimination. For example, on the Amazon dataset, the XGBoost failure-predictor's PR-AUC for identifying classifier errors increases from 29.05\% under GPT-4o-mini (as reported in the metamodel calibration profile, Table~\ref{tab:metamodel_calibration}) to 73.99\% under GPT-5-mini (+44.94 pp), accompanied by a substantial surge in the permutation test lift from 1.46$\times$ (9.1 SD) to 2.48$\times$ (29.47 SD), representing a more than three-fold increase in statistical effect size.
+
+Conversely, in highly specialized domains such as the ADE Corpus, the superior reasoning capacity of GPT-5-mini leads to the generation of highly technical, professional medical taxonomies (e.g., ``vanishing bile duct syndrome secondary to drugs''). While clinically precise, these narrow definitions exhibit low vocabulary overlap with the simpler natural language sentences in the corpus. Consequently, the downstream NLI model (ModernBERT) struggles to establish entailment relations, resulting in feature sparsity. This degrades the proxy model's validation PR-AUC on ADE from 42.02\% (GPT-4o-mini) to 28.72\% (GPT-5-mini, -13.29 pp), demonstrating that highly advanced generators can occasionally over-specify features beyond the semantic capacity of the underlying NLI classifier.
+
+\section{Weak Label Quality Profile}
+\label{sec:weak_label_profile}
+
+\begin{table*}[t]
+\centering
+\caption{Detailed Weakly Supervised Remediation Performance (Mean Accuracy $\pm$ Std Dev, $N=15$ seeds). \textbf{Bold} indicates the highest mean accuracy per row. $\dagger$ indicates no significant difference from the highest mean (paired t-test $p > 0.05$ after Holm-Bonferroni correction within each row). Exact-rule parsing supplies labels for the classifier--LLM disagreement proxy target. CoreSet was not run in this setting (--). High Loss and EL2N are gold-label controls that score samples using gold labels.}
+\label{tab:detailed_weak_supervision}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \multicolumn{1}{c}{\textbf{Reference}} & \multicolumn{5}{c}{\textbf{Baselines}} & \multicolumn{1}{c}{\textbf{Uncertainty}} &
+\multicolumn{1}{c}{\textbf{Control}} & \multicolumn{3}{c}{\textbf{Ours}} \\
+\cmidrule(lr){2-2} \cmidrule(lr){3-7} \cmidrule(lr){8-8} \cmidrule(lr){9-9} \cmidrule(lr){10-12}
+\textbf{Dataset} & \textbf{Seed} & \textbf{Random} & \textbf{CoreSet} & \textbf{High Loss} & \textbf{Conf Wrong} & \textbf{EL2N} &
+\textbf{Least Conf}  & \textbf{Random+LC} & \textbf{$\mathcal{S}_{mass}$} & \textbf{$\mathcal{S}_{bound}$} & \textbf{$\mathcal{H}_{bound}$} \\ \midrule
+\textbf{ADE Corpus} & 88.0 $\pm$ 1.0 & 89.7 $\pm$ 1.3 & -- & 85.1 $\pm$ 4.9 & 89.2 $\pm$ 0.9 & 89.5 $\pm$ 1.3 & \textbf{90.7 $\pm$ 0.9} & 90.6 $\pm$ 0.5$^\dagger$ & 89.6 $\pm$ 1.4 & 90.7 $\pm$ 0.9$^\dagger$ & 90.5 $\pm$ 1.2$^\dagger$ \\
+\textbf{Amazon Polarity} & 93.0 $\pm$ 0.4 & 92.9 $\pm$ 0.6 & -- & 90.9 $\pm$ 1.2 & 93.2 $\pm$ 0.4$^\dagger$ & 92.9 $\pm$ 0.8$^\dagger$ & 93.4 $\pm$ 0.5$^\dagger$ & 93.6 $\pm$ 0.5$^\dagger$ & 93.5 $\pm$ 0.5$^\dagger$ & 93.5 $\pm$ 0.6$^\dagger$ & \textbf{93.6 $\pm$ 0.4} \\
+\textbf{IMDB Reviews} & 91.4 $\pm$ 0.5 & 91.6 $\pm$ 0.7 & -- & 89.7 $\pm$ 1.6 & 91.7 $\pm$ 0.6 & 91.6 $\pm$ 0.8 & \textbf{92.3 $\pm$ 0.5} & 91.8 $\pm$ 1.1$^\dagger$ & 91.8 $\pm$ 1.4$^\dagger$ & 92.2 $\pm$ 0.5$^\dagger$ & 92.2 $\pm$ 0.8$^\dagger$ \\
+\textbf{AG News} & 94.9 $\pm$ 0.3 & 95.2 $\pm$ 0.4 & -- & 91.9 $\pm$ 2.0 & 95.0 $\pm$ 0.3 & 95.5 $\pm$ 0.4 & \textbf{96.4 $\pm$ 0.3} & 96.0 $\pm$ 0.5$^\dagger$ & 96.3 $\pm$ 0.3$^\dagger$ & 96.1 $\pm$ 0.4 & 96.2 $\pm$ 0.3$^\dagger$ \\
+\textbf{Tweet Eval} & 90.5 $\pm$ 1.6$^\dagger$ & 91.2 $\pm$ 1.3$^\dagger$ & -- & 89.4 $\pm$ 4.4$^\dagger$ & \textbf{91.5 $\pm$ 1.2} & 90.9 $\pm$ 1.4$^\dagger$ & 91.1 $\pm$ 1.5$^\dagger$ & 91.5 $\pm$ 0.6$^\dagger$ & 91.2 $\pm$ 1.6$^\dagger$ & 91.2 $\pm$ 1.9$^\dagger$ & 91.1 $\pm$ 1.1$^\dagger$ \\
+\textbf{Civil Comments} & 93.3 $\pm$ 0.5 & 93.0 $\pm$ 0.8 & -- & 87.2 $\pm$ 4.7 & 93.2 $\pm$ 0.6 & 92.3 $\pm$ 0.7 & \textbf{94.1 $\pm$ 0.3} & 93.3 $\pm$ 1.0$^\dagger$ & 93.1 $\pm$ 1.0 & 93.8 $\pm$ 0.6$^\dagger$ & 94.0 $\pm$ 0.3$^\dagger$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Weak Label Quality Profile. Agreement is measured against gold labels. Overall agreement counts unparsed outputs as non-matches. Parsed agreement and F1 use the parsed subset. Qwen3.5-9B provides the weak labels.}
+\label{tab:weak_label_quality}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Total Size} & \textbf{Unparsed (\%)} & \textbf{Agreement Overall (\%)} & \textbf{Agreement Parsed (\%)} & \textbf{TN (Count)} & \textbf{FP (Count)} & \textbf{FN (Count)} & \textbf{TP (Count)} & \textbf{Class 0 F1 (\%)} & \textbf{Class 1 F1 (\%)} \\ \midrule
+ADE Corpus & 18,812 & 3.7\% & 79.7\% & 82.8\% & 10,744 & 2,114 & 1,010 & 4,244 & 87.31\% & 73.10\% \\
+Amazon Polarity & 50,000 & 3.6\% & 91.4\% & 94.7\% & 23,078 & 1,021 & 1,517 & 22,600 & 94.79\% & 94.68\% \\
+IMDB Reviews & 25,000 & 4.1\% & 88.7\% & 92.5\% & 11,224 & 750 & 1,039 & 10,956 & 92.62\% & 92.45\% \\
+AG News & 50,000 & 2.2\% & 91.0\% & 93.0\% & 22,374 & 1,942 & 1,494 & 23,115 & 92.87\% & 93.08\% \\
+Tweet Eval & 26,073 & 6.7\% & 86.3\% & 92.5\% & 6,149 & 663 & 1,152 & 16,355 & 87.14\% & 94.74\% \\
+Civil Comments & 50,000 & 12.5\% & 71.9\% & 82.2\% & 33,449 & 6,932 & 862 & 2,504 & 89.57\% & 39.12\% \\ 
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+To characterize the performance of the LLM-generated weak labels, we evaluate the agreement between the LLM's assignments and the true labels across all six datasets. Table~\ref{tab:weak_label_quality} summarizes the total sample size, unparsed rates where the LLM could not produce a valid label due to formatting or truncation, overall agreement rate, parsed agreement rate, confusion matrix statistics and per-class F1-scores, using Qwen3.5-9B as the weak labeler. The detailed downstream remediation performance using these weakly supervised labels is provided in Table~\ref{tab:detailed_weak_supervision}.
+
+\subsection{Weak Labeler Setup and Prompts}
+The weakly supervised experiments use Qwen3.5-9B (\texttt{Qwen/Qwen3.5-9B}) as a labeler to generate proxy targets via prediction disagreement. The model is run in \texttt{bfloat16} precision on a single GPU. We prompt the model using a system instruction combined with two-shot demonstrations containing reasoning traces:
+\begin{verbatim}
+System: You are a helpful classification assistant.
+You can think step-by-step
+in <think> tags, but your reasoning MUST be
+extremely brief (under 50 words).
+DO NOT summarize the plot.
+Focus ONLY on extracting the sentiment/category.
+You MUST put your final answer inside <label> and </label> tags.
+The label must be exactly one of the allowed classes.
+\end{verbatim}
+\begin{sloppypar}
+An example request is \emph{``Classify the following text as either 'positive' or 'negative'.''} Decoding is greedy (\texttt{temperature=0.0}, \texttt{do\_sample=False}) with \texttt{max\_new\_tokens=1024}. We take the last valid \texttt{<label>} match. Pool texts are matched to labels using lowercased keys that retain only ASCII letters and digits. Each key takes its last label. Labeling runs once per dataset at about 4--6\,s per sample on one RTX 6000 GPU (an estimated 27 GPU-hours for 25{,}000 IMDB texts). The two Civil Comments demonstrations come from its training file and occur in the evaluation pool in 15 and 14 of the 15 seeds, respectively.
+\end{sloppypar}
+
+\fi % end \ifextended (extended-only appendix)
+
+%% ===== DRAFT CANDIDATES (2026-11-29): undecided proceedings-appendix material, in BOTH builds, kept here until the
+%% user decides what stays (CAMERA_READY_MASTER.md 2b/2c). Placed after the extended appendix so the extended
+%% letters that the main text cites do not change. Sources: candidates/README.md. =====
+\section{Additional Results}
+\label{sec:appendix_candidates}
+\input{candidates/c1_tost_ci}
+\input{candidates/c5_concepts}
+\input{candidates/c2_weak_compact}
+\input{candidates/c3_budget}
+\input{candidates/c6_chunk_case}
+\input{candidates/c4_mapreduce}
+\input{candidates/c7_threshold}
+\input{candidates/c8_compute}
+\input{candidates/c9_feature}
+\end{document}
+

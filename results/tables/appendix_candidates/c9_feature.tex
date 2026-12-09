@@ -1,0 +1,14 @@
+% Source: extended tab:feature_ablation
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Feature Ablation: Remediation Accuracy} ($N{=}5$ seeds). Comparison of full (LLM + NLP), LLM-only, and NLP-only feature sets. LC is shown for reference. No pairwise differences are statistically significant ($p > 0.05$, paired $t$-test); however, with $N{=}5$ seeds statistical power is limited and the absence of significance should not be interpreted as evidence of equivalence.}
+\label{tab:cr_feature}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Full} & \textbf{LLM-only} & \textbf{NLP-only} & \textbf{LC} \\ \midrule
+\textbf{IMDB} & 92.84 $\pm$ 0.20 & 92.65 $\pm$ 0.13 & 92.63 $\pm$ 0.18 & 92.68 \\
+\textbf{ADE} & 91.06 $\pm$ 0.45 & 90.75 $\pm$ 0.50 & 89.74 $\pm$ 1.35 & 91.45 \\
+\textbf{Amazon} & 93.81 $\pm$ 0.20 & 93.58 $\pm$ 0.34 & 93.55 $\pm$ 0.32 & 93.74 \\
+\bottomrule
+\end{tabular}
+\end{table}

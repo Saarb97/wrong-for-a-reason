@@ -1,0 +1,897 @@
+dataset,seed,proxy,rank,feature,direction,threshold,source,test_coverage,pool_lift,test_lift,test_p,test_n_slice
+ade_corpus,1,weak,1,Toxic effects from common medications,high,0.2265625,fresh,1.0,2.0802802769041375,1.9757933481447092,0.000999000999000999,569
+ade_corpus,1,weak,2,Neurologic disturbances post-medication changes,high,0.5576171875,fresh,1.0,2.2277215253639615,1.9805326406530983,0.000999000999000999,661
+ade_corpus,1,weak,3,Hypersensitivity reactions to medications,high,0.2529296875,fresh,1.0,2.021404420010624,2.0296621325142605,0.000999000999000999,645
+ade_corpus,1,weak,4,Rare side effects complicating clinical management,high,0.13483886718750004,nli_cache,1.0,1.819911598387226,1.8385306648526725,0.000999000999000999,527
+ade_corpus,1,weak,5,Drug interactions exacerbating symptoms,high,0.188232421875,fresh,1.0,2.0737385150270806,1.9105941452620874,0.000999000999000999,631
+ade_corpus,1,oracle,1,Monitoring CYP450 interactions,low,-0.89580078125,fresh,1.0,1.204545806126797,0.988045513466801,0.5534465534465535,524
+ade_corpus,2,weak,1,Toxic effects from common medications,high,0.229248046875,fresh,1.0,1.8977372311978966,1.5899751299539957,0.000999000999000999,561
+ade_corpus,2,weak,2,Hypersensitivity reactions to medications,high,0.251953125,fresh,1.0,1.5678738365848455,1.51905741675355,0.000999000999000999,649
+ade_corpus,2,weak,3,Neurologic disturbances post-medication changes,high,0.5591796875000004,fresh,1.0,1.8392816319188088,1.7747918796553235,0.000999000999000999,656
+ade_corpus,2,weak,4,Importance of side effect monitoring,high,0.05363769531250001,fresh,1.0,1.7869443497097368,1.826572111749198,0.000999000999000999,586
+ade_corpus,2,weak,5,Causality assessments for adverse reactions,high,-0.0780029296875,fresh,1.0,1.968227630974136,1.7677752842450092,0.000999000999000999,563
+ade_corpus,2,oracle,1,Toxic effects from common medications,high,0.229248046875,fresh,1.0,1.8977372311978966,1.5899751299539957,0.000999000999000999,561
+ade_corpus,2,oracle,2,Neurologic disturbances post-medication changes,high,0.5591796875000004,fresh,1.0,1.8392816319188088,1.7747918796553235,0.000999000999000999,656
+ade_corpus,2,oracle,3,Hypersensitivity reactions to medications,high,0.251953125,fresh,1.0,1.5678738365848455,1.51905741675355,0.000999000999000999,649
+ade_corpus,2,oracle,4,Drug interactions exacerbating symptoms,high,0.19123535156250004,fresh,1.0,1.6299325030825218,1.3562208915502327,0.001998001998001998,630
+ade_corpus,2,oracle,5,Investigation of new medications,high,0.09372558593750002,fresh,1.0,1.4355368834488265,1.519113819145335,0.000999000999000999,513
+ade_corpus,3,weak,1,Toxic effects from common medications,high,0.227783203125,fresh,1.0,1.743936869110701,1.3793999057443578,0.000999000999000999,565
+ade_corpus,3,weak,2,Hypersensitivity reactions to medications,high,0.2516113281250001,fresh,1.0,1.3333215029812486,1.1007922976632234,0.18581418581418582,649
+ade_corpus,3,weak,3,Neurologic disturbances post-medication changes,high,0.5596679687500004,fresh,1.0,1.696320027353107,1.1880502236975032,0.04395604395604396,656
+ade_corpus,3,weak,4,Drug interactions exacerbating symptoms,high,0.1920410156250001,fresh,1.0,1.4170903932209085,1.1062925090074411,0.15584415584415584,629
+ade_corpus,3,weak,5,Rare side effects complicating clinical management,high,0.13007812500000004,nli_cache,1.0,1.4938785426072632,1.4658408847056823,0.000999000999000999,557
+ade_corpus,3,oracle,1,Toxic effects from common medications,high,0.227783203125,fresh,1.0,1.743936869110701,1.3793999057443578,0.001998001998001998,565
+ade_corpus,3,oracle,2,Hypersensitivity reactions to medications,high,0.2516113281250001,fresh,1.0,1.3333215029812486,1.1007922976632234,0.16983016983016982,649
+ade_corpus,3,oracle,3,Neurological effects post-medication,high,0.5872070312500002,fresh,1.0,1.738204472472937,1.4990138067061145,0.000999000999000999,588
+ade_corpus,3,oracle,4,Skin reactions to medications,high,0.4359375000000001,fresh,1.0,1.8638578078324264,1.3662965064440302,0.001998001998001998,584
+ade_corpus,3,oracle,5,Neurotoxicity with anticonvulsants,high,0.11562500000000009,fresh,1.0,1.6823585456464971,1.3745342976112207,0.001998001998001998,621
+ade_corpus,4,weak,1,Toxic effects from common medications,high,0.2315673828125,fresh,1.0,1.9766594243412903,1.7936872486646782,0.000999000999000999,549
+ade_corpus,4,weak,2,Hypersensitivity reactions to medications,high,0.2516113281250001,fresh,1.0,1.8079335492604378,1.8324438191792651,0.000999000999000999,649
+ade_corpus,4,weak,3,Neurologic disturbances post-medication changes,high,0.56103515625,fresh,1.0,2.096757744443972,1.9690053036682476,0.000999000999000999,654
+ade_corpus,4,weak,4,Drug interactions exacerbating symptoms,high,0.188232421875,fresh,1.0,1.8910041826198347,1.8967209475030051,0.000999000999000999,631
+ade_corpus,4,weak,5,Rare side effects complicating clinical management,high,0.134521484375,nli_cache,1.0,1.8080606206127032,1.6690411856218785,0.000999000999000999,531
+ade_corpus,4,oracle,1,Toxic effects from common medications,high,0.2315673828125,fresh,1.0,1.9766594243412903,1.7936872486646782,0.000999000999000999,549
+ade_corpus,4,oracle,2,Neurologic disturbances post-medication changes,high,0.56103515625,fresh,1.0,2.096757744443972,1.9690053036682476,0.000999000999000999,654
+ade_corpus,4,oracle,3,Hypersensitivity reactions to medications,high,0.2516113281250001,fresh,1.0,1.8079335492604378,1.8324438191792651,0.000999000999000999,649
+ade_corpus,4,oracle,4,Causality assessments for adverse reactions,high,-0.0782470703125,fresh,1.0,2.029370342323725,2.0840937555913404,0.000999000999000999,567
+ade_corpus,4,oracle,5,Rare disease manifestations,high,0.0828857421875,fresh,1.0,1.4561391092647507,1.3008737134116306,0.004995004995004995,559
+ade_corpus,5,weak,1,Toxic effects from common medications,high,0.22578125000000004,fresh,1.0,1.2366706270432224,1.1505389980976537,0.07592407592407592,570
+ade_corpus,5,weak,2,Neurologic disturbances post-medication changes,high,0.5625,fresh,1.0,1.1728090945188758,1.1068791294209095,0.16083916083916083,651
+ade_corpus,5,weak,3,Importance of side effect monitoring,high,0.052380371093750044,fresh,1.0,1.2800625788693003,1.488205774192893,0.000999000999000999,593
+ade_corpus,5,weak,4,Hypersensitivity reactions to medications,high,0.25146484375,fresh,1.0,0.9214194062209637,0.8982122635379731,0.8711288711288712,649
+ade_corpus,5,weak,5,Investigation of new medications,high,0.093505859375,fresh,1.0,1.2845670545551084,1.302325581395349,0.001998001998001998,516
+ade_corpus,5,oracle,1,Investigation of new medications,high,0.093505859375,fresh,1.0,1.2845670545551084,1.302325581395349,0.005994005994005994,516
+ade_corpus,5,oracle,2,Hypersensitivity reactions to medications,high,0.25146484375,fresh,1.0,0.9214194062209637,0.8982122635379731,0.8821178821178821,649
+ade_corpus,5,oracle,3,Importance of pharmacokinetic monitoring,high,-0.09234619140625,fresh,1.0,1.4905313924162649,1.5591012699446434,0.000999000999000999,592
+ade_corpus,5,oracle,4,Complications from warfarin combinations,low,-0.83447265625,fresh,1.0,1.7644329896907216,1.3837458926615551,0.000999000999000999,550
+ade_corpus,5,oracle,5,Frequency of administration and compliance,high,-0.2122802734375,fresh,1.0,1.1103291747418997,1.20351676978183,0.06493506493506493,444
+ade_corpus,6,weak,1,Toxic effects from common medications,high,0.22700195312500004,fresh,1.0,1.8143221552236635,1.6210069264964335,0.000999000999000999,569
+ade_corpus,6,weak,2,Neurologic disturbances post-medication changes,high,0.5618164062500002,fresh,1.0,1.7790240588185335,1.6384830195477886,0.000999000999000999,653
+ade_corpus,6,weak,3,Hypersensitivity reactions to medications,high,0.2518554687500001,fresh,1.0,1.4119238562051855,1.3359195141847187,0.000999000999000999,649
+ade_corpus,6,weak,4,Rare side effects complicating clinical management,high,0.13337402343750004,nli_cache,1.0,1.6378316731980151,1.5688620120945576,0.000999000999000999,535
+ade_corpus,6,weak,5,Drug interactions exacerbating symptoms,high,0.19382324218750013,fresh,1.0,1.666070150322119,1.3702687464762262,0.003996003996003996,626
+ade_corpus,6,oracle,1,Toxic effects from common medications,high,0.22700195312500004,fresh,1.0,1.8143221552236635,1.6210069264964335,0.000999000999000999,569
+ade_corpus,6,oracle,2,Neurologic disturbances post-medication changes,high,0.5618164062500002,fresh,1.0,1.7790240588185335,1.6384830195477886,0.000999000999000999,653
+ade_corpus,6,oracle,3,Hypersensitivity reactions to medications,high,0.2518554687500001,fresh,1.0,1.4119238562051855,1.3359195141847187,0.001998001998001998,649
+ade_corpus,6,oracle,4,Rare disease manifestations,high,0.08510742187500009,fresh,1.0,1.3554469019569781,1.447488192357235,0.000999000999000999,548
+ade_corpus,6,oracle,5,Neurotoxicity with anticonvulsants,high,0.12247314453125024,fresh,1.0,1.835501013066741,1.7772913816689468,0.000999000999000999,602
+ade_corpus,7,weak,1,Toxic effects from common medications,high,0.22663574218750004,fresh,1.0,1.643730465878844,1.5791157362611323,0.000999000999000999,569
+ade_corpus,7,weak,2,Neurologic disturbances post-medication changes,high,0.556640625,fresh,1.0,1.7656583637959982,1.472586977121971,0.000999000999000999,664
+ade_corpus,7,weak,3,Hypersensitivity reactions to medications,high,0.24609375,fresh,1.0,1.3887694185564012,1.4928209966549446,0.000999000999000999,655
+ade_corpus,7,weak,4,Rare side effects complicating clinical management,high,0.13435058593750004,nli_cache,1.0,1.5238016336044218,1.4266912122558666,0.000999000999000999,531
+ade_corpus,7,weak,5,Importance of side effect monitoring,high,0.05394287109375001,fresh,1.0,1.7213314749975879,1.701046106160403,0.000999000999000999,580
+ade_corpus,7,oracle,1,Toxic effects from common medications,high,0.22663574218750004,fresh,1.0,1.643730465878844,1.5791157362611323,0.000999000999000999,569
+ade_corpus,7,oracle,2,Neurologic disturbances post-medication changes,high,0.556640625,fresh,1.0,1.7656583637959982,1.472586977121971,0.000999000999000999,664
+ade_corpus,7,oracle,3,Hypersensitivity reactions to medications,high,0.24609375,fresh,1.0,1.3887694185564012,1.4928209966549446,0.000999000999000999,655
+ade_corpus,7,oracle,4,Drug interactions exacerbating symptoms,high,0.1864257812500001,fresh,1.0,1.417982075715226,1.0976500194945593,0.18081918081918083,634
+ade_corpus,7,oracle,5,Investigation of new medications,high,0.095458984375,fresh,1.0,1.2407280084564802,1.1033127080215337,0.21878121878121878,503
+ade_corpus,8,weak,1,Toxic effects from common medications,high,0.22822265625000004,fresh,1.0,1.3421413750536637,1.1730876469875136,0.08491508491508491,565
+ade_corpus,8,weak,2,Neurologic disturbances post-medication changes,high,0.56005859375,fresh,1.0,1.314935439726467,1.066488473103909,0.3016983016983017,656
+ade_corpus,8,weak,3,Hypersensitivity reactions to medications,high,0.2525878906250001,fresh,1.0,1.0509220200891896,0.9134119146224912,0.8111888111888111,645
+ade_corpus,8,weak,4,Neurological effects post-medication,high,0.58984375,fresh,1.0,1.5730050664977835,1.229498967911428,0.024975024975024976,584
+ade_corpus,8,weak,5,Health observations related to treatments,high,0.61767578125,fresh,1.0,1.3984427014826002,0.9150024756560489,0.8171828171828172,664
+ade_corpus,8,oracle,1,Management of drug interactions,high,-0.08735351562499993,fresh,1.0,1.6903384299024917,1.291710260590282,0.01098901098901099,563
+ade_corpus,8,oracle,2,Toxic effects from common medications,high,0.22822265625000004,fresh,1.0,1.3421413750536637,1.1730876469875136,0.060939060939060936,565
+ade_corpus,8,oracle,3,Investigation of new medications,high,0.09443359375000004,fresh,1.0,1.3674647972244875,1.180189673340358,0.06293706293706294,507
+ade_corpus,8,oracle,4,Hypersensitivity reactions to medications,high,0.2525878906250001,fresh,1.0,1.0509220200891896,0.9134119146224912,0.8401598401598401,645
+ade_corpus,8,oracle,5,Skin reactions to medications,high,0.4342285156250001,fresh,1.0,1.5320670413348427,1.132982086406744,0.13986013986013987,585
+ade_corpus,9,weak,1,Toxic effects from common medications,high,0.224365234375,fresh,1.0,1.9767499848878678,1.770813128477362,0.000999000999000999,572
+ade_corpus,9,weak,2,Hypersensitivity reactions to medications,high,0.2509765625,fresh,1.0,1.7727437586894759,1.6268487172854362,0.000999000999000999,649
+ade_corpus,9,weak,3,Neurologic disturbances post-medication changes,high,0.56201171875,fresh,1.0,1.8264084507042253,1.6957556924246318,0.000999000999000999,653
+ade_corpus,9,weak,4,Importance of side effect monitoring,high,0.05277099609375002,fresh,1.0,1.8796087188845312,1.8269875715131187,0.000999000999000999,592
+ade_corpus,9,weak,5,Drug interactions exacerbating symptoms,high,0.1839843750000001,fresh,1.0,1.5980193977033281,1.322682826057017,0.000999000999000999,636
+ade_corpus,9,oracle,1,Toxic effects from common medications,high,0.224365234375,fresh,1.0,1.9767499848878678,1.770813128477362,0.000999000999000999,572
+ade_corpus,9,oracle,2,Hypersensitivity reactions to medications,high,0.2509765625,fresh,1.0,1.7727437586894759,1.6268487172854362,0.000999000999000999,649
+ade_corpus,9,oracle,3,Neurologic disturbances post-medication changes,high,0.56201171875,fresh,1.0,1.8264084507042253,1.6957556924246318,0.000999000999000999,653
+ade_corpus,9,oracle,4,Management of drug interactions,high,-0.087158203125,fresh,1.0,1.9964260185847031,1.7902338108435145,0.000999000999000999,561
+ade_corpus,9,oracle,5,Investigation of new medications,high,0.0933837890625,fresh,1.0,1.5383978873239434,1.4805635715498218,0.000999000999000999,516
+ade_corpus,10,weak,1,Toxic effects from common medications,high,0.23068847656250013,fresh,1.0,2.074063334628241,1.9683544896716474,0.000999000999000999,555
+ade_corpus,10,weak,2,Neurologic disturbances post-medication changes,high,0.5625976562500004,fresh,1.0,2.1022818833986934,1.91602840051434,0.000999000999000999,651
+ade_corpus,10,weak,3,Hypersensitivity reactions to medications,high,0.2541992187500002,fresh,1.0,1.8342056700793967,1.8823274941396269,0.000999000999000999,641
+ade_corpus,10,weak,4,Rare side effects complicating clinical management,high,0.1346435546875,nli_cache,1.0,1.7234513909562532,1.695229545953419,0.000999000999000999,529
+ade_corpus,10,weak,5,Causality assessments for adverse reactions,high,-0.07882080078124998,fresh,1.0,2.0035169627021103,1.99886483320029,0.000999000999000999,571
+ade_corpus,10,oracle,1,Toxic effects from common medications,high,0.23068847656250013,fresh,1.0,2.074063334628241,1.9683544896716474,0.000999000999000999,555
+ade_corpus,10,oracle,2,Neurologic disturbances post-medication changes,high,0.5625976562500004,fresh,1.0,2.1022818833986934,1.91602840051434,0.000999000999000999,651
+ade_corpus,10,oracle,3,Hypersensitivity reactions to medications,high,0.2541992187500002,fresh,1.0,1.8342056700793967,1.8823274941396269,0.000999000999000999,641
+ade_corpus,10,oracle,4,Importance of side effect monitoring,high,0.053173828125000044,fresh,1.0,1.8765334932350752,1.7932769708539709,0.000999000999000999,591
+ade_corpus,10,oracle,5,Causality assessments for adverse reactions,high,-0.07882080078124998,fresh,1.0,2.0035169627021103,1.99886483320029,0.000999000999000999,571
+ade_corpus,11,weak,1,Toxic effects from common medications,high,0.22802734375,fresh,1.0,1.542767459775145,1.2598043782021424,0.014985014985014986,565
+ade_corpus,11,weak,2,Hypersensitivity reactions to medications,high,0.2513671875000001,fresh,1.0,1.2458270533714593,1.1325115562403698,0.0979020979020979,649
+ade_corpus,11,weak,3,Neurologic disturbances post-medication changes,high,0.5576171875,fresh,1.0,1.5070276730622074,1.4162751811449956,0.000999000999000999,661
+ade_corpus,11,weak,4,Drug interactions exacerbating symptoms,high,0.18818359375000004,fresh,1.0,1.3888885331844496,1.1525565101342898,0.06793206793206794,631
+ade_corpus,11,weak,5,Skin reactions to medications,high,0.4288574218750001,fresh,1.0,1.7286595477403022,1.464427400158688,0.000999000999000999,597
+ade_corpus,11,oracle,1,Neurologic disturbances post-medication changes,high,0.5576171875,fresh,1.0,1.5070276730622074,1.4162751811449956,0.000999000999000999,661
+ade_corpus,11,oracle,2,Toxic effects from common medications,high,0.22802734375,fresh,1.0,1.542767459775145,1.2598043782021424,0.005994005994005994,565
+ade_corpus,11,oracle,3,Hypersensitivity reactions to medications,high,0.2513671875000001,fresh,1.0,1.2458270533714593,1.1325115562403698,0.08891108891108891,649
+ade_corpus,11,oracle,4,Management of drug interactions,high,-0.0858154296875,fresh,1.0,1.679769975508073,1.5973731456108853,0.000999000999000999,557
+ade_corpus,11,oracle,5,Investigation of new medications,high,0.09344482421875,fresh,1.0,1.2747190594281121,1.259485924112607,0.01098901098901099,516
+ade_corpus,12,weak,1,Toxic effects from common medications,high,0.2271972656250001,fresh,1.0,1.4026463277865888,1.1092309208396098,0.1918081918081918,566
+ade_corpus,12,weak,2,Hypersensitivity reactions to medications,high,0.25048828125,fresh,1.0,1.032429725069254,0.9673724209479494,0.6403596403596403,649
+ade_corpus,12,weak,3,Neurologic disturbances post-medication changes,high,0.5613281250000002,fresh,1.0,1.2658027836122874,0.9743046163967981,0.6303696303696303,654
+ade_corpus,12,weak,4,Importance of side effect monitoring,high,0.05377807617187502,fresh,1.0,1.4847524542911694,1.379905037384708,0.001998001998001998,584
+ade_corpus,12,weak,5,Drug interactions exacerbating symptoms,high,0.1910644531250001,fresh,1.0,1.128959239437986,0.8180610889774237,0.967032967032967,630
+ade_corpus,12,oracle,1,Management of drug interactions,high,-0.08572998046874991,fresh,1.0,1.8131769603094925,1.3626785497149643,0.001998001998001998,557
+ade_corpus,12,oracle,2,Neurologic disturbances post-medication changes,high,0.5613281250000002,fresh,1.0,1.2658027836122874,0.9743046163967981,0.6433566433566433,654
+ade_corpus,12,oracle,3,Hypersensitivity reactions to medications,high,0.25048828125,fresh,1.0,1.032429725069254,0.9673724209479494,0.6043956043956044,649
+ade_corpus,12,oracle,4,Investigation of new medications,high,0.09423828125,fresh,1.0,1.2922464770734372,1.2543212974872167,0.023976023976023976,508
+ade_corpus,12,oracle,5,Drug interactions exacerbating symptoms,high,0.1910644531250001,fresh,1.0,1.128959239437986,0.8180610889774237,0.9630369630369631,630
+ade_corpus,13,weak,1,Toxic effects from common medications,high,0.229248046875,fresh,1.0,1.3006557335783417,1.117036433950743,0.16183816183816183,561
+ade_corpus,13,weak,2,Neurologic disturbances post-medication changes,high,0.560546875,fresh,1.0,1.2668308170802824,1.104143809604186,0.16083916083916083,656
+ade_corpus,13,weak,3,Hypersensitivity reactions to medications,high,0.2512695312500002,fresh,1.0,1.0260256057702197,0.965573866635388,0.6673326673326674,649
+ade_corpus,13,weak,4,Importance of side effect monitoring,high,0.05432739257812508,fresh,1.0,1.3250387823089695,1.3021453287197233,0.004995004995004995,575
+ade_corpus,13,weak,5,Neurological effects post-medication,high,0.58984375,fresh,1.0,1.3875453560251456,1.268142389913258,0.016983016983016984,584
+ade_corpus,13,oracle,1,Management of drug interactions,high,-0.084716796875,fresh,1.0,1.6931959774961298,1.5065656026475926,0.000999000999000999,551
+ade_corpus,13,oracle,2,Investigation of new medications,high,0.09372558593750002,fresh,1.0,1.3836688169244107,1.2850118375523583,0.007992007992007992,513
+ade_corpus,13,oracle,3,Hypersensitivity reactions to medications,high,0.2512695312500002,fresh,1.0,1.0260256057702197,0.965573866635388,0.6673326673326674,649
+ade_corpus,13,oracle,4,Complications from warfarin combinations,low,-0.83544921875,fresh,1.0,1.746786116189273,1.627681660899654,0.000999000999000999,540
+ade_corpus,13,oracle,5,Drug interactions exacerbating symptoms,high,0.18806152343750004,fresh,1.0,1.0260256057702197,0.9028345187240553,0.8561438561438561,631
+ade_corpus,14,weak,1,Toxic effects from common medications,high,0.22578125000000004,fresh,1.0,1.3707666985284976,1.219954233409611,0.026973026973026972,570
+ade_corpus,14,weak,2,Neurologic disturbances post-medication changes,high,0.560546875,fresh,1.0,1.3708648277216058,1.1722587486744431,0.053946053946053944,656
+ade_corpus,14,weak,3,Hypersensitivity reactions to medications,high,0.24714355468750004,fresh,1.0,1.0535150172096752,0.8769691723816498,0.9020979020979021,653
+ade_corpus,14,weak,4,Importance of side effect monitoring,high,0.05279541015625,fresh,1.0,1.537270951658914,1.3404465334900117,0.001998001998001998,592
+ade_corpus,14,weak,5,Rare side effects complicating clinical management,high,0.133056640625,nli_cache,1.0,1.3039885893449152,1.1990513833992094,0.03396603396603397,539
+ade_corpus,14,oracle,1,Neurologic disturbances post-medication changes,high,0.560546875,fresh,1.0,1.3708648277216058,1.1722587486744431,0.052947052947052944,656
+ade_corpus,14,oracle,2,Hypersensitivity reactions to medications,high,0.24714355468750004,fresh,1.0,1.0535150172096752,0.8769691723816498,0.8971028971028971,653
+ade_corpus,14,oracle,3,Causality assessments for adverse reactions,high,-0.07753906249999998,fresh,1.0,1.598230168153314,1.3488172043010753,0.001998001998001998,558
+ade_corpus,14,oracle,4,Health observations related to treatments,high,0.61669921875,fresh,1.0,1.4226029713268247,1.109477094537679,0.13286713286713286,671
+ade_corpus,14,oracle,5,Investigation of new medications,high,0.0947265625,fresh,1.0,1.3039885893449152,1.1547549485694528,0.0959040959040959,503
+ade_corpus,15,weak,1,Toxic effects from common medications,high,0.22895507812500004,fresh,1.0,1.620046113020403,1.3272984832256505,0.000999000999000999,562
+ade_corpus,15,weak,2,Hypersensitivity reactions to medications,high,0.2550292968750001,fresh,1.0,1.2886730444480476,1.4413297476335902,0.000999000999000999,639
+ade_corpus,15,weak,3,Neurologic disturbances post-medication changes,high,0.5634765625,fresh,1.0,1.6924730672863364,1.5925914861837192,0.000999000999000999,650
+ade_corpus,15,weak,4,Importance of side effect monitoring,high,0.052001953125,fresh,1.0,1.6839318600368323,1.6502569960022846,0.000999000999000999,595
+ade_corpus,15,weak,5,Drug interactions exacerbating symptoms,high,0.19072265625000018,fresh,1.0,1.491178808575598,1.389428263214671,0.000999000999000999,630
+ade_corpus,15,oracle,1,Toxic effects from common medications,high,0.22895507812500004,fresh,1.0,1.620046113020403,1.3272984832256505,0.001998001998001998,562
+ade_corpus,15,oracle,2,Neurologic disturbances post-medication changes,high,0.5634765625,fresh,1.0,1.6924730672863364,1.5925914861837192,0.000999000999000999,650
+ade_corpus,15,oracle,3,Hypersensitivity reactions to medications,high,0.2550292968750001,fresh,1.0,1.2886730444480476,1.4413297476335902,0.000999000999000999,639
+ade_corpus,15,oracle,4,Management of drug interactions,high,-0.08541259765624998,fresh,1.0,1.8839172602169079,1.8207725082070267,0.000999000999000999,556
+ade_corpus,15,oracle,5,Investigation of new medications,high,0.09375,fresh,1.0,1.4103942227386137,1.142489449081171,0.08291708291708291,513
+amazon,1,weak,1,Challenges in returning defective products,low,-0.515625,nli_cache,1.0,1.1141760170530566,1.2210661652002435,0.001998001998001998,4884
+amazon,1,weak,2,Negative experiences driving brand distrust,low,-0.9384765625,seed_test_csv,1.0,0.40661316305131007,0.4249943334088879,1.0,5028
+amazon,1,weak,3,Claims on effectiveness not aligning with experiences,low,-0.432861328125,seed_test_csv,1.0,0.5554842775007064,0.5443998116431921,1.0,5054
+amazon,1,weak,4,Misleading advertising creating buyer's remorse,low,-0.7817871093749997,seed_test_csv,1.0,0.487369985141159,0.4878874920227591,1.0,4981
+amazon,1,weak,5,Customer engagement enhancing satisfaction levels,high,0.07044067382812491,seed_test_csv,1.0,0.7845468053491829,0.6602944077242744,1.0,5013
+amazon,1,oracle,1,Consumer feedback influencing design iterations,low,-0.1331787109375,seed_test_csv,1.0,1.6657443066379598,1.5738429502841722,0.000999000999000999,5076
+amazon,1,oracle,2,User-friendliness essential for positive interactions,low,-0.147216796875,seed_test_csv,1.0,1.3156535346696288,1.3417827744656465,0.000999000999000999,4913
+amazon,1,oracle,3,Differing user experiences lead to mixed reviews,high,0.17408447265624982,seed_test_csv,1.0,1.3075780089153046,1.3539075813309658,0.000999000999000999,5065
+amazon,1,oracle,4,Negative experiences driving brand distrust,low,-0.9384765625,seed_test_csv,1.0,0.40661316305131007,0.4249943334088879,1.0,5028
+amazon,1,oracle,5,Misleading advertising creating buyer's remorse,low,-0.7817871093749997,seed_test_csv,1.0,0.487369985141159,0.4878874920227591,1.0,4981
+amazon,2,weak,1,Overall shopping experience influences future purchases,low,-0.0080108642578125,seed_test_csv,1.0,2.4441322948954927,2.44421755603093,0.000999000999000999,5063
+amazon,2,weak,2,Impact of online reviews on buyer sentiment,low,-0.1505126953125,nli_cache,1.0,2.2316665068450727,2.154523702227955,0.000999000999000999,5123
+amazon,2,weak,3,Consumer feedback influencing design iterations,low,-0.1324462890625,seed_test_csv,1.0,1.9067028120883527,1.8091557755488976,0.000999000999000999,5118
+amazon,2,weak,4,Differing user experiences lead to mixed reviews,high,0.17529296875,seed_test_csv,1.0,1.776606018019122,1.7304622625934392,0.000999000999000999,5028
+amazon,2,weak,5,Challenges in returning defective products,low,-0.5146484375,nli_cache,1.0,1.0577053737191455,1.1459368481365098,0.000999000999000999,4925
+amazon,2,oracle,1,Overall shopping experience influences future purchases,low,-0.0080108642578125,seed_test_csv,1.0,2.4441322948954927,2.44421755603093,0.000999000999000999,5063
+amazon,2,oracle,2,Differing user experiences lead to mixed reviews,high,0.17529296875,seed_test_csv,1.0,1.776606018019122,1.7304622625934392,0.000999000999000999,5028
+amazon,2,oracle,3,Return experiences shaping future purchase patterns,low,-0.08819580078125,seed_test_csv,1.0,1.9004717571468874,1.9747324847327041,0.000999000999000999,5061
+amazon,2,oracle,4,Consumer feedback influencing design iterations,low,-0.1324462890625,seed_test_csv,1.0,1.9067028120883527,1.8091557755488976,0.000999000999000999,5118
+amazon,2,oracle,5,Frustration due to unclear instructions,high,0.033084106445312456,seed_test_csv,1.0,0.8200810726535703,0.899413664055914,0.984015984015984,5033
+amazon,3,weak,1,Overall shopping experience influences future purchases,low,-0.0079345703125,seed_test_csv,1.0,2.263261506264881,2.2552304282401034,0.000999000999000999,5099
+amazon,3,weak,2,Challenges in returning defective products,low,-0.5146484375,nli_cache,1.0,1.1307692075726203,1.1748147973665306,0.000999000999000999,4925
+amazon,3,weak,3,Negative experiences driving brand distrust,low,-0.9384765625,seed_test_csv,1.0,0.31185458681139555,0.3201966919239356,1.0,5027
+amazon,3,weak,4,Misleading advertising creating buyer's remorse,low,-0.783203125,seed_test_csv,1.0,0.4259171435524642,0.42616130707525846,1.0,4968
+amazon,3,weak,5,Claims on effectiveness not aligning with experiences,low,-0.4306640625,seed_test_csv,1.0,0.37028399994957834,0.42222539715433777,1.0,5083
+amazon,3,oracle,1,Overall shopping experience influences future purchases,low,-0.0079345703125,seed_test_csv,1.0,2.263261506264881,2.2552304282401034,0.000999000999000999,5099
+amazon,3,oracle,2,Differing user experiences lead to mixed reviews,high,0.1748046875,seed_test_csv,1.0,1.4937963585463236,1.5190324136822035,0.000999000999000999,5050
+amazon,3,oracle,3,User experiences creating personal connections to products,low,-0.174560546875,seed_test_csv,1.0,1.355486768417848,1.4323231748110403,0.000999000999000999,4890
+amazon,3,oracle,4,User-friendliness essential for positive interactions,low,-0.147216796875,seed_test_csv,1.0,1.3391937998176418,1.4333056345544863,0.000999000999000999,4917
+amazon,3,oracle,5,Discovery of defects highlighting quality control issues,low,-0.65283203125,seed_test_csv,1.0,0.7717531262241317,0.7846377760695317,1.0,4953
+amazon,4,weak,1,Overall shopping experience influences future purchases,low,-0.007988739013671826,seed_test_csv,1.0,2.460949012673151,2.5092033105583798,0.000999000999000999,5061
+amazon,4,weak,2,Differing user experiences lead to mixed reviews,high,0.174072265625,seed_test_csv,1.0,1.8353522145012195,1.7814582079280517,0.000999000999000999,5066
+amazon,4,weak,3,Frustration due to unclear instructions,high,0.034396362304687456,seed_test_csv,1.0,0.9077512525788388,0.920692295484066,0.949050949050949,4977
+amazon,4,weak,4,Disappointment in product functionality,high,0.73388671875,seed_test_csv,1.0,0.7615539203385696,0.6374108393874892,1.0,5041
+amazon,4,weak,5,Skepticism about product effectiveness,high,0.41650390625,seed_test_csv,1.0,0.9252378594191416,0.8030547093481937,1.0,5045
+amazon,4,oracle,1,Differing user experiences lead to mixed reviews,high,0.174072265625,seed_test_csv,1.0,1.8353522145012195,1.7814582079280517,0.000999000999000999,5066
+amazon,4,oracle,2,Overall shopping experience influences future purchases,low,-0.007988739013671826,seed_test_csv,1.0,2.460949012673151,2.5092033105583798,0.000999000999000999,5061
+amazon,4,oracle,3,Consumer feedback influencing design iterations,low,-0.13245849609374993,seed_test_csv,1.0,1.9422340111995284,1.883831175309165,0.000999000999000999,5117
+amazon,4,oracle,4,Frustration due to unclear instructions,high,0.034396362304687456,seed_test_csv,1.0,0.9077512525788388,0.920692295484066,0.9430569430569431,4977
+amazon,4,oracle,5,User engagement improved through clear communication,low,-0.2337646484375,seed_test_csv,1.0,1.160473536873047,1.1381621760589595,0.003996003996003996,5008
+amazon,5,weak,1,Differing user experiences lead to mixed reviews,high,0.1761474609375,seed_test_csv,1.0,2.0997806303033637,2.0970141056922715,0.000999000999000999,4999
+amazon,5,weak,2,Disappointment in product functionality,high,0.73486328125,seed_test_csv,1.0,1.028319453840009,0.8606393725388876,1.0,5017
+amazon,5,weak,3,Claims on effectiveness not aligning with experiences,high,0.41677246093749964,seed_test_csv,1.0,1.1256856665871693,1.1495293044369386,0.000999000999000999,5005
+amazon,5,weak,4,Frustration due to unclear instructions,high,0.03424072265625,seed_test_csv,1.0,0.994091649579422,1.0836331570876097,0.015984015984015984,4991
+amazon,5,weak,5,Product quality not matching customer expectations,high,0.80615234375,seed_test_csv,1.0,0.7582455397522629,0.6770838456257982,1.0,4865
+amazon,5,oracle,1,Differing user experiences lead to mixed reviews,high,0.1761474609375,seed_test_csv,1.0,2.0997806303033637,2.0970141056922715,0.000999000999000999,4999
+amazon,5,oracle,2,Frustration due to unclear instructions,high,0.03424072265625,seed_test_csv,1.0,0.994091649579422,1.0836331570876097,0.03596403596403597,4991
+amazon,5,oracle,3,Disappointment in product functionality,high,0.73486328125,seed_test_csv,1.0,1.028319453840009,0.8606393725388876,0.999000999000999,5017
+amazon,5,oracle,4,Product quality not matching customer expectations,high,0.80615234375,seed_test_csv,1.0,0.7582455397522629,0.6770838456257982,1.0,4865
+amazon,5,oracle,5,Claims on effectiveness not aligning with experiences,high,0.41677246093749964,seed_test_csv,1.0,1.1256856665871693,1.1495293044369386,0.000999000999000999,5005
+amazon,6,weak,1,Challenges in returning defective products,low,-0.51513671875,nli_cache,1.0,1.0287318423474274,1.1270924700170555,0.007992007992007992,4907
+amazon,6,weak,2,Discovery of defects highlighting quality control issues,low,-0.65283203125,seed_test_csv,1.0,0.6221099457773946,0.6610546447691561,1.0,4952
+amazon,6,weak,3,Negative experiences driving brand distrust,low,-0.93798828125,seed_test_csv,1.0,0.25057325295796395,0.21573366290344412,1.0,5058
+amazon,6,weak,4,Claims on effectiveness not aligning with experiences,low,-0.431884765625,seed_test_csv,1.0,0.36943837373574273,0.35968783812867977,1.0,5070
+amazon,6,weak,5,Misleading advertising creating buyer's remorse,low,-0.78369140625,seed_test_csv,1.0,0.2880979565033383,0.3048699503273277,1.0,4952
+amazon,6,oracle,1,Overall shopping experience influences future purchases,low,-0.008042144775390616,seed_test_csv,1.0,2.3214285714285716,2.3500223444747506,0.000999000999000999,5044
+amazon,6,oracle,2,Differing user experiences lead to mixed reviews,high,0.1744384765625,seed_test_csv,1.0,1.5974044876070201,1.5908711202187005,0.000999000999000999,5055
+amazon,6,oracle,3,Consumer feedback influencing design iterations,low,-0.1331787109375,seed_test_csv,1.0,1.7759379303395695,1.7606292100162724,0.000999000999000999,5077
+amazon,6,oracle,4,Frustration due to unclear instructions,high,0.03406677246093737,seed_test_csv,1.0,0.8176691729323309,0.7966507126879204,1.0,4991
+amazon,6,oracle,5,Product performance needing regular evaluation,high,0.1429443359375,seed_test_csv,1.0,0.8110583775474416,0.8091671333253293,1.0,5117
+amazon,7,weak,1,Challenges in returning defective products,low,-0.5166015625,nli_cache,1.0,1.0589040060186552,1.162682541158962,0.002997002997002997,4862
+amazon,7,weak,2,Discovery of defects highlighting quality control issues,low,-0.65283203125,seed_test_csv,1.0,0.6066338646780617,0.6500036253723331,1.0,4953
+amazon,7,weak,3,Differing user experiences lead to mixed reviews,high,0.17529296875,seed_test_csv,1.0,1.6533194449800472,1.5635038747234102,0.000999000999000999,5027
+amazon,7,weak,4,Negative experiences driving brand distrust,low,-0.93798828125,seed_test_csv,1.0,0.2454513170813227,0.2152860254252796,1.0,5055
+amazon,7,weak,5,Frustration with unresponsive customer service,low,-0.83740234375,nli_cache,1.0,0.8038366788138692,0.709417467961851,1.0,4943
+amazon,7,oracle,1,Overall shopping experience influences future purchases,low,-0.008088684082031242,seed_test_csv,1.0,2.3749187784275505,2.479572530111328,0.000999000999000999,5029
+amazon,7,oracle,2,Differing user experiences lead to mixed reviews,high,0.17529296875,seed_test_csv,1.0,1.6533194449800472,1.5635038747234102,0.000999000999000999,5027
+amazon,7,oracle,3,Consumer feedback influencing design iterations,low,-0.132568359375,seed_test_csv,1.0,1.8271660179298563,1.827267514802641,0.000999000999000999,5112
+amazon,7,oracle,4,Product performance needing regular evaluation,high,0.1427001953125,seed_test_csv,1.0,0.8315319801864285,0.7665041913628421,1.0,5127
+amazon,7,oracle,5,Frustration due to unclear instructions,high,0.03293762207031237,seed_test_csv,1.0,0.8317089018843405,0.8070466150124831,1.0,5038
+amazon,8,weak,1,Overall shopping experience influences future purchases,low,-0.0080337524414062,seed_test_csv,1.0,2.347101135586407,2.335958598429701,0.000999000999000999,5046
+amazon,8,weak,2,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,1.840980546953831,1.7131316045731597,0.000999000999000999,5100
+amazon,8,weak,3,Discovery of defects highlighting quality control issues,low,-0.65283203125,seed_test_csv,1.0,0.6443062833536828,0.6654935820418011,1.0,4952
+amazon,8,weak,4,Negative experiences driving brand distrust,low,-0.9375488281249997,seed_test_csv,1.0,0.2788586251621271,0.26061875984744953,1.0,5058
+amazon,8,weak,5,Misleading advertising creating buyer's remorse,low,-0.78271484375,seed_test_csv,1.0,0.3305283240848833,0.33897912307703304,1.0,4974
+amazon,8,oracle,1,Overall shopping experience influences future purchases,low,-0.0080337524414062,seed_test_csv,1.0,2.347101135586407,2.335958598429701,0.000999000999000999,5046
+amazon,8,oracle,2,Return experiences shaping future purchase patterns,low,-0.0882568359375,seed_test_csv,1.0,1.9106607289422177,1.9353406921579142,0.000999000999000999,5053
+amazon,8,oracle,3,Differing user experiences lead to mixed reviews,high,0.1751708984375,seed_test_csv,1.0,1.62995830406565,1.601934893711315,0.000999000999000999,5033
+amazon,8,oracle,4,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,1.840980546953831,1.7131316045731597,0.000999000999000999,5100
+amazon,8,oracle,5,Product performance needing regular evaluation,high,0.142822265625,seed_test_csv,1.0,0.9008517068195839,0.8681886112814223,0.996003996003996,5120
+amazon,9,weak,1,Overall shopping experience influences future purchases,low,-0.007988739013671826,seed_test_csv,1.0,2.3199251637043967,2.4587320532604124,0.000999000999000999,5061
+amazon,9,weak,2,Discovery of defects highlighting quality control issues,low,-0.65283203125,seed_test_csv,1.0,0.5827275161758435,0.6828402073794814,1.0,4952
+amazon,9,weak,3,Negative experiences driving brand distrust,low,-0.9375,seed_test_csv,1.0,0.2332183517238409,0.25042680092371544,1.0,5101
+amazon,9,weak,4,Claims on effectiveness not aligning with experiences,low,-0.43017578125,seed_test_csv,1.0,0.28033787672887456,0.3127260994948116,1.0,5094
+amazon,9,weak,5,Emotional impact of product disappointment,low,-0.94384765625,seed_test_csv,1.0,0.18705094093587954,0.25456897399598893,1.0,5018
+amazon,9,oracle,1,Overall shopping experience influences future purchases,low,-0.007988739013671826,seed_test_csv,1.0,2.3199251637043967,2.4587320532604124,0.000999000999000999,5061
+amazon,9,oracle,2,Differing user experiences lead to mixed reviews,high,0.17529296875,seed_test_csv,1.0,1.5079152958345796,1.5479799369846654,0.000999000999000999,5029
+amazon,9,oracle,3,Frustration due to unclear instructions,high,0.03381958007812491,seed_test_csv,1.0,0.8044901777362021,0.8020435709719343,0.999000999000999,5003
+amazon,9,oracle,4,Product performance needing regular evaluation,high,0.14307861328124982,seed_test_csv,1.0,0.8200810726535703,0.7090606059108234,1.0,5108
+amazon,9,oracle,5,User engagement improved through clear communication,low,-0.232666015625,seed_test_csv,1.0,0.9007704196623268,0.8578351373576382,0.998001998001998,5028
+amazon,10,weak,1,Overall shopping experience influences future purchases,low,-0.00799560546875,seed_test_csv,1.0,2.413241410778246,2.4423129808432886,0.000999000999000999,5063
+amazon,10,weak,2,Consumer feedback influencing design iterations,low,-0.133056640625,seed_test_csv,1.0,1.9388707376833139,1.8293153490263103,0.000999000999000999,5084
+amazon,10,weak,3,Differing user experiences lead to mixed reviews,high,0.17518310546874982,seed_test_csv,1.0,1.7585218222363808,1.7214747764401879,0.000999000999000999,5029
+amazon,10,weak,4,Product performance needing regular evaluation,high,0.14404296875,seed_test_csv,1.0,0.9837619999082823,0.9738612120082325,0.7112887112887113,5082
+amazon,10,weak,5,Need for user education about product uses,high,-0.0576171875,nli_cache,1.0,1.0572117983319034,1.08063020704757,0.05194805194805195,5078
+amazon,10,oracle,1,Overall shopping experience influences future purchases,low,-0.00799560546875,seed_test_csv,1.0,2.413241410778246,2.4423129808432886,0.000999000999000999,5063
+amazon,10,oracle,2,Differing user experiences lead to mixed reviews,high,0.17518310546874982,seed_test_csv,1.0,1.7585218222363808,1.7214747764401879,0.000999000999000999,5029
+amazon,10,oracle,3,Consumer feedback influencing design iterations,low,-0.133056640625,seed_test_csv,1.0,1.9388707376833139,1.8293153490263103,0.000999000999000999,5084
+amazon,10,oracle,4,Frustration due to unclear instructions,high,0.03345336914062491,seed_test_csv,1.0,0.81554635234151,0.8048407774547287,0.999000999000999,5016
+amazon,10,oracle,5,Product performance needing regular evaluation,high,0.14404296875,seed_test_csv,1.0,0.9837619999082823,0.9738612120082325,0.6853146853146853,5082
+amazon,11,weak,1,Challenges in returning defective products,low,-0.51611328125,nli_cache,1.0,1.1657431077312073,1.2282565396361704,0.000999000999000999,4873
+amazon,11,weak,2,Discovery of defects highlighting quality control issues,low,-0.6513671875,seed_test_csv,1.0,0.6418956250137635,0.7167126778509237,1.0,4986
+amazon,11,weak,3,Negative experiences driving brand distrust,low,-0.93798828125,seed_test_csv,1.0,0.2915851338470456,0.28761010528272946,1.0,5062
+amazon,11,weak,4,Claims on effectiveness not aligning with experiences,low,-0.430419921875,seed_test_csv,1.0,0.366258364661968,0.4247916498098551,1.0,5089
+amazon,11,weak,5,Misleading advertising creating buyer's remorse,low,-0.7822265625,seed_test_csv,1.0,0.31708096352265486,0.36040933046581425,1.0,4978
+amazon,11,oracle,1,Differing user experiences lead to mixed reviews,high,0.17445068359374982,seed_test_csv,1.0,1.4998460117031105,1.5075493882492634,0.000999000999000999,5053
+amazon,11,oracle,2,Discovery of defects highlighting quality control issues,low,-0.6513671875,seed_test_csv,1.0,0.6418956250137635,0.7167126778509237,1.0,4986
+amazon,11,oracle,3,Frustration due to unclear instructions,high,0.033538818359375,seed_test_csv,1.0,0.8188692844371476,0.7829452818016538,1.0,5015
+amazon,11,oracle,4,Emphasis on quality versus price ratio,low,-0.52783203125,seed_test_csv,1.0,1.0130274557759436,1.1839729913487915,0.000999000999000999,5018
+amazon,11,oracle,5,Product performance needing regular evaluation,high,0.144287109375,seed_test_csv,1.0,0.7449863414804124,0.7113408048313106,1.0,5065
+amazon,12,weak,1,Overall shopping experience influences future purchases,low,-0.007965087890625,seed_test_csv,1.0,2.392138628571694,2.500104787991114,0.000999000999000999,5072
+amazon,12,weak,2,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,1.8835859108006199,1.8623620874102624,0.000999000999000999,5095
+amazon,12,weak,3,Product performance needing regular evaluation,high,0.141357421875,nli_cache,1.0,1.071612468347677,0.964138734030509,0.7622377622377622,5168
+amazon,12,weak,4,Frustration due to unclear instructions,high,0.033355712890625,seed_test_csv,1.0,0.8716249974476101,0.8514211426969179,0.999000999000999,5021
+amazon,12,weak,5,Disappointment in product functionality,high,0.734375,seed_test_csv,1.0,0.7071745769996942,0.5916004906952731,1.0,5029
+amazon,12,oracle,1,Overall shopping experience influences future purchases,low,-0.007965087890625,seed_test_csv,1.0,2.392138628571694,2.500104787991114,0.000999000999000999,5072
+amazon,12,oracle,2,Differing user experiences lead to mixed reviews,high,0.175537109375,seed_test_csv,1.0,1.8556197680853301,1.8268923151990537,0.000999000999000999,5020
+amazon,12,oracle,3,User-friendliness essential for positive interactions,low,-0.1470947265625,seed_test_csv,1.0,1.679115373463788,1.7712246376174097,0.000999000999000999,4925
+amazon,12,oracle,4,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,1.8835859108006199,1.8623620874102624,0.000999000999000999,5095
+amazon,12,oracle,5,Frustration due to unclear instructions,high,0.033355712890625,seed_test_csv,1.0,0.8716249974476101,0.8514211426969179,1.0,5021
+amazon,13,weak,1,Overall shopping experience influences future purchases,low,-0.007965087890625,seed_test_csv,1.0,2.437081766203056,2.379318284779461,0.000999000999000999,5077
+amazon,13,weak,2,Discovery of defects highlighting quality control issues,low,-0.654296875,seed_test_csv,1.0,0.6481905409965291,0.7100949204991162,1.0,4911
+amazon,13,weak,3,Negative experiences driving brand distrust,low,-0.93798828125,seed_test_csv,1.0,0.24821689653830545,0.2236962979753994,1.0,5056
+amazon,13,weak,4,Misleading advertising creating buyer's remorse,low,-0.78369140625,seed_test_csv,1.0,0.3424831259796993,0.3675232620046721,1.0,4958
+amazon,13,weak,5,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,1.865207816444905,1.7563391827439492,0.000999000999000999,5098
+amazon,13,oracle,1,Overall shopping experience influences future purchases,low,-0.007965087890625,seed_test_csv,1.0,2.437081766203056,2.379318284779461,0.000999000999000999,5077
+amazon,13,oracle,2,Differing user experiences lead to mixed reviews,high,0.175048828125,seed_test_csv,1.0,1.6030610909920138,1.6123226608800187,0.000999000999000999,5037
+amazon,13,oracle,3,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,1.865207816444905,1.7563391827439492,0.000999000999000999,5098
+amazon,13,oracle,4,Product performance needing regular evaluation,high,0.143310546875,seed_test_csv,1.0,0.8651669413139507,0.819464209654188,0.999000999000999,5099
+amazon,13,oracle,5,Frustration due to unclear instructions,high,0.033355712890625,seed_test_csv,1.0,0.7607077125126013,0.8073267720822648,1.0,5020
+amazon,14,weak,1,Overall shopping experience influences future purchases,low,-0.0080642700195312,seed_test_csv,1.0,2.517959948181133,2.5202200312332472,0.000999000999000999,5040
+amazon,14,weak,2,Impact of online reviews on buyer sentiment,low,-0.15028076171874993,nli_cache,1.0,2.2287299630086315,2.1697251776856077,0.000999000999000999,5130
+amazon,14,weak,3,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,2.0393887680371923,1.8632544056463234,0.000999000999000999,5099
+amazon,14,weak,4,Differing user experiences lead to mixed reviews,high,0.175048828125,seed_test_csv,1.0,1.850682237198143,1.8617579190266416,0.000999000999000999,5040
+amazon,14,weak,5,Challenges in returning defective products,low,-0.51513671875,seed_test_csv,1.0,1.0766242300009685,1.1858548131367623,0.000999000999000999,4916
+amazon,14,oracle,1,Overall shopping experience influences future purchases,low,-0.0080642700195312,seed_test_csv,1.0,2.517959948181133,2.5202200312332472,0.000999000999000999,5040
+amazon,14,oracle,2,Differing user experiences lead to mixed reviews,high,0.175048828125,seed_test_csv,1.0,1.850682237198143,1.8617579190266416,0.000999000999000999,5040
+amazon,14,oracle,3,Consumer feedback influencing design iterations,low,-0.1328125,seed_test_csv,1.0,2.0393887680371923,1.8632544056463234,0.000999000999000999,5099
+amazon,14,oracle,4,Frustration due to unclear instructions,high,0.033145141601562456,seed_test_csv,1.0,0.8970406905055487,0.811738320092947,1.0,5029
+amazon,14,oracle,5,User engagement improved through clear communication,low,-0.23377685546874993,seed_test_csv,1.0,1.128236744759556,1.0469923604750706,0.1958041958041958,5007
+amazon,15,weak,1,Challenges in returning defective products,low,-0.513671875,nli_cache,1.0,1.152144055692207,1.2424071794062066,0.000999000999000999,4948
+amazon,15,weak,2,Negative experiences driving brand distrust,low,-0.93798828125,seed_test_csv,1.0,0.23249388810393445,0.2101829432337907,1.0,5056
+amazon,15,weak,3,Misleading advertising creating buyer's remorse,low,-0.783203125,seed_test_csv,1.0,0.28385747731412625,0.33073527222278065,1.0,4962
+amazon,15,weak,4,Emotional impact of product disappointment,low,-0.9443359375,seed_test_csv,1.0,0.1953046107226509,0.2158749587476446,1.0,4985
+amazon,15,weak,5,Claims on effectiveness not aligning with experiences,low,-0.43068847656249987,seed_test_csv,1.0,0.3246193622522264,0.32053105797606835,1.0,5078
+amazon,15,oracle,1,Impact of online reviews on buyer sentiment,low,-0.15052490234374993,seed_test_csv,1.0,2.0999712726228097,2.1192488162181116,0.000999000999000999,5116
+amazon,15,oracle,2,Differing user experiences lead to mixed reviews,high,0.17493896484374982,seed_test_csv,1.0,1.692042516518242,1.7275218962732837,0.000999000999000999,5038
+amazon,15,oracle,3,User-friendliness essential for positive interactions,low,-0.1470947265625,seed_test_csv,1.0,1.5078664798439958,1.6903385057145457,0.000999000999000999,4926
+amazon,15,oracle,4,Frustration due to unclear instructions,high,0.033511352539062456,seed_test_csv,1.0,0.7698937087043953,0.7748741714275847,1.0,5017
+amazon,15,oracle,5,Product performance needing regular evaluation,high,0.143310546875,seed_test_csv,1.0,0.915624077841421,0.9059098821916867,0.981018981018981,5108
+imdb,1,weak,1,Satisfactory set design,high,0.08048706054687504,seed_test_csv,1.0,1.0163882549825043,1.0066635745406922,0.45854145854145856,2367
+imdb,1,weak,2,Powerful performances,high,0.3994140625,seed_test_csv,1.0,0.5881907078076709,0.5882676782206879,1.0,2296
+imdb,1,weak,3,Cast chemistry,high,0.1280151367187501,nli_cache,1.0,0.8664293321162331,0.816176570908446,0.996003996003996,2092
+imdb,1,weak,4,One-dimensional performances,low,-0.99365234375,seed_test_csv,1.0,0.1525879484500174,0.11027781186364692,1.0,2542
+imdb,1,weak,5,Failure to resonate,low,-0.98876953125,seed_test_csv,1.0,0.1773733804475854,0.1313097888821416,1.0,2523
+imdb,1,oracle,1,Satisfactory set design,high,0.08048706054687504,seed_test_csv,1.0,1.0163882549825043,1.0066635745406922,0.46053946053946054,2367
+imdb,1,oracle,2,Powerful performances,high,0.3994140625,seed_test_csv,1.0,0.5881907078076709,0.5882676782206879,1.0,2296
+imdb,1,oracle,3,Nostalgic evocations,high,0.3448974609375002,seed_test_csv,1.0,1.0774826309650591,0.9692708469466879,0.7102897102897103,2340
+imdb,1,oracle,4,Lack of character depth,high,0.5506347656250004,seed_test_csv,1.0,0.716470409249962,0.7149875694304001,1.0,2495
+imdb,1,oracle,5,Weak character arcs,high,0.346435546875,seed_test_csv,1.0,0.6495255474452555,0.695116560824948,1.0,2493
+imdb,2,weak,1,Satisfactory set design,high,0.080322265625,seed_test_csv,1.0,0.9779625099272468,0.9141770578125571,0.9170829170829171,2378
+imdb,2,weak,2,Powerful performances,high,0.3955078125,seed_test_csv,1.0,0.4696448289539982,0.5300063644029555,1.0,2337
+imdb,2,weak,3,Rehashed themes,high,0.2093139648437501,seed_test_csv,1.0,1.3391629707394357,1.385237613751264,0.000999000999000999,2500
+imdb,2,weak,4,Unclear messages,high,0.2052001953125,nli_cache,1.0,1.0599146755636082,1.015248489397114,0.44955044955044954,2328
+imdb,2,weak,5,Lack of originality,high,0.51513671875,nli_cache,1.0,0.8359120894908869,0.8118646908218796,0.997002997002997,2522
+imdb,2,oracle,1,Rehashed themes,high,0.2093139648437501,seed_test_csv,1.0,1.3391629707394357,1.385237613751264,0.000999000999000999,2500
+imdb,2,oracle,2,Weak character arcs,high,0.354248046875,seed_test_csv,1.0,0.7703503569817977,0.9039009873092302,0.929070929070929,2433
+imdb,2,oracle,3,Overreliance on clichés,high,0.17041015625,seed_test_csv,1.0,1.0489877201454267,1.0123017264560241,0.4485514485514486,2572
+imdb,2,oracle,4,Weak narratives,high,0.62890625,seed_test_csv,1.0,0.6061694885336488,0.7234284722155239,1.0,2411
+imdb,2,oracle,5,Execution quality,low,-0.395751953125,seed_test_csv,1.0,1.272990306218148,1.2603597522284578,0.000999000999000999,2497
+imdb,3,weak,1,Satisfactory set design,high,0.07847290039062504,seed_test_csv,1.0,0.9750012405988695,0.8691501009251907,0.988011988011988,2415
+imdb,3,weak,2,Rehashed themes,high,0.209716796875,seed_test_csv,1.0,1.3242776515628885,1.452944041472299,0.000999000999000999,2494
+imdb,3,weak,3,Unclear messages,high,0.2107788085937501,nli_cache,1.0,1.11495357178531,1.0695236259146035,0.14185814185814186,2275
+imdb,3,weak,4,Flawed scripting,high,0.7353515625,seed_test_csv,1.0,0.852541887666316,0.9776400138325101,0.6653346653346653,2382
+imdb,3,weak,5,Overreliance on clichés,high,0.16845703125,seed_test_csv,1.0,1.0626676871792677,1.1410443741270808,0.01098901098901099,2590
+imdb,3,oracle,1,Rehashed themes,high,0.209716796875,seed_test_csv,1.0,1.3242776515628885,1.452944041472299,0.000999000999000999,2494
+imdb,3,oracle,2,Overreliance on clichés,high,0.16845703125,seed_test_csv,1.0,1.0626676871792677,1.1410443741270808,0.006993006993006993,2590
+imdb,3,oracle,3,Boring character arcs,high,0.341064453125,seed_test_csv,1.0,0.9317397679413288,0.9231411862990812,0.9120879120879121,2500
+imdb,3,oracle,4,Weak narratives,high,0.6316894531250004,seed_test_csv,1.0,0.7930632100564967,0.7821156797153274,1.0,2390
+imdb,3,oracle,5,Flawed scripting,high,0.7353515625,seed_test_csv,1.0,0.852541887666316,0.9776400138325101,0.6423576423576424,2382
+imdb,4,weak,1,Powerful performances,high,0.3732177734375002,seed_test_csv,1.0,0.5151060091445695,0.6309265341720945,1.0,2530
+imdb,4,weak,2,Satisfactory set design,high,0.06695556640625,seed_test_csv,1.0,1.0349958169272453,0.9947438445783796,0.5214785214785215,2643
+imdb,4,weak,3,Nostalgic evocations,high,0.3134765625,seed_test_csv,1.0,1.0612647462908809,1.1215332432205753,0.03396603396603397,2407
+imdb,4,weak,4,One-dimensional performances,low,-0.9931640625,seed_test_csv,1.0,0.14552185636493178,0.12679606627883977,1.0,2777
+imdb,4,weak,5,Cumbersome pacing,low,-0.70947265625,seed_test_csv,1.0,0.4411167739049255,0.4579852158474578,1.0,2409
+imdb,4,oracle,1,Satisfactory set design,high,0.06695556640625,seed_test_csv,1.0,1.0349958169272453,0.9947438445783796,0.5344655344655345,2643
+imdb,4,oracle,2,Nostalgic evocations,high,0.3134765625,seed_test_csv,1.0,1.0612647462908809,1.1215332432205753,0.025974025974025976,2407
+imdb,4,oracle,3,Powerful performances,high,0.3732177734375002,seed_test_csv,1.0,0.5151060091445695,0.6309265341720945,1.0,2530
+imdb,4,oracle,4,Rehashed themes,high,0.2099609375,seed_test_csv,1.0,1.1558328919999694,1.1765325984240111,0.004995004995004995,2494
+imdb,4,oracle,5,Believability,high,0.21026611328125044,seed_test_csv,1.0,1.030212018289139,1.0868554093125948,0.08591408591408592,2473
+imdb,5,weak,1,Powerful performances,high,0.40185546875,seed_test_csv,1.0,0.41793611413820553,0.4936808846761453,1.0,2280
+imdb,5,weak,2,Satisfactory set design,high,0.07920532226562504,seed_test_csv,1.0,0.9848997052657635,0.8992485839305265,0.942057942057942,2398
+imdb,5,weak,3,Inconsistent direction,high,0.494384765625,nli_cache,1.0,1.227916615118149,1.275761095874142,0.000999000999000999,2554
+imdb,5,weak,4,Unclear messages,high,0.20611572265625044,nli_cache,1.0,1.133164177026201,1.0116306873570688,0.4165834165834166,2319
+imdb,5,weak,5,Forced story elements,high,0.4098388671875002,nli_cache,1.0,1.1278690173204713,1.0810728588781615,0.11588411588411589,2181
+imdb,5,oracle,1,Rehashed themes,high,0.2077270507812501,seed_test_csv,1.0,1.4614640787814555,1.5747496902363634,0.000999000999000999,2513
+imdb,5,oracle,2,Weak character arcs,high,0.354248046875,seed_test_csv,1.0,0.936815693430657,0.9934490798908374,0.5564435564435565,2433
+imdb,5,oracle,3,Overreliance on clichés,high,0.163818359375,seed_test_csv,1.0,1.2226238710874675,1.2263123345380047,0.000999000999000999,2628
+imdb,5,oracle,4,Weak narratives,high,0.62890625,seed_test_csv,1.0,0.8097898366942967,0.8343902276216542,0.999000999000999,2414
+imdb,5,oracle,5,Boring character arcs,high,0.3448974609375002,seed_test_csv,1.0,0.905472309679815,0.9526545071568768,0.7872127872127872,2475
+imdb,6,weak,1,Powerful performances,high,0.3998291015625002,seed_test_csv,1.0,0.8310192353797697,0.7896364068546918,1.0,2294
+imdb,6,weak,2,Satisfactory set design,high,0.078857421875,seed_test_csv,1.0,1.2048300344774225,1.1717791600378362,0.004995004995004995,2408
+imdb,6,weak,3,Cast chemistry,high,0.12744140625,nli_cache,1.0,0.9848610655271878,0.9203391874253671,0.8941058941058941,2107
+imdb,6,weak,4,Historical accuracy,high,-0.003865051269531239,seed_test_csv,1.0,0.8260130954076025,0.7948068356021541,1.0,2469
+imdb,6,weak,5,One-dimensional performances,low,-0.99365234375,seed_test_csv,1.0,0.2508480209102892,0.1962670195456391,1.0,2544
+imdb,6,oracle,1,Satisfactory set design,high,0.078857421875,seed_test_csv,1.0,1.2048300344774225,1.1717791600378362,0.00999000999000999,2408
+imdb,6,oracle,2,Powerful performances,high,0.3998291015625002,seed_test_csv,1.0,0.8310192353797697,0.7896364068546918,0.999000999000999,2294
+imdb,6,oracle,3,Nostalgic evocations,high,0.3405029296875002,seed_test_csv,1.0,1.1163692137933052,1.0855273757233246,0.11888111888111888,2364
+imdb,6,oracle,4,Historical accuracy,high,-0.003865051269531239,seed_test_csv,1.0,0.8260130954076025,0.7948068356021541,0.999000999000999,2469
+imdb,6,oracle,5,Weak moral implications,low,-0.5908203125,seed_test_csv,1.0,0.6742901237101554,0.7116560614899663,1.0,2578
+imdb,7,weak,1,Satisfactory set design,high,0.07763671875,seed_test_csv,1.0,1.0141639174241162,0.9715709880454526,0.6893106893106893,2428
+imdb,7,weak,2,Powerful performances,high,0.396728515625,seed_test_csv,1.0,0.4988590080302409,0.5732301519059902,1.0,2326
+imdb,7,weak,3,One-dimensional performances,low,-0.99365234375,seed_test_csv,1.0,0.10197193037478437,0.09575068537332689,1.0,2544
+imdb,7,weak,4,Cumbersome pacing,low,-0.7015136718749999,seed_test_csv,1.0,0.41700981111732904,0.4292466979034143,1.0,2479
+imdb,7,weak,5,Lack of engagement,low,-0.92529296875,nli_cache,1.0,0.32299420761028436,0.2978216473791695,1.0,2712
+imdb,7,oracle,1,Weak character arcs,high,0.3561279296875002,seed_test_csv,1.0,0.877915391825956,0.9567546880979716,0.7612387612387612,2412
+imdb,7,oracle,2,Weak narratives,high,0.6328125,seed_test_csv,1.0,0.7184653104393184,0.7221306086375443,1.0,2379
+imdb,7,oracle,3,Cultural reflections,high,0.32421875,seed_test_csv,1.0,1.0859246676869085,1.0678646389512834,0.1798201798201798,2089
+imdb,7,oracle,4,Rehashed themes,high,0.2093505859375,seed_test_csv,1.0,1.1846450920220821,1.2984746771776396,0.000999000999000999,2498
+imdb,7,oracle,5,Boring character arcs,high,0.3466064453125002,seed_test_csv,1.0,0.8175587086379215,0.8841732979664014,0.9660339660339661,2465
+imdb,8,weak,1,Overacting instances,high,0.07737426757812504,nli_cache,1.0,1.1698379607009397,1.3259879863400268,0.000999000999000999,2214
+imdb,8,weak,2,Satisfactory set design,high,0.07749633789062504,seed_test_csv,1.0,1.0114756166759218,0.9029704114655571,0.9410589410589411,2432
+imdb,8,weak,3,Powerful performances,high,0.3995849609375002,seed_test_csv,1.0,0.40867701683875624,0.5436699898998197,1.0,2296
+imdb,8,weak,4,Lack of originality,high,0.5120605468750004,nli_cache,1.0,0.9808248404130151,0.9601348375142428,0.7502497502497503,2540
+imdb,8,weak,5,Forced story elements,high,0.412353515625,nli_cache,1.0,1.1539858788776207,1.0560628568612402,0.2097902097902098,2167
+imdb,8,oracle,1,Weak character arcs,high,0.35009765625,seed_test_csv,1.0,1.0611073355167087,1.158146552896351,0.007992007992007992,2465
+imdb,8,oracle,2,Rehashed themes,high,0.2056884765625,seed_test_csv,1.0,1.4647916991421353,1.6237788362139898,0.000999000999000999,2534
+imdb,8,oracle,3,Weak narratives,high,0.6298828125,seed_test_csv,1.0,0.8425118142248116,0.8173309548040983,1.0,2404
+imdb,8,oracle,4,Boring character arcs,high,0.3422119140625002,seed_test_csv,1.0,1.0881025573331886,1.095019276979187,0.07392607392607392,2491
+imdb,8,oracle,5,Overreliance on clichés,high,0.1682983398437501,seed_test_csv,1.0,1.2158141250952998,1.2464970751549276,0.000999000999000999,2587
+imdb,9,weak,1,Satisfactory set design,high,0.0787353515625,seed_test_csv,1.0,0.9248281569303001,0.9020386072523905,0.942057942057942,2410
+imdb,9,weak,2,Powerful performances,high,0.401123046875,seed_test_csv,1.0,0.4449173295502525,0.5314915923140592,1.0,2287
+imdb,9,weak,3,Inconsistent direction,high,0.4913818359375002,nli_cache,1.0,1.1858613519955374,1.3123036670685597,0.000999000999000999,2565
+imdb,9,weak,4,Believability,high,0.237060546875,nli_cache,1.0,0.7695060602991323,0.8023595790500705,1.0,2185
+imdb,9,weak,5,Lack of originality,high,0.5126953125,nli_cache,1.0,0.8802379021357124,0.9118067367597373,0.9460539460539461,2538
+imdb,9,oracle,1,Rehashed themes,high,0.20915527343750018,seed_test_csv,1.0,1.345977652686918,1.4229323903036146,0.000999000999000999,2497
+imdb,9,oracle,2,Lack of character depth,high,0.552734375,seed_test_csv,1.0,0.7952149229521492,0.9008682672124325,0.948051948051948,2478
+imdb,9,oracle,3,Overreliance on clichés,high,0.1688232421875,seed_test_csv,1.0,1.0752906190862395,1.1393816413063824,0.008991008991008992,2585
+imdb,9,oracle,4,Weak narratives,high,0.6292480468750004,seed_test_csv,1.0,0.685497912334973,0.8348360382020971,0.995004995004995,2408
+imdb,9,oracle,5,Boring character arcs,high,0.34482421875000036,seed_test_csv,1.0,0.7605524282840577,0.8972379238858902,0.961038961038961,2475
+imdb,10,weak,1,Satisfactory set design,high,0.078857421875,seed_test_csv,1.0,1.0126144127913423,1.0032309559152706,0.4725274725274725,2408
+imdb,10,weak,2,Powerful performances,high,0.4025146484375002,seed_test_csv,1.0,0.6399034949159772,0.6432567974700125,1.0,2274
+imdb,10,weak,3,Visual style clarity,high,0.0733642578125,seed_test_csv,1.0,0.7868552708889998,0.7837287700634565,1.0,2432
+imdb,10,weak,4,One-dimensional performances,low,-0.99365234375,seed_test_csv,1.0,0.18222486978730523,0.14810261385432,1.0,2544
+imdb,10,weak,5,Lack of engagement,low,-0.92626953125,seed_test_csv,1.0,0.42274193932065746,0.4316946706580401,1.0,2644
+imdb,10,oracle,1,Satisfactory set design,high,0.078857421875,seed_test_csv,1.0,1.0126144127913423,1.0032309559152706,0.4725274725274725,2408
+imdb,10,oracle,2,Powerful performances,high,0.4025146484375002,seed_test_csv,1.0,0.6399034949159772,0.6432567974700125,1.0,2274
+imdb,10,oracle,3,Visual style clarity,high,0.0733642578125,seed_test_csv,1.0,0.7868552708889998,0.7837287700634565,1.0,2432
+imdb,10,oracle,4,Rehashed themes,high,0.2090698242187501,seed_test_csv,1.0,1.0583019338995006,1.1161283738966274,0.025974025974025976,2502
+imdb,10,oracle,5,Cumbersome pacing,low,-0.7005371093749999,seed_test_csv,1.0,0.5020781267802282,0.5022929450688879,1.0,2493
+imdb,11,weak,1,Satisfactory set design,high,0.0787353515625,seed_test_csv,1.0,1.016008397754414,0.9583086346571824,0.7442557442557443,2410
+imdb,11,weak,2,Powerful performances,high,0.3951904296875002,seed_test_csv,1.0,0.531935667965907,0.5608239012949934,1.0,2335
+imdb,11,weak,3,Cast chemistry,high,0.1278930664062501,nli_cache,1.0,0.81354866865374,0.7156488549618321,1.0,2096
+imdb,11,weak,4,One-dimensional performances,low,-0.99365234375,seed_test_csv,1.0,0.11961870516750091,0.09377520208556049,1.0,2539
+imdb,11,weak,5,Editing precision,high,-0.03391418457031248,nli_cache,1.0,0.39634422319028356,0.32273512815707833,1.0,2287
+imdb,11,oracle,1,Rehashed themes,high,0.2094360351562501,seed_test_csv,1.0,1.2620434475269555,1.4159848961611075,0.000999000999000999,2497
+imdb,11,oracle,2,Weak character arcs,high,0.35678710937500036,seed_test_csv,1.0,0.8500540576317924,0.8849470020566366,0.9500499500499501,2408
+imdb,11,oracle,3,Cultural reflections,high,0.322021484375,seed_test_csv,1.0,1.1144958817356008,1.0909894842070862,0.07592407592407592,2477
+imdb,11,oracle,4,Weak narratives,high,0.6302246093750004,seed_test_csv,1.0,0.7092475572878759,0.6754474839581222,1.0,2397
+imdb,11,oracle,5,Overreliance on clichés,high,0.17041015625,seed_test_csv,1.0,1.0633859931690712,1.004016064257028,0.4855144855144855,2573
+imdb,12,weak,1,Rehashed themes,high,0.2091918945312501,seed_test_csv,1.0,1.3748102544790175,1.5240693901802205,0.000999000999000999,2503
+imdb,12,weak,2,Forced story elements,high,0.4142333984375002,nli_cache,1.0,1.1307316223432502,1.0200870329574927,0.4195804195804196,2150
+imdb,12,weak,3,Overreliance on clichés,high,0.1697998046875,seed_test_csv,1.0,1.1446303646312235,1.204162381930973,0.000999000999000999,2577
+imdb,12,weak,4,Flawed scripting,high,0.734375,nli_cache,1.0,0.9736482166763165,0.8805427561342567,0.968031968031968,2239
+imdb,12,weak,5,Miscasting issues,high,0.42138671875,seed_test_csv,1.0,0.9844796061166328,0.8652200964380152,0.988011988011988,2400
+imdb,12,oracle,1,Rehashed themes,high,0.2091918945312501,seed_test_csv,1.0,1.3748102544790175,1.5240693901802205,0.000999000999000999,2503
+imdb,12,oracle,2,Lack of originality,high,0.5179199218750004,seed_test_csv,1.0,1.001220511414067,1.023323591292744,0.37462537462537465,2508
+imdb,12,oracle,3,Weak narratives,high,0.6318359375,seed_test_csv,1.0,0.8456455277994658,0.7721870350383288,1.0,2387
+imdb,12,oracle,4,Overreliance on clichés,high,0.1697998046875,seed_test_csv,1.0,1.1446303646312235,1.204162381930973,0.000999000999000999,2577
+imdb,12,oracle,5,Flawed scripting,high,0.734375,nli_cache,1.0,0.9736482166763165,0.8805427561342567,0.971028971028971,2239
+imdb,13,weak,1,Powerful performances,high,0.3744384765625002,nli_cache,1.0,0.5359582217685838,0.522581758472051,1.0,2292
+imdb,13,weak,2,Satisfactory set design,high,0.06608276367187504,nli_cache,1.0,1.0773854049837859,1.0176540481849552,0.41358641358641357,2379
+imdb,13,weak,3,Cumbersome pacing,low,-0.70556640625,nli_cache,1.0,0.5411801817630053,0.4133117846681893,1.0,2528
+imdb,13,weak,4,Visual style clarity,high,0.0501708984375,nli_cache,1.0,0.5898402047358121,0.5486537984276711,1.0,2485
+imdb,13,weak,5,One-dimensional performances,low,-0.9931640625,nli_cache,1.0,0.09950498079600924,0.08658278526430262,1.0,2649
+imdb,13,oracle,1,Execution quality,low,-0.44384765625,nli_cache,1.0,1.2518208244821032,1.1602993254369403,0.015984015984015984,2405
+imdb,13,oracle,2,Rehashed themes,high,0.20903320312500018,nli_cache,1.0,1.2359852869357137,1.2462849332115387,0.001998001998001998,2464
+imdb,13,oracle,3,Weak character arcs,high,0.32229003906250053,nli_cache,1.0,0.7492477181866937,0.853931603988087,0.9820179820179821,2477
+imdb,13,oracle,4,Overreliance on clichés,high,0.1615844726562501,nli_cache,1.0,0.9351924073717126,0.9094477164898505,0.9200799200799201,2592
+imdb,13,oracle,5,Weak narratives,high,0.60791015625,nli_cache,1.0,0.5846451959237717,0.593867288789536,1.0,2446
+imdb,14,weak,1,Satisfactory set design,high,0.0787353515625,seed_test_csv,1.0,1.1173446143833388,1.020425427521244,0.3786213786213786,2410
+imdb,14,weak,2,Powerful performances,high,0.3988525390625002,seed_test_csv,1.0,0.5679635615085834,0.6426450383371006,1.0,2300
+imdb,14,weak,3,One-dimensional performances,low,-0.99365234375,seed_test_csv,1.0,0.15162963437279886,0.11019111547067234,1.0,2544
+imdb,14,weak,4,Lack of engagement,low,-0.92578125,nli_cache,1.0,0.3527483986295248,0.3411793204390296,1.0,2689
+imdb,14,weak,5,Cumbersome pacing,low,-0.70166015625,seed_test_csv,1.0,0.46828033538996994,0.47211969014168936,1.0,2483
+imdb,14,oracle,1,Satisfactory set design,high,0.0787353515625,seed_test_csv,1.0,1.1173446143833388,1.020425427521244,0.3836163836163836,2410
+imdb,14,oracle,2,Powerful performances,high,0.3988525390625002,seed_test_csv,1.0,0.5679635615085834,0.6426450383371006,1.0,2300
+imdb,14,oracle,3,Rehashed themes,high,0.209228515625,seed_test_csv,1.0,1.1619072423864714,1.2574105772359612,0.000999000999000999,2503
+imdb,14,oracle,4,Weak character arcs,high,0.3561279296875002,seed_test_csv,1.0,0.733389841559627,0.7324863051409367,1.0,2418
+imdb,14,oracle,5,Missed exploration opportunities,high,0.1357421875,seed_test_csv,1.0,0.9585973924453502,1.0818764064393285,0.13286713286713286,2438
+imdb,15,weak,1,Powerful performances,high,0.3732177734375002,nli_cache,1.0,0.4666486708267635,0.5320362618364356,1.0,2302
+imdb,15,weak,2,Satisfactory set design,high,0.06498413085937504,nli_cache,1.0,0.988197185280205,0.9348896620111262,0.8491508491508492,2404
+imdb,15,weak,3,Nostalgic evocations,high,0.3156005859375002,nli_cache,1.0,1.0815269194455577,0.9866740957422109,0.5794205794205795,2393
+imdb,15,weak,4,Cumbersome pacing,low,-0.7119140625,nli_cache,1.0,0.4826780232545619,0.43433117087508016,1.0,2471
+imdb,15,weak,5,One-dimensional performances,low,-0.9931640625,nli_cache,1.0,0.1407153400963342,0.09532852114958569,1.0,2649
+imdb,15,oracle,1,Lack of character depth,high,0.53125,nli_cache,1.0,0.8395844105869479,0.8364401108880604,0.996003996003996,2536
+imdb,15,oracle,2,Rehashed themes,high,0.2074829101562501,nli_cache,1.0,1.3340662001282766,1.3247894603826806,0.000999000999000999,2478
+imdb,15,oracle,3,Weak character arcs,high,0.32275390625,nli_cache,1.0,0.7569269001037447,0.8312119580294055,0.996003996003996,2476
+imdb,15,oracle,4,Overreliance on clichés,high,0.16357421875,nli_cache,1.0,0.9877463653964093,0.9610669804844562,0.7592407592407593,2575
+imdb,15,oracle,5,Weak narratives,high,0.6064453125,nli_cache,1.0,0.6019750369638616,0.6202914241891099,1.0,2463
+agnews,1,weak,1,Aid economic implications,high,0.0047721862792968,seed_test_csv,1.0,2.10852227393617,2.3635368462954673,0.000999000999000999,396
+agnews,1,weak,2,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.4623759710139803,1.477832512315271,0.02197802197802198,380
+agnews,1,weak,3,Financial scandals accountability,high,-0.1865234375,nli_cache,1.0,1.4487585014417736,1.7581580164929373,0.000999000999000999,362
+agnews,1,weak,4,Market strategy shifts,high,-0.01910400390625,seed_test_csv,1.0,1.2237239084557,1.2978653530377668,0.09290709290709291,375
+agnews,1,weak,5,Economic forecasts and strategies,high,-0.2470703125,seed_test_csv,1.0,1.9085441336358693,2.333560281415622,0.000999000999000999,369
+agnews,1,oracle,1,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.4623759710139803,1.477832512315271,0.02197802197802198,380
+agnews,1,oracle,2,Aid economic implications,high,0.0047721862792968,seed_test_csv,1.0,2.10852227393617,2.3635368462954673,0.000999000999000999,396
+agnews,1,oracle,3,Economic forecasts and strategies,high,-0.2470703125,seed_test_csv,1.0,1.9085441336358693,2.333560281415622,0.000999000999000999,369
+agnews,1,oracle,4,Responses to consumer demands,high,-0.054901123046875,seed_test_csv,1.0,1.4623934650694,1.379310344827586,0.055944055944055944,380
+agnews,1,oracle,5,Terrorism's effect on security,low,-0.7861328125,seed_test_csv,1.0,1.4506448937822005,1.1212027914614122,0.27372627372627373,384
+agnews,2,weak,1,Global terrorism concerns,low,-0.82275390625,seed_test_csv,1.0,1.4530921763912343,1.6967728841079766,0.002997002997002997,379
+agnews,2,weak,2,Economic policies and governance,high,-0.02581787109375,seed_test_csv,1.0,2.337946920907619,2.4166159258507545,0.000999000999000999,379
+agnews,2,weak,3,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.3705949674069948,1.221128740710986,0.15384615384615385,383
+agnews,2,weak,4,Civilians affected by insurgencies,low,-0.78857421875,seed_test_csv,1.0,1.2233650393468944,0.6459838504037398,0.971028971028971,362
+agnews,2,weak,5,Civilian casualties in conflicts,low,-0.73583984375,nli_cache,1.0,1.1554247896431187,1.0229490544451174,0.5094905094905094,381
+agnews,2,oracle,1,Economic policies and governance,high,-0.02581787109375,seed_test_csv,1.0,2.337946920907619,2.4166159258507545,0.000999000999000999,379
+agnews,2,oracle,2,Terrorism and security threats,low,-0.89990234375,seed_test_csv,1.0,1.6603244868978453,1.6531540438995453,0.002997002997002997,389
+agnews,2,oracle,3,Global terrorism concerns,low,-0.82275390625,seed_test_csv,1.0,1.4530921763912343,1.6967728841079766,0.001998001998001998,379
+agnews,2,oracle,4,Aid economic implications,high,0.0048065185546875,seed_test_csv,1.0,2.108056036291471,1.9834279376264108,0.000999000999000999,393
+agnews,2,oracle,5,Civilians affected by insurgencies,low,-0.78857421875,seed_test_csv,1.0,1.2233650393468944,0.6459838504037398,0.973026973026973,362
+agnews,3,weak,1,Economic policies and governance,high,-0.026611328125,nli_cache,1.0,2.3345508484689197,2.118226600985222,0.000999000999000999,380
+agnews,3,weak,2,Aid economic implications,high,0.0047683715820312,seed_test_csv,1.0,2.21988455448279,1.947938286114376,0.000999000999000999,394
+agnews,3,weak,3,Market strategy shifts,high,-0.019439697265625,seed_test_csv,1.0,1.2688500201413555,1.1853854452344128,0.20279720279720279,379
+agnews,3,weak,4,Economic forecasts and strategies,high,-0.2447509765625,nli_cache,1.0,1.8025806750548237,1.6366523997954185,0.004995004995004995,366
+agnews,3,weak,5,Civilians affected by insurgencies,low,-0.7880859375,nli_cache,1.0,1.2481928258637898,0.8228224976993451,0.8281718281718282,364
+agnews,3,oracle,1,Global terrorism concerns,low,-0.82177734375,seed_test_csv,1.0,1.454388893191003,1.2807881773399017,0.0899100899100899,380
+agnews,3,oracle,2,Aid economic implications,high,0.0047683715820312,seed_test_csv,1.0,2.21988455448279,1.947938286114376,0.000999000999000999,394
+agnews,3,oracle,3,Governance issues with insurgents,low,-0.7841796875,seed_test_csv,1.0,1.5613307027502106,1.1791629494589038,0.23176823176823177,381
+agnews,3,oracle,4,Responses to consumer demands,high,-0.0548095703125,seed_test_csv,1.0,1.393880999326403,1.2807881773399017,0.0969030969030969,380
+agnews,3,oracle,5,Role of regulatory agencies,high,-0.08599853515625,seed_test_csv,1.0,1.5738993900664193,1.2479474548440066,0.13986013986013987,390
+agnews,4,weak,1,Responses to consumer demands,high,-0.0548095703125,seed_test_csv,1.0,1.3578794102654201,1.3114754098360655,0.0959040959040959,380
+agnews,4,weak,2,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.4158821797049095,1.138552411933399,0.3106893106893107,383
+agnews,4,weak,3,Aid economic implications,high,0.0048599243164062,seed_test_csv,1.0,2.3344365203878112,1.954977127045704,0.000999000999000999,393
+agnews,4,weak,4,Consumer electronics evolution,high,-0.379150390625,nli_cache,1.0,1.399136353967241,1.8926457194899815,0.000999000999000999,384
+agnews,4,weak,5,Civilians affected by insurgencies,low,-0.7880859375,seed_test_csv,1.0,1.312953438996692,0.8533572872220974,0.7972027972027972,365
+agnews,4,oracle,1,Aid economic implications,high,0.0048599243164062,seed_test_csv,1.0,2.3344365203878112,1.954977127045704,0.001998001998001998,393
+agnews,4,oracle,2,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.459864854866951,1.1505687962282105,0.26173826173826176,379
+agnews,4,oracle,3,Terror threats and counterterrorism,low,-0.82421875,seed_test_csv,1.0,1.8059196617336153,1.218214936247723,0.18681318681318682,375
+agnews,4,oracle,4,Role of regulatory agencies,high,-0.086181640625,seed_test_csv,1.0,1.5804198018234616,1.4375788146279949,0.030969030969030968,390
+agnews,4,oracle,5,Responses to consumer demands,high,-0.0548095703125,seed_test_csv,1.0,1.3578794102654201,1.3114754098360655,0.1088911088911089,380
+agnews,5,weak,1,Responses to consumer demands,high,-0.055206298828125,seed_test_csv,1.0,1.4047612499716222,1.063919142145197,0.4225774225774226,382
+agnews,5,weak,2,Market strategy shifts,high,-0.01947021484375,seed_test_csv,1.0,1.2400053009008762,1.286808798837357,0.11188811188811189,379
+agnews,5,weak,3,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.4376110741926296,1.3264266067214925,0.0939060939060939,383
+agnews,5,weak,4,Aid economic implications,high,0.0047378540039062,seed_test_csv,1.0,2.0243330995921833,2.0063629594530563,0.000999000999000999,395
+agnews,5,weak,5,International law human rights,low,-0.962890625,seed_test_csv,1.0,1.0543166933234247,0.7924567649293194,0.8571428571428571,359
+agnews,5,oracle,1,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.606719325074131,1.6085109985466963,0.002997002997002997,379
+agnews,5,oracle,2,Terror threats and counterterrorism,low,-0.82421875,seed_test_csv,1.0,1.6425247124073359,1.5714795008912656,0.00999000999000999,375
+agnews,5,oracle,3,Governance issues with insurgents,low,-0.7841796875,seed_test_csv,1.0,1.7403519487034504,1.8667452664673598,0.000999000999000999,381
+agnews,5,oracle,4,Responses to consumer demands,high,-0.055206298828125,seed_test_csv,1.0,1.4047612499716222,1.063919142145197,0.4085914085914086,382
+agnews,5,oracle,5,Civilians affected by insurgencies,low,-0.78857421875,seed_test_csv,1.0,1.5052938609332618,1.0104292847224272,0.5074925074925075,362
+agnews,6,weak,1,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.4890503715605945,1.1320112349987232,0.3166833166833167,379
+agnews,6,weak,2,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.4912318276805017,1.2268732979589545,0.19480519480519481,383
+agnews,6,weak,3,Civilians affected by insurgencies,low,-0.7880859375,seed_test_csv,1.0,1.2547720350397886,0.7276476653409928,0.922077922077922,365
+agnews,6,weak,4,Aid economic implications,high,0.0047416687011718,seed_test_csv,1.0,2.164609224888084,1.9137062746699334,0.001998001998001998,395
+agnews,6,weak,5,Civilian casualties in conflicts,low,-0.73583984375,nli_cache,1.0,1.2083699798757985,1.0724465893376232,0.38961038961038963,381
+agnews,6,oracle,1,Terrorism and security threats,low,-0.8994140625,seed_test_csv,1.0,1.7003772680698674,1.496144238079722,0.016983016983016984,396
+agnews,6,oracle,2,Economic policies and governance,high,-0.02569580078125,seed_test_csv,1.0,2.2870043746036632,2.2043010752688175,0.000999000999000999,380
+agnews,6,oracle,3,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.4890503715605945,1.1320112349987232,0.3166833166833167,379
+agnews,6,oracle,4,Aid economic implications,high,0.0047416687011718,seed_test_csv,1.0,2.164609224888084,1.9137062746699334,0.000999000999000999,395
+agnews,6,oracle,5,Governance issues with insurgents,low,-0.783203125,nli_cache,1.0,1.6830348105619972,1.2079498023606159,0.1918081918081918,389
+agnews,7,weak,1,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.3930376967948315,1.503957783641161,0.017982017982017984,379
+agnews,7,weak,2,Terrorism's effect on security,low,-0.7861328125,seed_test_csv,1.0,1.4452483685278863,0.9947643979057591,0.5384615384615384,382
+agnews,7,weak,3,Economic policies and governance,high,-0.024658203125,seed_test_csv,1.0,2.3296581668805767,2.533333333333333,0.000999000999000999,375
+agnews,7,weak,4,Aid economic implications,high,0.0048980712890625,seed_test_csv,1.0,2.1101051768156154,2.2561492790500424,0.000999000999000999,393
+agnews,7,weak,5,Responses to consumer demands,high,-0.054931640625,seed_test_csv,1.0,1.3912323674940597,1.6579406631762652,0.002997002997002997,382
+agnews,7,oracle,1,Economic policies and governance,high,-0.024658203125,seed_test_csv,1.0,2.3296581668805767,2.533333333333333,0.000999000999000999,375
+agnews,7,oracle,2,Aid economic implications,high,0.0048980712890625,seed_test_csv,1.0,2.1101051768156154,2.2561492790500424,0.000999000999000999,393
+agnews,7,oracle,3,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.3930376967948315,1.503957783641161,0.01998001998001998,379
+agnews,7,oracle,4,Governance issues with insurgents,low,-0.783203125,seed_test_csv,1.0,1.6745209115383155,1.3672999424294758,0.07392607392607392,386
+agnews,7,oracle,5,Responses to consumer demands,high,-0.054931640625,seed_test_csv,1.0,1.3912323674940597,1.6579406631762652,0.002997002997002997,382
+agnews,8,weak,1,Global terrorism concerns,low,-0.82177734375,seed_test_csv,1.0,1.4576572015465707,1.3793103448275863,0.04895104895104895,380
+agnews,8,weak,2,Responses to consumer demands,high,-0.05548095703125,seed_test_csv,1.0,1.3279433914777456,1.3080699233716475,0.1038961038961039,384
+agnews,8,weak,3,Consumer electronics evolution,high,-0.38037109375,nli_cache,1.0,1.3324911428184227,1.810493716872134,0.000999000999000999,386
+agnews,8,weak,4,Terrorism's effect on security,low,-0.7861328125,seed_test_csv,1.0,1.4413305089289463,1.0263797605113891,0.4905094905094905,383
+agnews,8,weak,5,Aid economic implications,high,0.004791259765625,seed_test_csv,1.0,2.08741786537084,2.045686017750618,0.000999000999000999,395
+agnews,8,oracle,1,Terrorism and security threats,low,-0.8994140625,seed_test_csv,1.0,1.7249858770918622,1.5441774062463718,0.00999000999000999,396
+agnews,8,oracle,2,Global terrorism concerns,low,-0.82177734375,seed_test_csv,1.0,1.4576572015465707,1.3793103448275863,0.04695304695304695,380
+agnews,8,oracle,3,Aid economic implications,high,0.004791259765625,seed_test_csv,1.0,2.08741786537084,2.045686017750618,0.000999000999000999,395
+agnews,8,oracle,4,Role of regulatory agencies,high,-0.0860595703125,seed_test_csv,1.0,1.4867983483273357,1.4559386973180077,0.030969030969030968,390
+agnews,8,oracle,5,Civilians affected by insurgencies,low,-0.7880859375,seed_test_csv,1.0,1.3166068558502633,0.6599722116963497,0.9560439560439561,364
+agnews,9,weak,1,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.3715248826289435,1.0017071701144808,0.5194805194805194,383
+agnews,9,weak,2,Civilian casualties in conflicts,low,-0.73583984375,nli_cache,1.0,1.310633686172802,1.2467191601049867,0.13986013986013987,381
+agnews,9,weak,3,Aid economic implications,high,0.0047760009765625,seed_test_csv,1.0,2.192715218909387,2.086587270597423,0.000999000999000999,394
+agnews,9,weak,4,Civil rights issues in crises,low,-0.63037109375,seed_test_csv,1.0,1.0721714370554951,1.104437124588258,0.32167832167832167,397
+agnews,9,weak,5,Market strategy shifts,high,-0.019378662109375,seed_test_csv,1.0,1.2541666593004448,1.3049450549450547,0.0899100899100899,378
+agnews,9,oracle,1,Aid economic implications,high,0.0047760009765625,seed_test_csv,1.0,2.192715218909387,2.086587270597423,0.000999000999000999,394
+agnews,9,oracle,2,Global terrorism concerns,low,-0.82275390625,seed_test_csv,1.0,1.5368887987464384,1.4943170286178202,0.014985014985014986,379
+agnews,9,oracle,3,Governance issues with insurgents,low,-0.7841796875,seed_test_csv,1.0,1.6524244875637233,1.3356095601526412,0.06293706293706294,383
+agnews,9,oracle,4,Role of regulatory agencies,high,-0.08624267578125,seed_test_csv,1.0,1.6272324958909548,1.3550068856974227,0.061938061938061936,391
+agnews,9,oracle,5,Responses to consumer demands,high,-0.0552978515625,seed_test_csv,1.0,1.3375086302604138,1.379707532051282,0.04395604395604396,384
+agnews,10,weak,1,Aid economic implications,high,0.0047149658203125,seed_test_csv,1.0,2.241956926221211,2.0946569582606913,0.000999000999000999,398
+agnews,10,weak,2,Market strategy shifts,high,-0.01953125,seed_test_csv,1.0,1.2908236847940304,1.2277206397070703,0.14785214785214784,379
+agnews,10,weak,3,International law human rights,low,-0.962890625,seed_test_csv,1.0,0.9499205768609749,0.8616780045351474,0.7792207792207793,360
+agnews,10,weak,4,Ethnic tensions in politics,low,-0.61767578125,seed_test_csv,1.0,1.0326589478352244,1.2386621315192743,0.17682317682317683,360
+agnews,10,weak,5,Corporate finance scrutiny,high,0.00189208984375,seed_test_csv,1.0,1.0056976905979185,0.5875077303648732,0.99000999000999,363
+agnews,10,oracle,1,Global terrorism concerns,low,-0.82177734375,seed_test_csv,1.0,1.4921824728104158,1.326530612244898,0.08391608391608392,380
+agnews,10,oracle,2,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.4137483257777705,1.3161400330367135,0.06893106893106893,383
+agnews,10,oracle,3,Responses to consumer demands,high,-0.055328369140625,seed_test_csv,1.0,1.340930254130558,1.2622236394557824,0.13086913086913088,384
+agnews,10,oracle,4,Civilians affected by insurgencies,low,-0.78857421875,seed_test_csv,1.0,1.3748309765103195,0.9613762860516107,0.6013986013986014,363
+agnews,10,oracle,5,Market strategy shifts,high,-0.01953125,seed_test_csv,1.0,1.2908236847940304,1.2277206397070703,0.16083916083916083,379
+agnews,11,weak,1,Responses to consumer demands,high,-0.05511474609375,seed_test_csv,1.0,1.4694601691315599,1.3893357512650268,0.06793206793206794,382
+agnews,11,weak,2,Aid economic implications,high,0.0048065185546875,seed_test_csv,1.0,2.0635937560335176,1.8906278874721028,0.000999000999000999,393
+agnews,11,weak,3,Economic policies and governance,high,-0.025787353515625,seed_test_csv,1.0,2.150223297307339,2.2905027932960897,0.000999000999000999,380
+agnews,11,weak,4,Terrorism's effect on security,low,-0.78564453125,seed_test_csv,1.0,1.3669463889609081,1.216247672253259,0.1888111888111888,384
+agnews,11,weak,5,Market strategy shifts,high,-0.019561767578125,seed_test_csv,1.0,1.2474924193238783,1.1173184357541899,0.3166833166833167,380
+agnews,11,oracle,1,Economic policies and governance,high,-0.025787353515625,seed_test_csv,1.0,2.150223297307339,2.2905027932960897,0.000999000999000999,380
+agnews,11,oracle,2,Aid economic implications,high,0.0048065185546875,seed_test_csv,1.0,2.0635937560335176,1.8906278874721028,0.000999000999000999,393
+agnews,11,oracle,3,Global terrorism concerns,low,-0.822265625,seed_test_csv,1.0,1.4032778488425648,1.2322931560560724,0.1878121878121878,379
+agnews,11,oracle,4,Responses to consumer demands,high,-0.05511474609375,seed_test_csv,1.0,1.4694601691315599,1.3893357512650268,0.053946053946053944,382
+agnews,11,oracle,5,Terror threats and counterterrorism,low,-0.82373046875,nli_cache,1.0,1.6317141206750316,1.4601992255623542,0.024975024975024976,378
+agnews,12,weak,1,Responses to consumer demands,high,-0.0550537109375,seed_test_csv,1.0,1.4664450107667082,1.4458784853281381,0.03596403596403597,382
+agnews,12,weak,2,Terrorism's effect on security,low,-0.78564453125,seed_test_csv,1.0,1.3597336257771229,1.2082122093023255,0.19080919080919082,384
+agnews,12,weak,3,Financial scandals accountability,high,-0.186767578125,nli_cache,1.0,1.4014759280112212,1.5215580754692806,0.022977022977022976,363
+agnews,12,weak,4,Market strategy shifts,high,-0.0193634033203125,seed_test_csv,1.0,1.2114670874677893,1.282444621709517,0.13486513486513488,379
+agnews,12,weak,5,Aid economic implications,high,0.0047988891601562,seed_test_csv,1.0,2.11149518955333,2.01354136002355,0.000999000999000999,395
+agnews,12,oracle,1,Global terrorism concerns,low,-0.82177734375,seed_test_csv,1.0,1.3507161779813284,1.5116279069767442,0.01998001998001998,380
+agnews,12,oracle,2,Aid economic implications,high,0.0047988891601562,seed_test_csv,1.0,2.11149518955333,2.01354136002355,0.000999000999000999,395
+agnews,12,oracle,3,Governance issues with insurgents,low,-0.783203125,seed_test_csv,1.0,1.5797722559203047,1.4271978847425033,0.04395604395604396,387
+agnews,12,oracle,4,Responses to consumer demands,high,-0.0550537109375,seed_test_csv,1.0,1.4664450107667082,1.4458784853281381,0.03396603396603397,382
+agnews,12,oracle,5,Role of regulatory agencies,high,-0.08624267578125,seed_test_csv,1.0,1.4153978743159683,1.302921884317233,0.11388611388611389,390
+agnews,13,weak,1,Civilians affected by insurgencies,low,-0.7890625,seed_test_csv,1.0,1.247901614959626,0.7426018983807928,0.9080919080919081,360
+agnews,13,weak,2,Civilian casualties in conflicts,low,-0.736328125,nli_cache,1.0,1.1984708684680865,1.0665027263979472,0.3986013986013986,376
+agnews,13,weak,3,Terrorism's effect on security,low,-0.7861328125,nli_cache,1.0,1.3016686329186327,1.0968681527743156,0.35764235764235763,383
+agnews,13,weak,4,Aid economic implications,high,0.0048332214355468,seed_test_csv,1.0,2.0557564512650948,1.5548480315061313,0.003996003996003996,393
+agnews,13,weak,5,Role of regulatory agencies,high,-0.0858154296875,nli_cache,1.0,1.4388393703944267,1.5748847329430657,0.002997002997002997,388
+agnews,13,oracle,1,Economic policies and governance,high,-0.02520751953125,seed_test_csv,1.0,2.3348567730051824,2.329952148007944,0.000999000999000999,377
+agnews,13,oracle,2,Aid economic implications,high,0.0048332214355468,seed_test_csv,1.0,2.0557564512650948,1.5548480315061313,0.004995004995004995,393
+agnews,13,oracle,3,Governance issues with insurgents,low,-0.7841796875,seed_test_csv,1.0,1.5157569285874508,1.2464410826980858,0.13286713286713286,383
+agnews,13,oracle,4,Civilians affected by insurgencies,low,-0.7890625,seed_test_csv,1.0,1.247901614959626,0.7426018983807928,0.9140859140859141,360
+agnews,13,oracle,5,Climate change economic effects,high,-0.07080078125,seed_test_csv,1.0,1.6927275912880966,1.4879592769040004,0.02097902097902098,385
+agnews,14,weak,1,Global terrorism concerns,low,-0.82275390625,seed_test_csv,1.0,1.5097409282220453,1.3368513632365875,0.06693306693306693,379
+agnews,14,weak,2,Responses to consumer demands,high,-0.05511474609375,seed_test_csv,1.0,1.2520235829684483,1.2710878417684701,0.14785214785214784,382
+agnews,14,weak,3,Aid economic implications,high,0.0048828125,seed_test_csv,1.0,2.199516413121362,1.7189708792762228,0.001998001998001998,393
+agnews,14,weak,4,Market strategy shifts,high,-0.0193023681640625,nli_cache,1.0,1.2346628084513198,1.2286890064667841,0.19480519480519481,378
+agnews,14,weak,5,Civil rights issues in crises,low,-0.630859375,seed_test_csv,1.0,1.0865776095047603,0.964467005076142,0.6053946053946054,394
+agnews,14,oracle,1,Economic policies and governance,high,-0.024505615234375,seed_test_csv,1.0,2.3888041293949445,2.308148148148148,0.000999000999000999,375
+agnews,14,oracle,2,Global terrorism concerns,low,-0.82275390625,seed_test_csv,1.0,1.5097409282220453,1.3368513632365875,0.0899100899100899,379
+agnews,14,oracle,3,Aid economic implications,high,0.0048828125,seed_test_csv,1.0,2.199516413121362,1.7189708792762228,0.001998001998001998,393
+agnews,14,oracle,4,Governance issues with insurgents,low,-0.78515625,nli_cache,1.0,1.5746424223726976,1.1728395061728394,0.26373626373626374,378
+agnews,14,oracle,5,Responses to consumer demands,high,-0.05511474609375,seed_test_csv,1.0,1.2520235829684483,1.2710878417684701,0.1258741258741259,382
+agnews,15,weak,1,Responses to consumer demands,high,-0.05535888671875,seed_test_csv,1.0,1.5209247810909374,1.464250035678607,0.01898101898101898,385
+agnews,15,weak,2,Market strategy shifts,high,-0.019195556640625,seed_test_csv,1.0,1.296175160968735,1.4437689969604866,0.04295704295704296,376
+agnews,15,weak,3,Financial scandals accountability,high,-0.1866455078125,nli_cache,1.0,1.259534167019089,1.3804377440741078,0.05194805194805195,363
+agnews,15,weak,4,Terrorism's effect on security,low,-0.7861328125,seed_test_csv,1.0,1.4748000064732605,1.3083522221903423,0.1048951048951049,383
+agnews,15,weak,5,International law human rights,low,-0.96240234375,seed_test_csv,1.0,1.0043955502132196,0.902880902880903,0.7112887112887113,370
+agnews,15,oracle,1,Terrorism and security threats,low,-0.89892578125,seed_test_csv,1.0,1.6488651313422933,1.7311833894748467,0.002997002997002997,398
+agnews,15,oracle,2,Economic policies and governance,high,-0.0252685546875,seed_test_csv,1.0,2.048186920438052,1.9937622059637974,0.000999000999000999,377
+agnews,15,oracle,3,Responses to consumer demands,high,-0.05535888671875,seed_test_csv,1.0,1.5209247810909374,1.464250035678607,0.01998001998001998,385
+agnews,15,oracle,4,Governance issues with insurgents,low,-0.783203125,seed_test_csv,1.0,1.654836813846546,1.3418458148535268,0.07292707292707293,389
+agnews,15,oracle,5,Terrorism's effect on security,low,-0.7861328125,seed_test_csv,1.0,1.4748000064732605,1.3083522221903423,0.1038961038961039,383
+tweet_eval,1,weak,1,Expressions of Frustration,high,0.2011352539062501,seed_test_csv,1.0,2.0158478392289765,0.8494894720865414,0.977022977022977,1028
+tweet_eval,1,weak,2,Frustration over Issues,high,0.025300598144531283,seed_test_csv,1.0,1.7444837070250758,0.8137179487179488,0.998001998001998,1560
+tweet_eval,1,weak,3,Awkward Situations,high,0.082275390625,seed_test_csv,1.0,2.0278909243236907,0.7266863848869383,1.0,1115
+tweet_eval,1,weak,4,Complaints versus Celebration,high,-0.06306762695312496,nli_cache,1.0,2.1149172843192896,1.0888386786334443,0.1978021978021978,678
+tweet_eval,1,weak,5,Irony in Posts,high,0.2123657226562501,seed_test_csv,1.0,2.093380448430091,1.4585601648242799,0.000999000999000999,716
+tweet_eval,1,oracle,1,Expressions of Frustration,high,0.2011352539062501,seed_test_csv,1.0,2.0158478392289765,0.8494894720865414,0.977022977022977,1028
+tweet_eval,1,oracle,2,Frustration over Issues,high,0.025300598144531283,seed_test_csv,1.0,1.7444837070250758,0.8137179487179488,1.0,1560
+tweet_eval,1,oracle,3,Awkward Situations,high,0.082275390625,seed_test_csv,1.0,2.0278909243236907,0.7266863848869383,1.0,1115
+tweet_eval,1,oracle,4,Joyful Milestones,low,-0.93994140625,seed_test_csv,1.0,1.6518920511750115,0.9228644129407488,0.9400599400599401,1834
+tweet_eval,1,oracle,5,Sarcasm in Posts,high,0.1922607421875,seed_test_csv,1.0,2.3292759873866595,1.4362127355840055,0.000999000999000999,934
+tweet_eval,2,weak,1,Irony in Posts,high,0.2112670898437501,seed_test_csv,1.0,1.7327305375192945,0.9772182561881252,0.5974025974025974,719
+tweet_eval,2,weak,2,Sarcasm in Posts,high,0.19414062500000018,seed_test_csv,1.0,1.6149352597493425,0.9494863867557595,0.7212787212787213,925
+tweet_eval,2,weak,3,Expressions of Frustration,high,0.2043090820312501,seed_test_csv,1.0,0.9081635931296301,0.4614909203279225,1.0,1015
+tweet_eval,2,weak,4,Complaints versus Celebration,high,-0.06288452148437496,seed_test_csv,1.0,1.208351559059508,0.9700866831153518,0.6253746253746254,676
+tweet_eval,2,weak,5,Frustration over Issues,high,0.02626037597656261,seed_test_csv,1.0,0.8131674013796689,0.4236295851330606,1.0,1548
+tweet_eval,2,oracle,1,Irony in Posts,high,0.2112670898437501,seed_test_csv,1.0,1.7327305375192945,0.9772182561881252,0.6183816183816184,719
+tweet_eval,2,oracle,2,Expressions of Frustration,high,0.2043090820312501,seed_test_csv,1.0,0.9081635931296301,0.4614909203279225,1.0,1015
+tweet_eval,2,oracle,3,Sarcasm in Posts,high,0.19414062500000018,seed_test_csv,1.0,1.6149352597493425,0.9494863867557595,0.7042957042957043,925
+tweet_eval,2,oracle,4,Frustration over Issues,high,0.02626037597656261,seed_test_csv,1.0,0.8131674013796689,0.4236295851330606,1.0,1548
+tweet_eval,2,oracle,5,Awkward Situations,high,0.08059692382812522,seed_test_csv,1.0,0.9043637454596318,0.3951977086378323,1.0,1126
+tweet_eval,3,weak,1,Expressions of Frustration,high,0.19959716796875027,seed_test_csv,1.0,1.7774190866686044,0.7276510719296554,1.0,1031
+tweet_eval,3,weak,2,Frustration over Issues,high,0.02474365234375009,seed_test_csv,1.0,1.525501420841558,0.6231407392862403,1.0,1567
+tweet_eval,3,weak,3,Complaints versus Celebration,high,-0.062152099609374956,seed_test_csv,1.0,1.889382493702847,1.2014074078197983,0.04895104895104895,674
+tweet_eval,3,weak,4,Irony in Posts,high,0.2120361328125,seed_test_csv,1.0,1.9678369217904248,1.393144392125301,0.000999000999000999,718
+tweet_eval,3,weak,5,Sarcasm in Posts,high,0.19418945312500036,seed_test_csv,1.0,2.080653314053012,1.3131058262765578,0.003996003996003996,925
+tweet_eval,3,oracle,1,Expressions of Frustration,high,0.1995605468750008,seed_test_csv,1.0,1.776667095277837,0.7269459836816614,1.0,1032
+tweet_eval,3,oracle,2,Frustration over Issues,high,0.024731445312500266,seed_test_csv,1.0,1.52485601090775,0.6231407392862403,1.0,1567
+tweet_eval,3,oracle,3,Awkward Situations,high,0.08033447265625027,seed_test_csv,1.0,1.6740773942381721,0.6662595516513984,1.0,1126
+tweet_eval,3,oracle,4,Complaints versus Celebration,high,-0.06215820312499987,seed_test_csv,1.0,1.8885831327756535,1.2014074078197983,0.06293706293706294,674
+tweet_eval,3,oracle,5,Irony in Posts,high,0.2120361328125,seed_test_csv,1.0,1.9670043683230296,1.393144392125301,0.000999000999000999,718
+tweet_eval,4,weak,1,Expressions of Frustration,high,0.19873046875,seed_test_csv,1.0,1.6409959199552295,0.9016194204179557,0.9020979020979021,1034
+tweet_eval,4,weak,2,Frustration over Issues,high,0.024639892578125044,seed_test_csv,1.0,1.3657900498024294,0.8057895714193678,1.0,1566
+tweet_eval,4,weak,3,Awkward Situations,high,0.08196411132812531,seed_test_csv,1.0,1.48995278160265,0.7153151791420382,1.0,1119
+tweet_eval,4,weak,4,Irony in Posts,high,0.21337890625,seed_test_csv,1.0,1.9343419593662334,1.4507850617992004,0.000999000999000999,714
+tweet_eval,4,weak,5,Complaints versus Celebration,high,-0.06557006835937496,seed_test_csv,1.0,1.6692989497585244,1.1311199096479965,0.11288711288711288,691
+tweet_eval,4,oracle,1,Expressions of Frustration,high,0.19873046875,seed_test_csv,1.0,1.6409959199552295,0.9016194204179557,0.922077922077922,1034
+tweet_eval,4,oracle,2,Frustration over Issues,high,0.024639892578125044,seed_test_csv,1.0,1.3657900498024294,0.8057895714193678,1.0,1566
+tweet_eval,4,oracle,3,Awkward Situations,high,0.08196411132812531,seed_test_csv,1.0,1.48995278160265,0.7153151791420382,0.999000999000999,1119
+tweet_eval,4,oracle,4,Irony in Posts,high,0.21337890625,seed_test_csv,1.0,1.9343419593662334,1.4507850617992004,0.000999000999000999,714
+tweet_eval,4,oracle,5,Sarcasm in Posts,high,0.1932006835937501,seed_test_csv,1.0,2.1797457360483214,1.6117215473707411,0.000999000999000999,929
+tweet_eval,5,weak,1,Sarcasm in Posts,high,0.195068359375,seed_test_csv,1.0,1.5653749037556557,0.8407875345664089,0.9560439560439561,922
+tweet_eval,5,weak,2,Irony in Posts,high,0.21337890625,seed_test_csv,1.0,1.7205174028293293,0.9041796581012793,0.8161838161838162,710
+tweet_eval,5,weak,3,Exaggerated Claims,high,-0.021090698242187345,seed_test_csv,1.0,1.2606405255993438,0.45327799907952576,1.0,1443
+tweet_eval,5,weak,4,Complaints versus Celebration,high,-0.06337280273437496,seed_test_csv,1.0,1.0851905555417032,0.820588202228243,0.9430569430569431,679
+tweet_eval,5,weak,5,Expressions of Frustration,high,0.20029296875000036,seed_test_csv,1.0,0.7797776447006249,0.4002218117345084,1.0,1029
+tweet_eval,5,oracle,1,Irony in Posts,high,0.21337890625,seed_test_csv,1.0,1.7205174028293293,0.9041796581012793,0.8021978021978022,710
+tweet_eval,5,oracle,2,Sarcasm in Posts,high,0.195068359375,seed_test_csv,1.0,1.5653749037556557,0.8407875345664089,0.948051948051948,922
+tweet_eval,5,oracle,3,Expressions of Frustration,high,0.20029296875000036,seed_test_csv,1.0,0.7797776447006249,0.4002218117345084,1.0,1029
+tweet_eval,5,oracle,4,Frustration over Issues,high,0.025071716308593783,seed_test_csv,1.0,0.7017998802305625,0.40297822254130583,1.0,1563
+tweet_eval,5,oracle,5,Awkward Situations,high,0.08196411132812531,seed_test_csv,1.0,0.7927739387789687,0.3572079078239158,1.0,1119
+tweet_eval,6,weak,1,Expressions of Frustration,high,0.2034545898437501,seed_test_csv,1.0,1.590088137552377,0.7907626590727063,0.995004995004995,1020
+tweet_eval,6,weak,2,Frustration over Issues,high,0.026226806640625044,seed_test_csv,1.0,1.3840485478977027,0.6880794695518753,1.0,1549
+tweet_eval,6,weak,3,Irony in Posts,high,0.21240234375,seed_test_csv,1.0,1.9968226458694398,1.4255245214575998,0.000999000999000999,714
+tweet_eval,6,weak,4,Awkward Situations,high,0.08222045898437513,seed_test_csv,1.0,1.4915474642392716,0.6539076776254075,1.0,1116
+tweet_eval,6,weak,5,Sarcasm in Posts,high,0.192626953125,seed_test_csv,1.0,2.0272845387613687,1.348207350907148,0.000999000999000999,933
+tweet_eval,6,oracle,1,Expressions of Frustration,high,0.2034545898437501,seed_test_csv,1.0,1.590088137552377,0.7907626590727063,0.995004995004995,1020
+tweet_eval,6,oracle,2,Frustration over Issues,high,0.026226806640625044,seed_test_csv,1.0,1.3840485478977027,0.6880794695518753,1.0,1549
+tweet_eval,6,oracle,3,Awkward Situations,high,0.08222045898437513,seed_test_csv,1.0,1.4915474642392716,0.6539076776254075,1.0,1116
+tweet_eval,6,oracle,4,Irony in Posts,high,0.21240234375,seed_test_csv,1.0,1.9968226458694398,1.4255245214575998,0.000999000999000999,714
+tweet_eval,6,oracle,5,Sarcasm in Posts,high,0.192626953125,seed_test_csv,1.0,2.0272845387613687,1.348207350907148,0.000999000999000999,933
+tweet_eval,7,weak,1,Expressions of Frustration,high,0.1985717773437501,seed_test_csv,1.0,1.6295951883079265,0.8121115741756233,0.98001998001998,1034
+tweet_eval,7,weak,2,Frustration over Issues,high,0.025045776367187522,seed_test_csv,1.0,1.4623346851091654,0.7251737987889015,1.0,1564
+tweet_eval,7,weak,3,Awkward Situations,high,0.08022460937500009,seed_test_csv,1.0,1.5961430876681741,0.7651282098234177,0.997002997002997,1126
+tweet_eval,7,weak,4,Complaints versus Celebration,high,-0.06473388671874991,seed_test_csv,1.0,1.796855691506687,1.1621917876940828,0.0999000999000999,685
+tweet_eval,7,weak,5,Irony in Posts,high,0.2145629882812501,seed_test_csv,1.0,1.8972119934259435,1.4479051391073057,0.000999000999000999,708
+tweet_eval,7,oracle,1,Expressions of Frustration,high,0.1985717773437501,seed_test_csv,1.0,1.6295951883079265,0.8121115741756233,0.9920079920079921,1034
+tweet_eval,7,oracle,2,Frustration over Issues,high,0.025045776367187522,seed_test_csv,1.0,1.4623346851091654,0.7251737987889015,1.0,1564
+tweet_eval,7,oracle,3,Awkward Situations,high,0.08022460937500009,seed_test_csv,1.0,1.5961430876681741,0.7651282098234177,0.999000999000999,1126
+tweet_eval,7,oracle,4,Complaints versus Celebration,high,-0.06473388671874991,seed_test_csv,1.0,1.796855691506687,1.1621917876940828,0.09490509490509491,685
+tweet_eval,7,oracle,5,Irony in Posts,high,0.2145629882812501,seed_test_csv,1.0,1.8972119934259435,1.4479051391073057,0.000999000999000999,708
+tweet_eval,8,weak,1,Expressions of Frustration,high,0.20435791015625027,seed_test_csv,1.0,1.5557776877021732,0.7409818811425943,0.996003996003996,1016
+tweet_eval,8,weak,2,Frustration over Issues,high,0.028079223632812567,seed_test_csv,1.0,1.4100704118146588,0.6924918710494259,1.0,1522
+tweet_eval,8,weak,3,Awkward Situations,high,0.08158569335937504,seed_test_csv,1.0,1.5228760447598313,0.7335685030961667,0.999000999000999,1121
+tweet_eval,8,weak,4,Sarcasm in Posts,high,0.1930786132812501,seed_test_csv,1.0,2.0540025665433523,1.3062537731189285,0.001998001998001998,931
+tweet_eval,8,weak,5,Irony in Posts,high,0.21220703125000018,seed_test_csv,1.0,2.0211009236010105,1.3626019750966079,0.000999000999000999,714
+tweet_eval,8,oracle,1,Expressions of Frustration,high,0.20435791015625027,seed_test_csv,1.0,1.5557776877021732,0.7409818811425943,0.999000999000999,1016
+tweet_eval,8,oracle,2,Frustration over Issues,high,0.028079223632812567,seed_test_csv,1.0,1.4100704118146588,0.6924918710494259,1.0,1522
+tweet_eval,8,oracle,3,Awkward Situations,high,0.08158569335937504,seed_test_csv,1.0,1.5228760447598313,0.7335685030961667,1.0,1121
+tweet_eval,8,oracle,4,Sarcasm in Posts,high,0.1930786132812501,seed_test_csv,1.0,2.0540025665433523,1.3062537731189285,0.002997002997002997,931
+tweet_eval,8,oracle,5,Irony in Posts,high,0.21220703125000018,seed_test_csv,1.0,2.0211009236010105,1.3626019750966079,0.004995004995004995,714
+tweet_eval,9,weak,1,Expressions of Frustration,high,0.2028442382812501,seed_test_csv,1.0,1.6677562683795997,0.7902207909980938,0.995004995004995,1023
+tweet_eval,9,weak,2,Frustration over Issues,high,0.025759887695312567,seed_test_csv,1.0,1.398173748285363,0.7601939421899675,1.0,1552
+tweet_eval,9,weak,3,Awkward Situations,high,0.08158569335937504,seed_test_csv,1.0,1.7728477592637937,0.7983868246093618,0.9920079920079921,1122
+tweet_eval,9,weak,4,Complaints versus Celebration,high,-0.0626220703125,seed_test_csv,1.0,1.8771255849616149,1.3393120911584722,0.005994005994005994,677
+tweet_eval,9,weak,5,Irony in Posts,high,0.21265869140625027,seed_test_csv,1.0,2.0104459125671887,1.4882781527393683,0.000999000999000999,712
+tweet_eval,9,oracle,1,Expressions of Frustration,high,0.2028442382812501,seed_test_csv,1.0,1.6677562683795997,0.7902207909980938,0.986013986013986,1023
+tweet_eval,9,oracle,2,Frustration over Issues,high,0.025759887695312567,seed_test_csv,1.0,1.398173748285363,0.7601939421899675,1.0,1552
+tweet_eval,9,oracle,3,Awkward Situations,high,0.08158569335937504,seed_test_csv,1.0,1.7728477592637937,0.7983868246093618,0.995004995004995,1122
+tweet_eval,9,oracle,4,Sarcasm in Posts,high,0.1943359375,seed_test_csv,1.0,2.0726178383133163,1.3729308193927232,0.000999000999000999,923
+tweet_eval,9,oracle,5,Irony in Posts,high,0.21265869140625027,seed_test_csv,1.0,2.0104459125671887,1.4882781527393683,0.000999000999000999,712
+tweet_eval,10,weak,1,Irony in Posts,high,0.2112670898437501,seed_test_csv,1.0,1.9105408723111166,1.2215228202351562,0.03296703296703297,719
+tweet_eval,10,weak,2,Sarcasm in Posts,high,0.1944213867187501,seed_test_csv,1.0,1.8528952425431087,1.1176889643082981,0.14785214785214784,922
+tweet_eval,10,weak,3,Expressions of Frustration,high,0.20166015625,seed_test_csv,1.0,1.0614064440913467,0.4803065901752767,1.0,1024
+tweet_eval,10,weak,4,Frustration over Issues,high,0.025686645507812522,seed_test_csv,1.0,0.9552704361555583,0.4446007684015064,1.0,1554
+tweet_eval,10,weak,5,Complaints versus Celebration,high,-0.06214294433593748,seed_test_csv,1.0,1.264086309912743,1.0235697690310235,0.4485514485514486,675
+tweet_eval,10,oracle,1,Expressions of Frustration,high,0.20166015625,seed_test_csv,1.0,1.0614064440913467,0.4803065901752767,1.0,1024
+tweet_eval,10,oracle,2,Frustration over Issues,high,0.025686645507812522,seed_test_csv,1.0,0.9552704361555583,0.4446007684015064,1.0,1554
+tweet_eval,10,oracle,3,Irony in Posts,high,0.2112670898437501,seed_test_csv,1.0,1.9105408723111166,1.2215228202351562,0.029970029970029972,719
+tweet_eval,10,oracle,4,Sarcasm in Posts,high,0.1944213867187501,seed_test_csv,1.0,1.8528952425431087,1.1176889643082981,0.13386613386613386,922
+tweet_eval,10,oracle,5,Complaints versus Celebration,high,-0.06214294433593748,seed_test_csv,1.0,1.264086309912743,1.0235697690310235,0.46253746253746253,675
+tweet_eval,11,weak,1,Expressions of Frustration,high,0.20166015625,seed_test_csv,1.0,1.7946025751845953,0.8447974537037037,0.973026973026973,1024
+tweet_eval,11,weak,2,Frustration over Issues,high,0.026144409179687522,seed_test_csv,1.0,1.6366011490633692,0.8129013142174433,0.999000999000999,1550
+tweet_eval,11,weak,3,Awkward Situations,high,0.08189086914062504,seed_test_csv,1.0,1.8235110295970687,0.831154761904762,0.988011988011988,1120
+tweet_eval,11,weak,4,Complaints versus Celebration,high,-0.06298828125,nli_cache,1.0,1.9722409011546442,1.1233628318584072,0.15484515484515485,678
+tweet_eval,11,weak,5,Irony in Posts,high,0.212890625,seed_test_csv,1.0,2.0551178675492605,1.5934993256561885,0.000999000999000999,714
+tweet_eval,11,oracle,1,Expressions of Frustration,high,0.20166015625,seed_test_csv,1.0,1.7946025751845953,0.8447974537037037,0.967032967032967,1024
+tweet_eval,11,oracle,2,Frustration over Issues,high,0.026144409179687522,seed_test_csv,1.0,1.6366011490633692,0.8129013142174433,0.999000999000999,1550
+tweet_eval,11,oracle,3,Joyful Milestones,low,-0.93994140625,seed_test_csv,1.0,1.4152417270773612,0.8604018397482449,0.99000999000999,1836
+tweet_eval,11,oracle,4,Sarcasm in Posts,high,0.1920166015625,seed_test_csv,1.0,2.2100491480296927,1.359100642398287,0.001998001998001998,934
+tweet_eval,11,oracle,5,Irony in Posts,high,0.212890625,seed_test_csv,1.0,2.0551178675492605,1.5934993256561885,0.000999000999000999,714
+tweet_eval,12,weak,1,Expressions of Frustration,high,0.2012573242187501,seed_test_csv,1.0,2.0852049357565092,0.810273001047486,0.997002997002997,1024
+tweet_eval,12,weak,2,Frustration over Issues,high,0.025236511230468828,seed_test_csv,1.0,1.8805459328026297,0.82123047998942,0.998001998001998,1563
+tweet_eval,12,weak,3,Awkward Situations,high,0.08160400390625,seed_test_csv,1.0,2.0881612849457074,0.7717909488236261,1.0,1121
+tweet_eval,12,weak,4,Complaints versus Celebration,high,-0.064208984375,seed_test_csv,1.0,2.0332428850379918,1.007155418503644,0.4645354645354645,683
+tweet_eval,12,weak,5,Joyful Milestones,low,-0.93994140625,seed_test_csv,1.0,1.8469692731849605,1.0351602341743649,0.2597402597402597,1836
+tweet_eval,12,oracle,1,Expressions of Frustration,high,0.2012573242187501,seed_test_csv,1.0,2.0852049357565092,0.810273001047486,0.996003996003996,1024
+tweet_eval,12,oracle,2,Frustration over Issues,high,0.025236511230468828,seed_test_csv,1.0,1.8805459328026297,0.82123047998942,1.0,1563
+tweet_eval,12,oracle,3,Awkward Situations,high,0.08160400390625,seed_test_csv,1.0,2.0881612849457074,0.7717909488236261,1.0,1121
+tweet_eval,12,oracle,4,Joyful Milestones,low,-0.93994140625,seed_test_csv,1.0,1.8469692731849605,1.0351602341743649,0.22977022977022976,1836
+tweet_eval,12,oracle,5,Complaints versus Celebration,high,-0.064208984375,seed_test_csv,1.0,2.0332428850379918,1.007155418503644,0.46653346653346656,683
+tweet_eval,13,weak,1,Expressions of Frustration,high,0.20249023437500036,seed_test_csv,1.0,1.36503776379801,0.5960049731248427,1.0,1022
+tweet_eval,13,weak,2,Frustration over Issues,high,0.02593383789062509,seed_test_csv,1.0,1.2706011889440598,0.5573107327304746,1.0,1552
+tweet_eval,13,weak,3,Awkward Situations,high,0.08164672851562504,seed_test_csv,1.0,1.4809371965733131,0.5216346112687293,1.0,1121
+tweet_eval,13,weak,4,Irony in Posts,high,0.2119995117187501,seed_test_csv,1.0,1.8500983528205737,1.2455335301107007,0.02097902097902098,714
+tweet_eval,13,weak,5,Complaints versus Celebration,high,-0.06265869140624991,seed_test_csv,1.0,1.5367406271688293,1.0091880657361243,0.4875124875124875,676
+tweet_eval,13,oracle,1,Expressions of Frustration,high,0.20249023437500036,seed_test_csv,1.0,1.36503776379801,0.5960049731248427,1.0,1022
+tweet_eval,13,oracle,2,Frustration over Issues,high,0.02593383789062509,seed_test_csv,1.0,1.2706011889440598,0.5573107327304746,1.0,1552
+tweet_eval,13,oracle,3,Awkward Situations,high,0.08164672851562504,seed_test_csv,1.0,1.4809371965733131,0.5216346112687293,1.0,1121
+tweet_eval,13,oracle,4,Irony in Posts,high,0.2119995117187501,seed_test_csv,1.0,1.8500983528205737,1.2455335301107007,0.01898101898101898,714
+tweet_eval,13,oracle,5,Sarcasm in Posts,high,0.193359375,seed_test_csv,1.0,1.8450060386967728,1.257532041359668,0.005994005994005994,930
+tweet_eval,14,weak,1,Expressions of Frustration,high,0.2005249023437501,seed_test_csv,1.0,1.3173799706486784,0.6126076852034095,1.0,1028
+tweet_eval,14,weak,2,Irony in Posts,high,0.212890625,seed_test_csv,1.0,1.894920530338838,1.279790515427961,0.013986013986013986,714
+tweet_eval,14,weak,3,Sarcasm in Posts,high,0.1919799804687501,seed_test_csv,1.0,1.9829552171436555,1.229536573375882,0.017982017982017984,934
+tweet_eval,14,weak,4,Frustration over Issues,high,0.025646972656250044,seed_test_csv,1.0,1.2026256178047168,0.5880118584398739,1.0,1554
+tweet_eval,14,weak,5,Complaints versus Celebration,high,-0.06058654785156248,seed_test_csv,1.0,1.5147574575402925,1.0274917466943414,0.4255744255744256,673
+tweet_eval,14,oracle,1,Expressions of Frustration,high,0.2005249023437501,seed_test_csv,1.0,1.3173799706486784,0.6126076852034095,1.0,1028
+tweet_eval,14,oracle,2,Frustration over Issues,high,0.025646972656250044,seed_test_csv,1.0,1.2026256178047168,0.5880118584398739,1.0,1554
+tweet_eval,14,oracle,3,Awkward Situations,high,0.08026123046875,seed_test_csv,1.0,1.4085728881695478,0.5263907222978623,1.0,1126
+tweet_eval,14,oracle,4,Irony in Posts,high,0.212890625,seed_test_csv,1.0,1.894920530338838,1.279790515427961,0.011988011988011988,714
+tweet_eval,14,oracle,5,Sarcasm in Posts,high,0.1919799804687501,seed_test_csv,1.0,1.9829552171436555,1.229536573375882,0.015984015984015984,934
+tweet_eval,15,weak,1,Expressions of Frustration,high,0.2010131835937501,seed_test_csv,1.0,1.3049417616182235,0.75222088629337,0.997002997002997,1025
+tweet_eval,15,weak,2,Irony in Posts,high,0.21484375,seed_test_csv,1.0,1.9394016964905612,1.30998100183019,0.001998001998001998,708
+tweet_eval,15,weak,3,Sarcasm in Posts,high,0.19287109375,seed_test_csv,1.0,2.024338834299894,1.378802590219428,0.000999000999000999,932
+tweet_eval,15,weak,4,Frustration over Issues,high,0.027569580078125044,seed_test_csv,1.0,1.1976274720114617,0.6650496504205087,1.0,1529
+tweet_eval,15,weak,5,Complaints versus Celebration,high,-0.06318969726562496,nli_cache,1.0,1.4637669102362312,0.9888757322697245,0.5634365634365635,678
+tweet_eval,15,oracle,1,Expressions of Frustration,high,0.2010131835937501,seed_test_csv,1.0,1.3049417616182235,0.75222088629337,0.998001998001998,1025
+tweet_eval,15,oracle,2,Frustration over Issues,high,0.027569580078125044,seed_test_csv,1.0,1.1976274720114617,0.6650496504205087,1.0,1529
+tweet_eval,15,oracle,3,Irony in Posts,high,0.21484375,seed_test_csv,1.0,1.9394016964905612,1.30998100183019,0.007992007992007992,708
+tweet_eval,15,oracle,4,Sarcasm in Posts,high,0.19287109375,seed_test_csv,1.0,2.024338834299894,1.378802590219428,0.000999000999000999,932
+tweet_eval,15,oracle,5,Awkward Situations,high,0.083251953125,seed_test_csv,1.0,1.2271435513192488,0.5939490546884912,1.0,1110
+civil_comments,1,weak,1,Name-calling and personal attacks,high,0.102294921875,seed_test_csv,0.99908,4.043232926728073,4.150418373025133,0.000999000999000999,2465
+civil_comments,1,weak,2,Sarcasm and aggressive rhetoric,high,0.12298583984375,seed_test_csv,0.99908,3.733510396587106,3.732563533323872,0.000999000999000999,2521
+civil_comments,1,weak,3,Hostility in political discussions,high,0.08544921875,nli_cache,0.99908,2.635624700555644,2.7128210723817547,0.000999000999000999,2520
+civil_comments,1,weak,4,Political rhetoric's mental health effects,high,0.0021820068359375,nli_cache,0.99908,2.892338210180999,2.6924705377449873,0.000999000999000999,2498
+civil_comments,1,weak,5,Debates on political correctness and speech,high,-0.08477783203125,seed_test_csv,0.99908,1.591076506347702,1.492517808493933,0.000999000999000999,2433
+civil_comments,1,oracle,1,Name-calling and personal attacks,high,0.102294921875,seed_test_csv,0.99908,4.043232926728073,4.150418373025133,0.000999000999000999,2465
+civil_comments,1,oracle,2,Sarcasm and aggressive rhetoric,high,0.12298583984375,seed_test_csv,0.99908,3.733510396587106,3.732563533323872,0.000999000999000999,2521
+civil_comments,1,oracle,3,Demonization of opposing views,high,5.340576171875e-05,seed_test_csv,0.99908,3.3265763727756865,3.3558005804163233,0.000999000999000999,2470
+civil_comments,1,oracle,4,Critique of identity politics' consequences,high,0.03466796875,seed_test_csv,0.99908,1.9116405277570325,1.8310624705451117,0.000999000999000999,2535
+civil_comments,1,oracle,5,Personal belief biases,high,0.160888671875,seed_test_csv,0.99908,1.8259806156881928,1.7757100150968321,0.000999000999000999,2534
+civil_comments,2,weak,1,Name-calling and personal attacks,high,0.102081298828125,seed_test_csv,0.99908,3.706553267038501,3.7156109968822983,0.000999000999000999,2463
+civil_comments,2,weak,2,Sarcasm and aggressive rhetoric,high,0.122589111328125,seed_test_csv,0.99908,3.3920763424050855,3.2631662989199857,0.000999000999000999,2528
+civil_comments,2,weak,3,Hostility in political discussions,high,0.085235595703125,nli_cache,0.99908,2.5860383996553624,2.5734702353442094,0.000999000999000999,2521
+civil_comments,2,weak,4,Debates on political correctness and speech,high,-0.085479736328125,nli_cache,0.99908,1.7250433244454306,1.652276327058797,0.000999000999000999,2453
+civil_comments,2,weak,5,Systemic discrimination and inequality issues,high,-0.034210205078125,seed_test_csv,0.99908,1.7647345867778035,1.7278918770322842,0.000999000999000999,2528
+civil_comments,2,oracle,1,Name-calling and personal attacks,high,0.102081298828125,seed_test_csv,0.99908,3.706553267038501,3.7156109968822983,0.000999000999000999,2463
+civil_comments,2,oracle,2,Sarcasm and aggressive rhetoric,high,0.122589111328125,seed_test_csv,0.99908,3.3920763424050855,3.2631662989199857,0.000999000999000999,2528
+civil_comments,2,oracle,3,Demonization of opposing views,high,-0.0001220703125,seed_test_csv,0.99908,3.180727401464069,3.1780918339723954,0.000999000999000999,2474
+civil_comments,2,oracle,4,Political rhetoric's mental health effects,high,0.00225830078125,seed_test_csv,0.99908,2.5782786023081776,2.500244027102231,0.000999000999000999,2486
+civil_comments,2,oracle,5,Critique of identity politics' consequences,high,0.034698486328125,seed_test_csv,0.99908,1.828851241314713,1.8142294609820204,0.000999000999000999,2534
+civil_comments,3,weak,1,Name-calling and personal attacks,high,0.1026611328125,seed_test_csv,0.99908,4.1984952565101334,4.323994323227859,0.000999000999000999,2461
+civil_comments,3,weak,2,Sarcasm and aggressive rhetoric,high,0.123046875,seed_test_csv,0.99908,3.8357006146994355,3.8809227180306527,0.000999000999000999,2522
+civil_comments,3,weak,3,Hostility in political discussions,high,0.085784912109375,nli_cache,0.99908,2.6579612928686833,2.7655454173532164,0.000999000999000999,2512
+civil_comments,3,weak,4,Political rhetoric's mental health effects,high,0.0021228790283203,seed_test_csv,0.99908,2.9650069964789516,2.9542582495581615,0.000999000999000999,2501
+civil_comments,3,weak,5,Discussion on race relations and injustices,high,-0.04486083984375,nli_cache,0.99908,1.9964942419036713,1.820330042054782,0.000999000999000999,2458
+civil_comments,3,oracle,1,Name-calling and personal attacks,high,0.1026611328125,seed_test_csv,0.99908,4.1984952565101334,4.323994323227859,0.000999000999000999,2461
+civil_comments,3,oracle,2,Sarcasm and aggressive rhetoric,high,0.123046875,seed_test_csv,0.99908,3.8357006146994355,3.8809227180306527,0.000999000999000999,2522
+civil_comments,3,oracle,3,Political rhetoric's mental health effects,high,0.0021228790283203,seed_test_csv,0.99908,2.9650069964789516,2.9542582495581615,0.000999000999000999,2501
+civil_comments,3,oracle,4,Reactions to political correctness,high,-0.05120849609375,seed_test_csv,0.99908,2.1178524816812567,1.957349325345799,0.000999000999000999,2504
+civil_comments,3,oracle,5,Critique of identity politics' consequences,high,0.03460693359375,seed_test_csv,0.99908,1.823275635766587,1.8172923792886624,0.000999000999000999,2535
+civil_comments,4,weak,1,Name-calling and personal attacks,high,0.10137939453125,seed_test_csv,0.99908,3.651335372573419,3.7506646421848524,0.000999000999000999,2472
+civil_comments,4,weak,2,Sarcasm and aggressive rhetoric,high,0.121612548828125,seed_test_csv,0.99908,3.382360391168379,3.38393899226198,0.000999000999000999,2535
+civil_comments,4,weak,3,Hostility in political discussions,high,0.0853271484375,nli_cache,0.99908,2.554716210434149,2.5210678676463054,0.000999000999000999,2520
+civil_comments,4,weak,4,Political rhetoric's mental health effects,high,0.0020523071289062,nli_cache,0.99908,2.6449105926577348,2.4347498321754943,0.000999000999000999,2510
+civil_comments,4,weak,5,Debates on political correctness and speech,high,-0.0853271484375,nli_cache,0.99908,1.5963564568137534,1.5400635037746537,0.000999000999000999,2450
+civil_comments,4,oracle,1,Name-calling and personal attacks,high,0.10137939453125,seed_test_csv,0.99908,3.651335372573419,3.7506646421848524,0.000999000999000999,2472
+civil_comments,4,oracle,2,Sarcasm and aggressive rhetoric,high,0.121612548828125,seed_test_csv,0.99908,3.382360391168379,3.38393899226198,0.000999000999000999,2535
+civil_comments,4,oracle,3,Demonization of opposing views,high,-0.0007171630859375,seed_test_csv,0.99908,3.1436450951714057,3.180866568226212,0.000999000999000999,2489
+civil_comments,4,oracle,4,Toxicity in political discourse,high,0.13336181640625,seed_test_csv,0.99908,2.370342023631915,2.2716247531768947,0.000999000999000999,2456
+civil_comments,4,oracle,5,Critique of identity politics' consequences,high,0.03399658203125,seed_test_csv,0.99908,1.8219160342833012,1.7937271484300423,0.000999000999000999,2553
+civil_comments,5,weak,1,Name-calling and personal attacks,high,0.103515625,seed_test_csv,0.99908,4.029868673583461,4.175587696591055,0.000999000999000999,2456
+civil_comments,5,weak,2,Sarcasm and aggressive rhetoric,high,0.123077392578125,seed_test_csv,0.99908,3.6643452819400735,3.770300653701975,0.000999000999000999,2519
+civil_comments,5,weak,3,Hostility in political discussions,high,0.084228515625,nli_cache,0.99908,2.7350444065883357,2.740168873826533,0.000999000999000999,2548
+civil_comments,5,weak,4,Political rhetoric's mental health effects,high,0.00210189819335935,seed_test_csv,0.99908,2.8444689403187784,2.7507801483926198,0.000999000999000999,2503
+civil_comments,5,weak,5,Debates on political correctness and speech,high,-0.08551025390625,nli_cache,0.99908,1.578504575876675,1.5244117323635462,0.000999000999000999,2454
+civil_comments,5,oracle,1,Name-calling and personal attacks,high,0.103515625,seed_test_csv,0.99908,4.029868673583461,4.175587696591055,0.000999000999000999,2456
+civil_comments,5,oracle,2,Sarcasm and aggressive rhetoric,high,0.123077392578125,seed_test_csv,0.99908,3.6643452819400735,3.770300653701975,0.000999000999000999,2519
+civil_comments,5,oracle,3,Demonization of opposing views,high,-0.000244140625,seed_test_csv,0.99908,3.3442893556709214,3.413853968999224,0.000999000999000999,2475
+civil_comments,5,oracle,4,Political rhetoric's mental health effects,high,0.00210189819335935,seed_test_csv,0.99908,2.8444689403187784,2.7507801483926198,0.000999000999000999,2503
+civil_comments,5,oracle,5,Critique of identity politics' consequences,high,0.0343017578125,seed_test_csv,0.99908,1.9003683037342791,1.8571174444051954,0.000999000999000999,2544
+civil_comments,6,weak,1,Name-calling and personal attacks,high,0.10308837890625,seed_test_csv,0.99908,3.5259434355826107,3.4075962456136186,0.000999000999000999,2457
+civil_comments,6,weak,2,Sarcasm and aggressive rhetoric,high,0.1224365234375,seed_test_csv,0.99908,3.2264905737010556,3.155385285214388,0.000999000999000999,2528
+civil_comments,6,weak,3,Systemic discrimination and inequality issues,high,-0.033966064453125,seed_test_csv,0.99908,1.8194944751556066,1.6983505770096683,0.000999000999000999,2525
+civil_comments,6,weak,4,Struggles with personal and ethnic identity,high,-0.0075531005859375,nli_cache,0.99908,1.7464490261317642,1.639730508318187,0.000999000999000999,2553
+civil_comments,6,weak,5,Personal belief biases,high,0.1607666015625,seed_test_csv,0.99908,1.856779396041475,1.7027248776679724,0.000999000999000999,2541
+civil_comments,6,oracle,1,Name-calling and personal attacks,high,0.10307617187500018,seed_test_csv,0.99908,3.5250699400947383,3.4075962456136186,0.000999000999000999,2457
+civil_comments,6,oracle,2,Sarcasm and aggressive rhetoric,high,0.1224365234375,seed_test_csv,0.99908,3.225691262818939,3.155385285214388,0.000999000999000999,2528
+civil_comments,6,oracle,3,Reactions to political correctness,high,-0.05096435546875,seed_test_csv,0.99908,2.0957577095379096,2.0537415180801353,0.000999000999000999,2492
+civil_comments,6,oracle,4,Humor's intersection with political commentary,high,0.054791259765625044,nli_cache,0.99908,2.1096601778887596,1.9899420444179863,0.000999000999000999,2527
+civil_comments,6,oracle,5,Personal belief biases,high,0.1607666015625,seed_test_csv,0.99908,1.8563194089616912,1.7027248776679724,0.000999000999000999,2541
+civil_comments,7,weak,1,Name-calling and personal attacks,high,0.1036376953125,seed_test_csv,0.99908,4.047565424649648,4.107165968022384,0.000999000999000999,2453
+civil_comments,7,weak,2,Sarcasm and aggressive rhetoric,high,0.1229248046875,seed_test_csv,0.99908,3.7488779653772175,3.6670979330918976,0.000999000999000999,2526
+civil_comments,7,weak,3,Hostility in political discussions,high,0.085052490234375,seed_test_csv,0.99908,2.598057928113507,2.6434971844075315,0.000999000999000999,2528
+civil_comments,7,weak,4,Political rhetoric's mental health effects,high,0.002197265625,nli_cache,0.99908,2.8609399609399606,2.826126019794361,0.000999000999000999,2498
+civil_comments,7,weak,5,Debates on political correctness and speech,high,-0.085906982421875,nli_cache,0.99908,1.603057019474292,1.4979828265174135,0.000999000999000999,2458
+civil_comments,7,oracle,1,Name-calling and personal attacks,high,0.1036376953125,seed_test_csv,0.99908,4.047565424649648,4.107165968022384,0.000999000999000999,2453
+civil_comments,7,oracle,2,Sarcasm and aggressive rhetoric,high,0.1229248046875,seed_test_csv,0.99908,3.7488779653772175,3.6670979330918976,0.000999000999000999,2526
+civil_comments,7,oracle,3,Misinformation interpretations,high,0.05865478515625,seed_test_csv,0.99908,1.618411971768107,1.6496499981819879,0.000999000999000999,2522
+civil_comments,7,oracle,4,Critique of identity politics' consequences,high,0.0338134765625,seed_test_csv,0.99908,1.8414133774099593,1.7404543784192834,0.000999000999000999,2557
+civil_comments,7,oracle,5,Humor's intersection with political commentary,high,0.054473876953125,seed_test_csv,0.99908,2.0448425265693913,2.010509095183278,0.000999000999000999,2538
+civil_comments,8,weak,1,Name-calling and personal attacks,high,0.102203369140625,seed_test_csv,0.99908,3.3430547335759133,3.424889954439156,0.000999000999000999,2463
+civil_comments,8,weak,2,Sarcasm and aggressive rhetoric,high,0.122344970703125,seed_test_csv,0.99908,3.1520230345144324,3.0031461875020873,0.000999000999000999,2528
+civil_comments,8,weak,3,Hostility in political discussions,high,0.08526611328125,seed_test_csv,0.99908,2.5450915351024523,2.4993853893126263,0.000999000999000999,2526
+civil_comments,8,weak,4,Debates on political correctness and speech,high,-0.085540771484375,nli_cache,0.99908,1.7192852915533268,1.7992905879797776,0.000999000999000999,2454
+civil_comments,8,weak,5,Systemic discrimination and inequality issues,high,-0.0344696044921875,seed_test_csv,0.99908,1.9567104032440243,1.8680578370782712,0.000999000999000999,2533
+civil_comments,8,oracle,1,Name-calling and personal attacks,high,0.102203369140625,seed_test_csv,0.99908,3.3430547335759133,3.424889954439156,0.000999000999000999,2463
+civil_comments,8,oracle,2,Sarcasm and aggressive rhetoric,high,0.122344970703125,seed_test_csv,0.99908,3.1520230345144324,3.0031461875020873,0.000999000999000999,2528
+civil_comments,8,oracle,3,Demonization of opposing views,high,-0.000244140625,seed_test_csv,0.99908,3.009626009528099,3.068695861764461,0.000999000999000999,2474
+civil_comments,8,oracle,4,Toxicity in political discourse,high,0.1336669921875,nli_cache,0.99908,2.3382739565707973,2.345586559689839,0.000999000999000999,2450
+civil_comments,8,oracle,5,Reactions to political correctness,high,-0.05084228515625,seed_test_csv,0.99908,2.0490592081501386,2.021642894471849,0.000999000999000999,2484
+civil_comments,9,weak,1,Name-calling and personal attacks,high,0.1025390625,seed_test_csv,0.99908,3.8194031260329604,3.9130729952419636,0.000999000999000999,2462
+civil_comments,9,weak,2,Sarcasm and aggressive rhetoric,high,0.12249755859375,seed_test_csv,0.99908,3.6207702059710387,3.6528297920433994,0.000999000999000999,2528
+civil_comments,9,weak,3,Hostility in political discussions,high,0.0853271484375,seed_test_csv,0.99908,2.6751160850608366,2.716702357397253,0.000999000999000999,2527
+civil_comments,9,weak,4,Systemic discrimination and inequality issues,high,-0.0348663330078125,seed_test_csv,0.99908,1.8782924184911627,1.775642744656918,0.000999000999000999,2540
+civil_comments,9,weak,5,Personal belief biases,high,0.16064453125,seed_test_csv,0.99908,1.7306054204810728,1.7826655409208603,0.000999000999000999,2538
+civil_comments,9,oracle,1,Name-calling and personal attacks,high,0.1025390625,seed_test_csv,0.99908,3.8194031260329604,3.9130729952419636,0.000999000999000999,2462
+civil_comments,9,oracle,2,Sarcasm and aggressive rhetoric,high,0.12249755859375,seed_test_csv,0.99908,3.6207702059710387,3.6528297920433994,0.000999000999000999,2528
+civil_comments,9,oracle,3,Demonization of opposing views,high,-0.0001220703125,seed_test_csv,0.99908,3.3139252732616287,3.3287282596142744,0.000999000999000999,2474
+civil_comments,9,oracle,4,Hostility in political discussions,high,0.0853271484375,seed_test_csv,0.99908,2.6751160850608366,2.716702357397253,0.000999000999000999,2527
+civil_comments,9,oracle,5,Reactions to political correctness,high,-0.05096435546875,seed_test_csv,0.99908,2.0619979478072357,2.020135410699966,0.000999000999000999,2494
+civil_comments,10,weak,1,Name-calling and personal attacks,high,0.10247802734375,seed_test_csv,0.99908,4.021431103338751,4.077083137037198,0.000999000999000999,2462
+civil_comments,10,weak,2,Sarcasm and aggressive rhetoric,high,0.122650146484375,seed_test_csv,0.99908,3.73112270539469,3.6933511802935817,0.000999000999000999,2527
+civil_comments,10,weak,3,Hostility in political discussions,high,0.08447265625,nli_cache,0.99908,2.7177613051541423,2.6931240508328,0.000999000999000999,2541
+civil_comments,10,weak,4,Political rhetoric's mental health effects,high,0.00220489501953125,nli_cache,0.99908,2.7711256167387615,2.7094624032095482,0.000999000999000999,2491
+civil_comments,10,weak,5,Debates on political correctness and speech,high,-0.08551025390625,nli_cache,0.99908,1.596354941376948,1.4357788320776266,0.000999000999000999,2454
+civil_comments,10,oracle,1,Name-calling and personal attacks,high,0.10247802734375,seed_test_csv,0.99908,4.021431103338751,4.077083137037198,0.000999000999000999,2462
+civil_comments,10,oracle,2,Sarcasm and aggressive rhetoric,high,0.122650146484375,seed_test_csv,0.99908,3.73112270539469,3.6933511802935817,0.000999000999000999,2527
+civil_comments,10,oracle,3,Demonization of opposing views,high,-0.0003700256347656,seed_test_csv,0.99908,3.3550413716944294,3.4097431489533827,0.000999000999000999,2480
+civil_comments,10,oracle,4,Critique of identity politics' consequences,high,0.0348052978515625,seed_test_csv,0.99908,1.9265920954469486,1.7909035085651763,0.000999000999000999,2527
+civil_comments,10,oracle,5,Personal belief biases,high,0.16015625,seed_test_csv,0.99908,1.823544738556286,1.7071992132276108,0.000999000999000999,2550
+civil_comments,11,weak,1,Name-calling and personal attacks,high,0.103485107421875,seed_test_csv,0.99908,4.011425745308346,4.1040686054814906,0.000999000999000999,2456
+civil_comments,11,weak,2,Sarcasm and aggressive rhetoric,high,0.122406005859375,seed_test_csv,0.99908,3.644548153416469,3.5694887299426714,0.000999000999000999,2529
+civil_comments,11,weak,3,Hostility in political discussions,high,0.085296630859375,nli_cache,0.99908,2.6823597520396616,2.655683824989289,0.000999000999000999,2520
+civil_comments,11,weak,4,Political rhetoric's mental health effects,high,0.00215911865234375,nli_cache,0.99908,2.744659720474131,2.7251499685594425,0.000999000999000999,2498
+civil_comments,11,weak,5,Debates on political correctness and speech,high,-0.085968017578125,nli_cache,0.99908,1.6128769605812674,1.577463778587753,0.000999000999000999,2460
+civil_comments,11,oracle,1,Name-calling and personal attacks,high,0.103485107421875,seed_test_csv,0.99908,4.011425745308346,4.1040686054814906,0.000999000999000999,2456
+civil_comments,11,oracle,2,Sarcasm and aggressive rhetoric,high,0.122406005859375,seed_test_csv,0.99908,3.644548153416469,3.5694887299426714,0.000999000999000999,2529
+civil_comments,11,oracle,3,Demonization of opposing views,high,-0.00018310546875,seed_test_csv,0.99908,3.291514998954475,3.361691171092093,0.000999000999000999,2475
+civil_comments,11,oracle,4,Critique of identity politics' consequences,high,0.03436279296875,seed_test_csv,0.99908,1.8443770213878452,1.836345858475822,0.000999000999000999,2543
+civil_comments,11,oracle,5,Personal belief biases,high,0.16046142578125,seed_test_csv,0.99908,1.9001490372513217,1.799672909549901,0.000999000999000999,2540
+civil_comments,12,weak,1,Name-calling and personal attacks,high,0.10302734375,seed_test_csv,0.99908,4.0555158035775625,4.187290309215823,0.000999000999000999,2458
+civil_comments,12,weak,2,Sarcasm and aggressive rhetoric,high,0.12188720703125,seed_test_csv,0.99908,3.731835872616634,3.731852838146613,0.000999000999000999,2534
+civil_comments,12,weak,3,Hostility in political discussions,high,0.084564208984375,nli_cache,0.99908,2.7597911917711353,2.690652706305413,0.000999000999000999,2540
+civil_comments,12,weak,4,Political rhetoric's mental health effects,high,0.0021820068359375,seed_test_csv,0.99908,2.8145617753614514,2.7468512356163983,0.000999000999000999,2494
+civil_comments,12,weak,5,Debates on political correctness and speech,high,-0.085693359375,nli_cache,0.99908,1.623911868779306,1.4274599222105784,0.000999000999000999,2457
+civil_comments,12,oracle,1,Name-calling and personal attacks,high,0.10302734375,seed_test_csv,0.99908,4.0555158035775625,4.187290309215823,0.000999000999000999,2458
+civil_comments,12,oracle,2,Sarcasm and aggressive rhetoric,high,0.12188720703125,seed_test_csv,0.99908,3.731835872616634,3.731852838146613,0.000999000999000999,2534
+civil_comments,12,oracle,3,Demonization of opposing views,high,-0.00045394897460935,nli_cache,0.99908,3.3171874423258965,3.2791437576958793,0.000999000999000999,2479
+civil_comments,12,oracle,4,Political rhetoric's mental health effects,high,0.0021820068359375,seed_test_csv,0.99908,2.8145617753614514,2.7468512356163983,0.000999000999000999,2494
+civil_comments,12,oracle,5,Critique of identity politics' consequences,high,0.0340576171875,seed_test_csv,0.99908,1.8846989395724432,1.7874350396275005,0.000999000999000999,2549
+civil_comments,13,weak,1,Name-calling and personal attacks,high,0.103424072265625,seed_test_csv,0.99908,3.6394519422248055,3.6684233716640606,0.000999000999000999,2454
+civil_comments,13,weak,2,Sarcasm and aggressive rhetoric,high,0.1229248046875,seed_test_csv,0.99908,3.327143797255941,3.2195604475667134,0.000999000999000999,2522
+civil_comments,13,weak,3,Hostility in political discussions,high,0.084228515625,nli_cache,0.99908,2.5794710338276396,2.6440437822315666,0.000999000999000999,2548
+civil_comments,13,weak,4,Systemic discrimination and inequality issues,high,-0.03485107421875,seed_test_csv,0.99908,1.8567206958469482,1.807567320819944,0.000999000999000999,2539
+civil_comments,13,weak,5,Struggles with personal and ethnic identity,high,-0.007598876953125,nli_cache,0.99908,1.6666872018089216,1.758950948429778,0.000999000999000999,2559
+civil_comments,13,oracle,1,Name-calling and personal attacks,high,0.103424072265625,seed_test_csv,0.99908,3.6394519422248055,3.6684233716640606,0.000999000999000999,2454
+civil_comments,13,oracle,2,Sarcasm and aggressive rhetoric,high,0.1229248046875,seed_test_csv,0.99908,3.327143797255941,3.2195604475667134,0.000999000999000999,2522
+civil_comments,13,oracle,3,Demonization of opposing views,high,-0.0001220703125,seed_test_csv,0.99908,3.2136192476710947,3.1703388349177,0.000999000999000999,2473
+civil_comments,13,oracle,4,Reactions to political correctness,high,-0.051177978515625,seed_test_csv,0.99908,2.0934837375992434,2.053468315665489,0.000999000999000999,2500
+civil_comments,13,oracle,5,Critique of identity politics' consequences,high,0.034271240234375,seed_test_csv,0.99908,1.8691819085707535,1.9659134683052946,0.000999000999000999,2544
+civil_comments,14,weak,1,Name-calling and personal attacks,high,0.103485107421875,seed_test_csv,0.99908,4.995524230050906,5.133682405752525,0.000999000999000999,2455
+civil_comments,14,weak,2,Sarcasm and aggressive rhetoric,high,0.122406005859375,seed_test_csv,0.99908,4.412578128651124,4.563435105267403,0.000999000999000999,2530
+civil_comments,14,weak,3,Hostility in political discussions,high,0.08428955078125,nli_cache,0.99908,2.9458569500674763,3.0694240407361373,0.000999000999000999,2545
+civil_comments,14,weak,4,Political rhetoric's mental health effects,high,0.0021743774414062,nli_cache,0.99908,3.469946604390536,3.504681091812225,0.000999000999000999,2498
+civil_comments,14,weak,5,Debates on political correctness and speech,high,-0.0853271484375,nli_cache,0.99908,1.6189486490158025,1.5812178259058727,0.000999000999000999,2450
+civil_comments,14,oracle,1,Name-calling and personal attacks,high,0.103485107421875,seed_test_csv,0.99908,4.995524230050906,5.133682405752525,0.000999000999000999,2455
+civil_comments,14,oracle,2,Sarcasm and aggressive rhetoric,high,0.122406005859375,seed_test_csv,0.99908,4.412578128651124,4.563435105267403,0.000999000999000999,2530
+civil_comments,14,oracle,3,Demonization of opposing views,high,2.288818359375e-05,nli_cache,0.99908,4.018549745297569,4.098110033806961,0.000999000999000999,2469
+civil_comments,14,oracle,4,Critique of identity politics' consequences,high,0.03460693359375,seed_test_csv,0.99908,1.8186189823944179,1.7141965543613895,0.000999000999000999,2535
+civil_comments,14,oracle,5,Humor's intersection with political commentary,high,0.0550384521484375,seed_test_csv,0.99908,2.0861913721390333,2.042984288953677,0.000999000999000999,2520
+civil_comments,15,weak,1,Name-calling and personal attacks,high,0.103515625,seed_test_csv,0.99908,3.6318482530702396,3.5832326856321677,0.000999000999000999,2455
+civil_comments,15,weak,2,Sarcasm and aggressive rhetoric,high,0.123046875,seed_test_csv,0.99908,3.462194441940661,3.3277378240411695,0.000999000999000999,2526
+civil_comments,15,weak,3,Hostility in political discussions,high,0.084991455078125,nli_cache,0.99908,2.6176265649902763,2.668008893604592,0.000999000999000999,2525
+civil_comments,15,weak,4,Systemic discrimination and inequality issues,high,-0.034393310546875,seed_test_csv,0.99908,1.8508788076581906,1.8082861475853342,0.000999000999000999,2528
+civil_comments,15,weak,5,Struggles with personal and ethnic identity,high,-0.00765800476074215,nli_cache,0.99908,1.6591918683251694,1.703447189193257,0.000999000999000999,2560
+civil_comments,15,oracle,1,Name-calling and personal attacks,high,0.103515625,seed_test_csv,0.99908,3.6318482530702396,3.5832326856321677,0.000999000999000999,2455
+civil_comments,15,oracle,2,Sarcasm and aggressive rhetoric,high,0.123046875,seed_test_csv,0.99908,3.462194441940661,3.3277378240411695,0.000999000999000999,2526
+civil_comments,15,oracle,3,Demonization of opposing views,high,-0.000518798828125,seed_test_csv,0.99908,3.0984151177435924,3.199817351642406,0.000999000999000999,2486
+civil_comments,15,oracle,4,Personal belief biases,high,0.16046142578125,seed_test_csv,0.99908,1.8131699015598912,1.604376217722935,0.000999000999000999,2540
+civil_comments,15,oracle,5,Community reactions to mental health issues,high,-0.07000732421875,seed_test_csv,0.99908,2.1893229544392336,2.1266662722621072,0.000999000999000999,2595

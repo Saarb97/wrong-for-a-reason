@@ -1,0 +1,18 @@
+% Source: extended tab:compute_budget; caption by Codex (retraining wording)
+\begin{table*}[t]
+    \centering
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Runtime Stage} & \textbf{ADE} & \textbf{Tweet Eval} & \textbf{AG News} & \textbf{Civil Comments} & \textbf{Amazon} & \textbf{IMDB} \\
+    & \textbf{(16k)} & \textbf{(23k)} & \textbf{(47k)} & \textbf{(47k)} & \textbf{(47k)} & \textbf{(22k)} \\ \midrule
+    \textbf{Fresh Total Pipeline} & 30.9 min & 44.4 min & 1.78h & 2.31h & 2.74h & 3.79h \\
+    \textbf{Cached Total Pipeline} & 18.7 min & 25.4 min & 0.90h & 1.07h & 1.93h & 2.79h \\ \midrule
+    \textbf{One-Time NLI Cost} & $\approx$12.2 min & $\approx$19.0 min & $\approx$52.8 min & $\approx$1.24h & $\approx$48.8 min & $\approx$1.00h \\
+    \textbf{Protocol III Retraining} & \textbf{4.3 min} & \textbf{2.2 min} & \textbf{3.3 min} & \textbf{3.6 min} & \textbf{2.8 min} & \textbf{3.0 min} \\
+    \bottomrule
+    \end{tabular}}
+    \caption{\textbf{Empirical Runtime Benchmarking.} The table reports wall-clock times measured on one NVIDIA RTX 6000 GPU for six datasets. ``Fresh Total'' includes base training, feature extraction, and NLI grounding from scratch, ``Cached Total'' reuses the NLI entailment scores, and ``One-time NLI cost'' reports the time spent on NLI grounding. The last row reports 2.2--4.3 minutes for model retraining after selection in one round of Protocol III ($\mathcal{H}_{\mathrm{bound}}$).}
+    \label{tab:cr_compute}
+\end{table*}

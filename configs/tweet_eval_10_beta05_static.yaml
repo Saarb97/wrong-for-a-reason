@@ -1,0 +1,70 @@
+data:
+  csv_path: IGNORE_IF_OFFICIAL_USED.csv
+  label_col: label
+  text_col: text
+exp:
+  do_augmentation: true
+  official_test_path: data/tweet_eval_test.csv
+  official_train_path: data/tweet_eval_train.csv
+  out_dir: runs/tweet_eval_10_beta05_static
+  reuse_saved_splits: true
+  seed: 51
+  train_n: 2000
+  val_n: 1000
+model:
+  adapter: hf_bert
+  batch_size: 32
+  early_patience: 4
+  epochs: 12
+  freeze_encoder: false
+  lr: 2.0e-05
+  max_len: 256
+  name: distilbert/distilroberta-base
+pipe:
+  diagnostics_json: clusters/cluster_diagnostics.json
+  do_clean: true
+  do_cluster_pipeline: true
+  embed_recompute: false
+  embeddings_parquet: clusters/full_embeddings.parquet
+  kmeans:
+    k_list:
+    - 1
+    n_init: 10
+    random_state: 42
+  llm_instruction: 'Analyze this collection of tweets to identify exactly five main
+    recurring themes.
+
+    These tweets express either negative or positive sentiment. Focus on patterns
+
+    specific to social media language: abbreviations, hashtags, mentions, emojis,
+
+    slang, sarcasm, irony, and informal expressions.
+
+    Identify semantic patterns that might cause sentiment classification difficulty,
+
+    such as mixed emotions, subtle negativity, or positive framing of complaints.
+
+    After identifying the five main themes, expand on each theme by identifying exactly
+    five specific and coherent subthemes
+
+    that provide more detail and depth. Ensure each theme is accompanied by precisely
+    five subthemes, with no overlaps or omissions.
+
+    Do not skip or summarize steps, and ensure the output strictly adheres to the
+    required structure.
+
+    '
+  max_requests_per_minute: 3000
+  max_workers: 50
+  openai_model: gpt-4o-mini
+  single_cluster_ablation: true
+  static_llm_features_path: static_llm_features/tweet_eval_llm_features.csv
+  time_window: 62
+  umap:
+    enabled: true
+    metric: cosine
+    min_dist: 0.1
+    n_components: 30
+    n_neighbors: 30
+    random_state: 42
+  beta: 0.5

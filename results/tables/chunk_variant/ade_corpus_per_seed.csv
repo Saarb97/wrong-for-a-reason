@@ -1,0 +1,106 @@
+seed,variant,top_concepts,pool_lift,test_lift,slice_jaccard,slice_jaccard_random,error_slice_jaccard,top5_name_similarity
+1,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Hypersensitivity reactions to medications | Causality assessments for adverse reactions | Rare side effects complicating clinical management,2.0699857820505065,1.9587137216503958,,,,
+1,rerun,Toxicity related to anticonvulsants | Drug interactions increasing toxicity | Variability in responses to pharmacotherapy | Evaluating risk factors for treatment-related adverse events | Clozapine-induced hypersensitivity reactions,2.012621927314053,1.818905220681685,,,,
+1,shuffle,Severe Toxicity Events | Chronic Conditions Manifesting during Drug Therapy | Hypersensitivity reactions to medications | Unforeseen complications from long-term treatment | Misdiagnosis of drug-induced conditions,2.1341409391159556,1.8940832450992786,,,,
+1,chunk30k,Neurologic symptoms from medications | Documented rare side effects | Addressing adverse effects in regimens | Hypersensitivity reactions during treatment | Hepatotoxicity from methotrexate,2.160646250835266,1.9198764560997383,,,,
+1,overlap:rerun,,,,0.50822094956586,0.1709145008315364,0.5817860300618921,0.6061369776725769
+1,overlap:shuffle,,,,0.5630969315179841,0.15958741234244878,0.6185080264400378,0.6359296441078186
+1,overlap:chunk30k,,,,0.527436047646944,0.16282105879683498,0.5823686553873553,0.6992810964584351
+2,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Hypersensitivity reactions to medications | Neurological effects post-medication | Causality assessments for adverse reactions,1.8501612743327045,1.7168248849199892,,,,
+2,rerun,Toxicity related to anticonvulsants | Variability in responses to pharmacotherapy | Clozapine-induced hypersensitivity reactions | Evaluating risk factors for treatment-related adverse events | Drug interactions increasing toxicity,1.8260890892558255,1.5739624008366728,,,,
+2,shuffle,Chronic Conditions Manifesting during Drug Therapy | Severe hepatotoxicity from methotrexate | Hypersensitivity reactions to medications | Misdiagnosis of drug-induced conditions | Atypical hyper-sensitivity reactions to standard medications,1.85173435353299,1.6534088718917157,,,,
+2,chunk30k,Neurologic symptoms from medications | Hepatotoxicity from methotrexate | Neurogenic complications from drugs | Addressing adverse effects in regimens | Documented rare side effects,1.8790022764466794,1.64462266551418,,,,
+2,overlap:rerun,,,,0.5064102564102564,0.15976809216248933,0.5220125786163522,0.5959450006484985
+2,overlap:shuffle,,,,0.5381312615007156,0.15499614100507877,0.5442622950819672,0.6056658029556274
+2,overlap:chunk30k,,,,0.5056502979247997,0.15078439893110682,0.49945828819068255,0.6132511496543884
+3,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Hypersensitivity reactions to medications | Neurological effects post-medication | Management of drug interactions,1.6541869120655412,1.3135937116827112,,,,
+3,rerun,Toxicity related to anticonvulsants | Drug interactions increasing toxicity | Evaluating risk factors for treatment-related adverse events | Variability in responses to pharmacotherapy | Increased autoimmune activity post-medication,1.5948798819258119,1.275408770696714,,,,
+3,shuffle,Chronic Conditions Manifesting during Drug Therapy | Misdiagnosis of drug-induced conditions | Severe Toxicity Events | Hypersensitivity reactions to medications | Severe hepatotoxicity from methotrexate,1.6025309329720336,1.3156460191938124,,,,
+3,chunk30k,Neurologic symptoms from medications | Hepatotoxicity from methotrexate | Neurogenic complications from drugs | Documented rare side effects | Hypersensitivity reactions during treatment,1.6698833324339966,1.4299135472777056,,,,
+3,overlap:rerun,,,,0.535804549283909,0.1497468548513296,0.5248554913294797,0.6161117553710938
+3,overlap:shuffle,,,,0.5043112091437738,0.15414405584375224,0.48324324324324325,0.617029070854187
+3,overlap:chunk30k,,,,0.5261226252158895,0.144831413909908,0.5023201856148491,0.6625514626502991
+4,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Hypersensitivity reactions to medications | Causality assessments for adverse reactions | Importance of side effect monitoring,1.9985840753420585,1.9407182802353986,,,,
+4,rerun,Toxicity related to anticonvulsants | Variability in responses to pharmacotherapy | Drug interactions increasing toxicity | Evaluating risk factors for treatment-related adverse events | Radiation-induced fibrosis,1.8567549758236908,1.7645720304267922,,,,
+4,shuffle,Severe Toxicity Events | Chronic Conditions Manifesting during Drug Therapy | Misdiagnosis of drug-induced conditions | Severe hepatotoxicity from methotrexate | Hypersensitivity reactions to medications,1.9771357530974618,1.7831257581697018,,,,
+4,chunk30k,Neurologic symptoms from medications | Documented rare side effects | Addressing adverse effects in regimens | Hepatotoxicity from methotrexate | Neurogenic complications from drugs,2.055282760619271,1.9125304107441505,,,,
+4,overlap:rerun,,,,0.5595987411487018,0.1651584937654434,0.6084860173577628,0.565076470375061
+4,overlap:shuffle,,,,0.5234026024470771,0.16322601196101946,0.5710280373831775,0.6033481359481812
+4,overlap:chunk30k,,,,0.49655036467573427,0.15728290182938345,0.5287037037037037,0.5674586296081543
+5,original,Neurological effects post-medication | Investigation of new medications | Management of drug interactions | Complications from warfarin combinations | Patient education on drug interactions,1.4990823673679012,1.3228807044423772,,,,
+5,rerun,Variability in responses to pharmacotherapy | Clozapine-induced hypersensitivity reactions | Outcomes following surgical interventions | Radiation-induced fibrosis | Stevens-Johnson syndrome induced by allopurinol,1.4522659118822827,1.2223889132813053,,,,
+5,shuffle,Severe hepatotoxicity from methotrexate | Neurological side effects from lamotrigine | Response to rituximab in lymphoma patients | Neutropenia and agranulocytosis associated with clozapine | Timing of Drug Administration and Its Effects,1.569918677768422,1.320708421820775,,,,
+5,chunk30k,Hepatotoxicity from methotrexate | Aspirin's cardiovascular impact | Infliximab effectiveness for Crohn's disease | Carbamazepine-induced reactions | Skin necrosis from warfarin therapy,1.590055906719902,1.3532771969710136,,,,
+5,overlap:rerun,,,,0.42316258351893093,0.1905847706089799,0.4381568310428456,0.3863976001739502
+5,overlap:shuffle,,,,0.3911559096081938,0.1799136239102979,0.39919354838709675,0.5132811665534973
+5,overlap:chunk30k,,,,0.3813574032286061,0.16188690019330967,0.37521514629948366,0.4009447991847992
+6,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Rare side effects complicating clinical management | Causality assessments for adverse reactions | Hypersensitivity reactions to medications,1.6783250030196821,1.5622873325961386,,,,
+6,rerun,Toxicity related to anticonvulsants | Radiation-induced fibrosis | Drug interactions increasing toxicity | Variability in responses to pharmacotherapy | Evaluating risk factors for treatment-related adverse events,1.667551448362223,1.4186830366842451,,,,
+6,shuffle,Severe Toxicity Events | Chronic Conditions Manifesting during Drug Therapy | Misdiagnosis of drug-induced conditions | Unforeseen complications from long-term treatment | Hypersensitivity reactions to medications,1.741596967070857,1.4702520814790092,,,,
+6,chunk30k,Neurologic symptoms from medications | Documented rare side effects | Addressing adverse effects in regimens | Hepatotoxicity from methotrexate | Neurogenic complications from drugs,1.835855881462182,1.6673229979886959,,,,
+6,overlap:rerun,,,,0.5318051575931232,0.167520223551018,0.5491891891891892,0.5757558345794678
+6,overlap:shuffle,,,,0.5699343724364233,0.15869348735311692,0.5665914221218962,0.6359296441078186
+6,overlap:chunk30k,,,,0.5135666535587888,0.15977247857735674,0.5214132762312634,0.6349281072616577
+7,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Hypersensitivity reactions to medications | Importance of side effect monitoring | Neurological effects post-medication,1.683183020475876,1.5752176283357036,,,,
+7,rerun,Toxicity related to anticonvulsants | Variability in responses to pharmacotherapy | Evaluating risk factors for treatment-related adverse events | Drug interactions increasing toxicity | Radiation-induced fibrosis,1.5823855490347494,1.4148498988363274,,,,
+7,shuffle,Chronic Conditions Manifesting during Drug Therapy | Unforeseen complications from long-term treatment | Misdiagnosis of drug-induced conditions | Severe hepatotoxicity from methotrexate | Stabilization of renal function with ganciclovir,1.7335266167877719,1.5191380573974365,,,,
+7,chunk30k,Neurologic symptoms from medications | Documented rare side effects | Hepatotoxicity from methotrexate | Addressing adverse effects in regimens | Neurogenic complications from drugs,1.7884711815430172,1.5347089812210348,,,,
+7,overlap:rerun,,,,0.5411931818181818,0.1562512274329352,0.5350172215843858,0.5218085646629333
+7,overlap:shuffle,,,,0.4725803348085434,0.15742330461958384,0.4727272727272727,0.46126919984817505
+7,overlap:chunk30k,,,,0.5376502847500527,0.1498232976330208,0.5242937853107345,0.6048831343650818
+8,original,Management of drug interactions | Investigation of new medications | Neurological effects post-medication | Patient education on drug interactions | Skin reactions to medications,1.55753369238986,1.2529399356490862,,,,
+8,rerun,Clozapine-induced hypersensitivity reactions | Variability in responses to pharmacotherapy | Stevens-Johnson syndrome induced by allopurinol | Cautious management of medication interactions | Radiation-induced fibrosis,1.4769397475335886,1.167158105083638,,,,
+8,shuffle,Severe hepatotoxicity from methotrexate | Response to rituximab in lymphoma patients | Neurological side effects from lamotrigine | Chronic Conditions Manifesting during Drug Therapy | Neutropenia and agranulocytosis associated with clozapine,1.6467018307690409,1.2944943623087024,,,,
+8,chunk30k,Hepatotoxicity from methotrexate | Aspirin's cardiovascular impact | Skin necrosis from warfarin therapy | Hypersensitivity reactions to carboplatin | Toxic epidermal necrolysis from ofloxacin,1.6885854622436143,1.415756948784539,,,,
+8,overlap:rerun,,,,0.45574262377062846,0.18525529901823107,0.43391066545123064,0.5959926843643188
+8,overlap:shuffle,,,,0.3614052781980165,0.16882110911816595,0.341987466427932,0.47737473249435425
+8,overlap:chunk30k,,,,0.29587433108924566,0.15147821335697637,0.26437847866419295,0.325247585773468
+9,original,Toxic effects from common medications | Hypersensitivity reactions to medications | Neurologic disturbances post-medication changes | Management of drug interactions | Neurological effects post-medication,1.9331723525124687,1.7822310452646768,,,,
+9,rerun,Toxicity related to anticonvulsants | Variability in responses to pharmacotherapy | Cautious management of medication interactions | Clozapine-induced hypersensitivity reactions | Evaluating risk factors for treatment-related adverse events,1.971390119482552,1.782929001239408,,,,
+9,shuffle,Severe hepatotoxicity from methotrexate | Hypersensitivity reactions to medications | Chronic Conditions Manifesting during Drug Therapy | Misdiagnosis of drug-induced conditions | Evolving understanding of drug toxicity over the course of treatment,1.9818298274526036,1.7398874634556205,,,,
+9,chunk30k,Hepatotoxicity from methotrexate | Neurologic symptoms from medications | Drug interaction risk assessments | Responses to new chemotherapeutics | Addressing adverse effects in regimens,2.026545302492108,1.8711243916862326,,,,
+9,overlap:rerun,,,,0.49912773793370807,0.15855883053784328,0.5431976166832175,0.6055189371109009
+9,overlap:shuffle,,,,0.5197773802424965,0.15685689707749087,0.5589123867069486,0.6371936202049255
+9,overlap:chunk30k,,,,0.5473726114649682,0.15932131998202645,0.5811467444120505,0.648128867149353
+10,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Hypersensitivity reactions to medications | Importance of side effect monitoring | Causality assessments for adverse reactions,1.9761461814912853,1.913633326908019,,,,
+10,rerun,Toxicity related to anticonvulsants | Variability in responses to pharmacotherapy | Evaluating risk factors for treatment-related adverse events | Cautious management of medication interactions | Drug interactions increasing toxicity,1.9386060223953934,1.8682116138263574,,,,
+10,shuffle,Chronic Conditions Manifesting during Drug Therapy | Misdiagnosis of drug-induced conditions | Unforeseen complications from long-term treatment | Severe Toxicity Events | Hypersensitivity reactions to medications,2.022398393080792,1.7970763876000682,,,,
+10,chunk30k,Neurologic symptoms from medications | Addressing adverse effects in regimens | Documented rare side effects | Drug interaction risk assessments | Neurogenic complications from drugs,2.055110111360081,2.0028237896312726,,,,
+10,overlap:rerun,,,,0.5663023303773974,0.15734865809526916,0.6130760986066452,0.5802854299545288
+10,overlap:shuffle,,,,0.5662949194547707,0.15708031080339122,0.6167728237791932,0.6033481359481812
+10,overlap:chunk30k,,,,0.5803534730785039,0.159639312375073,0.624868282402529,0.5679706335067749
+11,original,Toxic effects from common medications | Neurological effects post-medication | Neurologic disturbances post-medication changes | Management of drug interactions | Hypersensitivity reactions to medications,1.5186284764585603,1.4039267111159497,,,,
+11,rerun,Variability in responses to pharmacotherapy | Clozapine-induced hypersensitivity reactions | Toxicity related to anticonvulsants | Radiation-induced fibrosis | Cautious management of medication interactions,1.4361458705583634,1.3004373831761906,,,,
+11,shuffle,Severe hepatotoxicity from methotrexate | Neurological side effects from lamotrigine | Chronic Conditions Manifesting during Drug Therapy | Response to rituximab in lymphoma patients | Misdiagnosis of drug-induced conditions,1.6444142871692644,1.4512849356566455,,,,
+11,chunk30k,Hepatotoxicity from methotrexate | Neurologic symptoms from medications | Aspirin's cardiovascular impact | Drug interaction risk assessments | Infliximab effectiveness for Crohn's disease,1.5900520495256811,1.4466193591347358,,,,
+11,overlap:rerun,,,,0.511049723756906,0.15707205638390861,0.4826904055390702,0.6055188775062561
+11,overlap:shuffle,,,,0.41453541858325665,0.15765379631324897,0.3905540417801998,0.5243061780929565
+11,overlap:chunk30k,,,,0.5061463414634146,0.15825078462971906,0.4731800766283525,0.6481288075447083
+12,original,Management of drug interactions | Toxic effects from common medications | Investigation of new medications | Patient education on drug interactions | Neurologic disturbances post-medication changes,1.503008420933282,1.200497211192891,,,,
+12,rerun,Clozapine-induced hypersensitivity reactions | Cautious management of medication interactions | Toxicity related to anticonvulsants | Variability in responses to pharmacotherapy | Stevens-Johnson syndrome induced by allopurinol,1.4381215660628093,1.2065428684329287,,,,
+12,shuffle,Severe hepatotoxicity from methotrexate | Neurological side effects from lamotrigine | Response to rituximab in lymphoma patients | Chronic Conditions Manifesting during Drug Therapy | Neutropenia and agranulocytosis associated with clozapine,1.6890800138388287,1.3860508133687959,,,,
+12,chunk30k,Hepatotoxicity from methotrexate | Aspirin's cardiovascular impact | Neurologic symptoms from medications | Hypersensitivity reactions to carboplatin | Skin necrosis from warfarin therapy,1.6478991631188804,1.3742601573558468,,,,
+12,overlap:rerun,,,,0.46825115289109615,0.173697969358617,0.4191866527632951,0.6141589283943176
+12,overlap:shuffle,,,,0.3531566096965469,0.16116260078674413,0.3120567375886525,0.4721876084804535
+12,overlap:chunk30k,,,,0.37949836423118866,0.1567749442811286,0.31236897274633124,0.4746669828891754
+13,original,Investigation of new medications | Management of drug interactions | Patient education on drug interactions | Neurological effects post-medication | Skin reactions to medications,1.4951967512098043,1.3373636572134466,,,,
+13,rerun,Clozapine-induced hypersensitivity reactions | Cautious management of medication interactions | Stevens-Johnson syndrome induced by allopurinol | Variability in responses to pharmacotherapy | Radiation-induced fibrosis,1.4852405522827907,1.2783675330406825,,,,
+13,shuffle,Severe hepatotoxicity from methotrexate | Neurological side effects from lamotrigine | Response to rituximab in lymphoma patients | Neutropenia and agranulocytosis associated with clozapine | Stabilization of renal function with ganciclovir,1.651326628699413,1.3645839425721242,,,,
+13,chunk30k,Hepatotoxicity from methotrexate | Aspirin's cardiovascular impact | Carbamazepine-induced reactions | Hypersensitivity reactions to carboplatin | Toxic epidermal necrolysis from ofloxacin,1.7589818492632396,1.5600806588361973,,,,
+13,overlap:rerun,,,,0.4562878278412912,0.18347118373005775,0.4317984361424848,0.5959926843643188
+13,overlap:shuffle,,,,0.30687467855306017,0.15546992796113251,0.2777292576419214,0.3363651633262634
+13,overlap:chunk30k,,,,0.2988826815642458,0.1498909165450561,0.2554300608166811,0.36239975690841675
+14,original,Neurological effects post-medication | Neurologic disturbances post-medication changes | Toxic effects from common medications | Importance of side effect monitoring | Investigation of new medications,1.4274028005323682,1.2420580079814516,,,,
+14,rerun,Variability in responses to pharmacotherapy | Clozapine-induced hypersensitivity reactions | Radiation-induced fibrosis | Outcomes following surgical interventions | Toxicity related to anticonvulsants,1.392989317724217,1.2169868395596417,,,,
+14,shuffle,Severe hepatotoxicity from methotrexate | Neurological side effects from lamotrigine | Response to rituximab in lymphoma patients | Stabilization of renal function with ganciclovir | Chronic Conditions Manifesting during Drug Therapy,1.529935053416092,1.3907465827093417,,,,
+14,chunk30k,Hepatotoxicity from methotrexate | Neurologic symptoms from medications | Aspirin's cardiovascular impact | Infliximab effectiveness for Crohn's disease | Skin necrosis from warfarin therapy,1.5444618043827685,1.4179622351200156,,,,
+14,overlap:rerun,,,,0.41946597760551246,0.1726787604272005,0.40168539325842695,0.43702808022499084
+14,overlap:shuffle,,,,0.3784709700685179,0.1583657709431024,0.33209302325581397,0.44369974732398987
+14,overlap:chunk30k,,,,0.3930959696367251,0.15996830218141633,0.35260663507109,0.5416437387466431
+15,original,Toxic effects from common medications | Neurologic disturbances post-medication changes | Neurological effects post-medication | Management of drug interactions | Hypersensitivity reactions to medications,1.6475607858504877,1.5884454387405367,,,,
+15,rerun,Variability in responses to pharmacotherapy | Toxicity related to anticonvulsants | Cautious management of medication interactions | Clozapine-induced hypersensitivity reactions | Radiation-induced fibrosis,1.555562147204314,1.4772155229261528,,,,
+15,shuffle,Chronic Conditions Manifesting during Drug Therapy | Severe hepatotoxicity from methotrexate | Misdiagnosis of drug-induced conditions | Response to rituximab in lymphoma patients | Stabilization of renal function with ganciclovir,1.6368700995271435,1.470497541600389,,,,
+15,chunk30k,Neurologic symptoms from medications | Hepatotoxicity from methotrexate | Neurogenic complications from drugs | Adverse effect monitoring in chronic medication | Drug interaction risk assessments,1.8900593494956541,1.8033065919115416,,,,
+15,overlap:rerun,,,,0.5034414945919371,0.15676225568326999,0.4938036224976168,0.6055188775062561
+15,overlap:shuffle,,,,0.4251225952470766,0.15501387007823697,0.3944043321299639,0.4932168424129486
+15,overlap:chunk30k,,,,0.5373286970750665,0.15421635107885492,0.5157407407407407,0.6590667963027954

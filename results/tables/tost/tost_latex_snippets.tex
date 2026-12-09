@@ -1,0 +1,28 @@
+% CORRECTED TOST snippets (Schuirmann 1987; alpha=0.05 <=> 95% paired CI in [-Delta, +Delta])
+% DistilRoBERTa, H_bound vs LC, Delta=1.0 pp:
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Dataset} & $\bar{d}$ (pp) & \textbf{95\% CI} & \textbf{TOST $p$} & \textbf{Result ($\Delta{=}1.0$)} \\
+\midrule
+ADE & $+0.30$ & $[-0.21,\, +0.82]$ & $0.011$ & Equival. \\
+AG News & $-0.03$ & $[-0.27,\, +0.21]$ & $6.6e-07$ & Equival. \\
+Amazon & $-0.18$ & $[-0.47,\, +0.11]$ & $3.0e-05$ & Equival. \\
+Civil Comments & $-0.68$ & $[-1.04,\, -0.31]$ & $0.080$ & Not equiv. \\
+IMDB & $-0.19$ & $[-0.82,\, +0.43]$ & $0.015$ & Equival. \\
+Tweet Eval & $-0.08$ & $[-0.51,\, +0.34]$ & $3.8e-04$ & Equival. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% S_bound vs LC, Delta=1.0 (DistilRoBERTa):
+% ADE: d=-0.30, 95% CI [-1.10, +0.51], p_tost=$0.082$, paired_p=0.4399
+% AG News: d=-0.66, 95% CI [-1.11, -0.22], p_tost=$0.132$, paired_p=0.0068
+% Amazon: d=-0.19, 95% CI [-0.44, +0.07], p_tost=$7.5e-06$, paired_p=0.1339
+% Civil Comments: d=-1.03, 95% CI [-1.56, -0.50], p_tost=$1.000$, paired_p=0.0009
+% IMDB: d=-0.22, 95% CI [-0.52, +0.09], p_tost=$8.2e-05$, paired_p=0.1531
+% Tweet Eval: d=-0.41, 95% CI [-1.47, +0.64], p_tost=$0.253$, paired_p=0.4125
+
+% Backbone generalization, H_bound vs LC, Delta=1.0:
+% ModernBERT: 4/6 of 6 equivalent (AG News, Amazon, Civil Comments, IMDB)
+% Qwen3-1.7B-LoRA: 1/6 of 6 equivalent (AG News; LoRA seed variance widens CIs)

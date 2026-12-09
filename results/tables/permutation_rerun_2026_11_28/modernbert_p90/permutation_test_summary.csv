@@ -1,0 +1,7 @@
+dataset,n_runs,n_features_tested,n_features_significant,pct_features_significant,mean_lift,mean_effect_size,combined_p_value_fisher,aggregate_test_statistic,aggregate_p_value,interpretation
+Civil Comments,15,75,75,100.0,3.1619437988431476,45.26099674979032,0.0,16.755820896320962,3.374713141122434e-27,"STRONG: Errors cluster non-randomly (p < 0.001, effect > 2 SD)"
+Amazon,15,75,57,76.0,1.827101802980897,14.765804884814797,0.0,10.077572839332062,7.900748632191093e-16,"STRONG: Errors cluster non-randomly (p < 0.001, effect > 2 SD)"
+AG News,15,75,75,100.0,1.6175506123803112,10.446064543947776,0.0,21.361511818113456,1.1230090664501796e-33,"STRONG: Errors cluster non-randomly (p < 0.001, effect > 2 SD)"
+IMDB,15,75,14,18.666666666666668,0.9142684138146415,-1.1788144989165146,5.8934703672797184e-08,-2.70872857600297,0.9958069615658398,WEAK: Suggestive evidence of clustering (p < 0.05)
+ADE Corpus,15,75,75,100.0,1.9802873360370536,15.05535403046157,0.0,18.44832230019977,1.0608685443663023e-29,"STRONG: Errors cluster non-randomly (p < 0.001, effect > 2 SD)"
+Tweet Eval,15,75,68,90.66666666666666,1.7017815465260875,12.642623800458495,0.0,17.432323859169976,3.2359274408180784e-28,"STRONG: Errors cluster non-randomly (p < 0.001, effect > 2 SD)"

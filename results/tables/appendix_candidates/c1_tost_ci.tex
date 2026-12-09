@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+% Source: results/tables/tost/coordinator_tost_FINAL.csv (= tost/FILL_IN_VALUES.md, the rebuttal's values).
+\caption{Paired accuracy differences from the LC reference (pp, 15 seeds), with 95\% CIs. Under the TOST rule of \citet{schuirmann1987}, Eq.\ applies if and only if the 95\% paired CI lies entirely within $\pm$1 pp. We apply the rule per dataset without multiplicity correction. Among the remaining results, Worse marks a CI entirely below zero. Inc.\ means inconclusive.}
+\label{tab:tost_ci}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{DistilRoBERTa $\mathcal{H}_{bound}$} & \multicolumn{3}{c}{DistilRoBERTa $\mathcal{S}_{bound}$} & \multicolumn{3}{c}{ModernBERT $\mathcal{H}_{bound}$} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+Dataset & $\Delta$ & 95\% CI & & $\Delta$ & 95\% CI & & $\Delta$ & 95\% CI & \\ \midrule
+ADE & $+0.30$ & $[-0.21, +0.81]$ & Eq. & $-0.30$ & $[-1.10, +0.51]$ & Inc. & $+1.18$ & $[-0.53, +2.89]$ & Inc. \\
+Amazon & $-0.18$ & $[-0.47, +0.11]$ & Eq. & $-0.19$ & $[-0.44, +0.07]$ & Eq. & $+0.24$ & $[-0.10, +0.58]$ & Eq. \\
+IMDB & $-0.19$ & $[-0.82, +0.43]$ & Eq. & $-0.22$ & $[-0.52, +0.09]$ & Eq. & $-0.12$ & $[-0.53, +0.30]$ & Eq. \\
+AG News & $-0.03$ & $[-0.27, +0.21]$ & Eq. & $-0.67$ & $[-1.11, -0.21]$ & Worse & $+0.06$ & $[-0.23, +0.35]$ & Eq. \\
+Tweet Eval & $-0.08$ & $[-0.51, +0.34]$ & Eq. & $-0.41$ & $[-1.47, +0.64]$ & Inc. & $-0.42$ & $[-1.78, +0.94]$ & Inc. \\
+Civil Comments & $-0.68$ & $[-1.04, -0.31]$ & Worse & $-1.03$ & $[-1.56, -0.50]$ & Worse & $+0.14$ & $[-0.20, +0.47]$ & Eq. \\
+\bottomrule
+\end{tabular}
+\end{table*}

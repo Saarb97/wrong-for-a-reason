@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering\scriptsize
+% Source: results/tables/chunk_variant/ade_corpus_summary.json (jobs 21982460-63).
+\caption{ADE chunking case study with the original Map-Reduce instruction. Close match is the share of original inventory concepts with name cosine similarity $\geq 0.6$ to a concept in the variant inventory. Held-out lift uses the top five concepts from the pilot ranking by error correlation on the pool. Parentheses give the number of seeds with lift $>1$.}
+\label{tab:chunk_case}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant & Concepts & Close match & Held-out lift \\ \midrule
+Original (4 chunks) & 99 & -- & 1.54$\times$ (15/15) \\
+Re-run, same chunks & 98 & 55\% & 1.45$\times$ (15/15) \\
+Shuffled pool & 99 & 51\% & 1.52$\times$ (15/15) \\
+4$\times$ smaller chunks (13) & 131 & 61\% & 1.62$\times$ (15/15) \\
+\bottomrule
+\end{tabular}
+\end{table}

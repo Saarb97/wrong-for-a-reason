@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+% Sources: weak_tables_a4/weak_label_quality.csv, weak_disagreement.csv, equivalence_rebuttal_rule.csv (A4 v2, 90 weak runs).
+\caption{Weak supervision with Qwen3.5-9B labels (DistilRoBERTa, 15 seeds). The unparsed rate and agreement among parsed labels are percentages. Precision is the percentage of disagreements that are base-model errors. Enrichment is precision divided by the base error rate. The right columns show accuracy differences from LC within the weak runs (pp, 95\% paired CIs).}
+\label{tab:weak_compact}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Dataset & Unparsed & Parsed agr. & Precision & Enrichment & $\mathcal{H}_{bound}$ $\Delta$ & 95\% CI & $\mathcal{S}_{bound}$ $\Delta$ & 95\% CI \\ \midrule
+ADE & 3.7 & 82.8 & 33.7 & 3.1$\times$ & $-0.16$ & $[-0.88, +0.57]$ & $-0.01$ & $[-0.82, +0.81]$ \\
+Amazon & 3.6 & 94.7 & 56.6 & 8.1$\times$ & $+0.19$ & $[-0.10, +0.47]$ & $+0.12$ & $[-0.25, +0.48]$ \\
+IMDB & 4.1 & 92.5 & 51.5 & 5.9$\times$ & $-0.16$ & $[-0.74, +0.42]$ & $-0.16$ & $[-0.56, +0.24]$ \\
+AG News & 2.2 & 93.0 & 25.4 & 5.3$\times$ & $-0.18$ & $[-0.44, +0.08]$ & $-0.33$ & $[-0.56, -0.10]$ \\
+Tweet Eval & 6.7 & 92.5 & 57.5 & 5.7$\times$ & $+0.09$ & $[-0.95, +1.13]$ & $+0.18$ & $[-0.78, +1.14]$ \\
+Civil Comments & 12.5 & 82.2 & 19.9 & 2.9$\times$ & $-0.12$ & $[-0.38, +0.13]$ & $-0.31$ & $[-0.65, +0.02]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering\scriptsize
+% Source: runs/<ds>_<s>{_target500,,_target2000}_static/aug_baselines_summary.csv (15 seeds each); c3_budget.csv.
+\caption{Mean accuracy (\%, 15 seeds) at budgets $B=500$, $1{,}000$, and $2{,}000$. Bold marks the highest accuracy per method and dataset.}
+\label{tab:budget_compact}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Dataset & LC & $\mathcal{S}_{bound}$ & $\mathcal{H}_{bound}$ \\ \midrule
+ADE & 89.4 / \textbf{91.1} / 90.7 & 89.1 / \textbf{90.8} / 90.0 & 89.3 / \textbf{91.4} / 90.3 \\
+Amazon & 93.5 / \textbf{93.9} / 93.5 & 93.4 / \textbf{93.7} / 93.5 & 93.6 / \textbf{93.8} / 93.7 \\
+IMDB & 92.0 / 92.4 / \textbf{92.5} & 91.8 / \textbf{92.2} / 91.2 & 91.9 / 92.2 / \textbf{92.6} \\
+AG News & 96.0 / 96.4 / \textbf{96.7} & \textbf{95.9} / 95.7 / 93.6 & 96.0 / \textbf{96.4} / 95.2 \\
+Tweet Eval & 91.1 / \textbf{91.7} / 90.7 & 91.0 / \textbf{91.3} / 90.0 & 91.5 / \textbf{91.6} / 90.3 \\
+Civil Comments & 93.6 / \textbf{94.1} / \textbf{94.1} & 93.0 / \textbf{93.1} / 91.7 & 93.5 / 93.4 / \textbf{93.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
