@@ -1,0 +1,67 @@
+dataset,column,paper_mean,paper_sd,paper_bold,paper_dagger,new_mean,new_sd,new_best,new_dagger
+ade_corpus,Seed,88.0,1.0,False,False,88.0,0.96,False,False
+ade_corpus,Random,89.3,1.0,False,False,89.68,1.31,False,False
+ade_corpus,CoreSet,88.2,1.0,False,False,,,False,False
+ade_corpus,High Loss,86.3,3.3,False,False,85.13,4.86,False,False
+ade_corpus,Conf Wrong,88.1,1.1,False,False,89.21,0.88,False,False
+ade_corpus,EL2N,88.8,1.5,False,False,89.52,1.31,False,False
+ade_corpus,Least Conf,91.1,1.0,True,False,90.69,0.94,True,False
+ade_corpus,Random+LC,90.2,1.2,False,True,90.6,0.51,False,True
+ade_corpus,S_mass,89.0,2.5,False,True,89.64,1.39,False,False
+ade_corpus,S_bound,89.7,1.0,False,False,90.69,0.93,False,True
+ade_corpus,H_bound,90.5,1.1,False,True,90.54,1.16,False,True
+amazon,Seed,93.0,0.4,False,False,92.96,0.38,False,False
+amazon,Random,93.1,0.4,False,False,92.94,0.63,False,False
+amazon,CoreSet,93.1,0.3,False,False,,,False,False
+amazon,High Loss,90.7,1.4,False,False,90.86,1.22,False,False
+amazon,Conf Wrong,89.5,1.9,False,False,93.25,0.42,False,True
+amazon,EL2N,92.8,0.8,False,False,92.93,0.81,False,True
+amazon,Least Conf,93.5,0.6,False,True,93.43,0.51,False,True
+amazon,Random+LC,93.6,0.5,False,True,93.59,0.51,False,True
+amazon,S_mass,92.4,0.8,False,False,93.46,0.49,False,True
+amazon,S_bound,93.5,0.5,False,True,93.54,0.59,False,True
+amazon,H_bound,93.8,0.2,True,False,93.61,0.42,True,False
+imdb,Seed,91.4,0.5,False,False,91.43,0.53,False,False
+imdb,Random,91.6,0.7,False,False,91.55,0.72,False,False
+imdb,CoreSet,91.7,0.5,False,False,,,False,False
+imdb,High Loss,90.3,1.1,False,False,89.69,1.6,False,False
+imdb,Conf Wrong,91.6,0.4,False,False,91.71,0.63,False,False
+imdb,EL2N,91.8,0.7,False,False,91.59,0.76,False,False
+imdb,Least Conf,92.5,0.4,True,False,92.34,0.52,True,False
+imdb,Random+LC,92.1,0.7,False,True,91.77,1.09,False,True
+imdb,S_mass,91.6,0.8,False,False,91.8,1.35,False,True
+imdb,S_bound,91.8,1.1,False,True,92.18,0.5,False,True
+imdb,H_bound,92.4,0.7,False,True,92.18,0.85,False,True
+agnews,Seed,94.9,0.3,False,False,94.93,0.35,False,False
+agnews,Random,95.3,0.4,False,False,95.15,0.43,False,False
+agnews,CoreSet,95.7,0.4,False,False,,,False,False
+agnews,High Loss,92.0,1.8,False,False,91.87,2.03,False,False
+agnews,Conf Wrong,95.6,0.4,False,False,94.99,0.32,False,False
+agnews,EL2N,95.6,0.5,False,False,95.52,0.45,False,False
+agnews,Least Conf,96.3,0.5,True,False,96.41,0.31,True,False
+agnews,Random+LC,96.0,0.4,False,True,96.05,0.49,False,True
+agnews,S_mass,94.5,0.6,False,False,96.29,0.29,False,True
+agnews,S_bound,95.9,0.5,False,True,96.08,0.4,False,False
+agnews,H_bound,96.2,0.3,False,True,96.23,0.28,False,True
+tweet_eval,Seed,90.5,1.6,False,True,90.48,1.62,False,True
+tweet_eval,Random,91.4,0.9,False,True,91.2,1.3,False,True
+tweet_eval,CoreSet,90.7,1.3,False,True,,,False,False
+tweet_eval,High Loss,90.9,0.7,False,False,89.38,4.39,False,True
+tweet_eval,Conf Wrong,91.2,1.1,False,True,91.51,1.17,True,False
+tweet_eval,EL2N,90.0,2.6,False,True,90.87,1.43,False,True
+tweet_eval,Least Conf,91.7,0.8,True,False,91.06,1.45,False,True
+tweet_eval,Random+LC,91.5,0.8,False,True,91.46,0.63,False,True
+tweet_eval,S_mass,90.6,1.3,False,True,91.21,1.56,False,True
+tweet_eval,S_bound,91.1,1.5,False,True,91.24,1.89,False,True
+tweet_eval,H_bound,91.5,0.9,False,True,91.15,1.15,False,True
+civil_comments,Seed,93.3,0.5,False,False,93.27,0.54,False,False
+civil_comments,Random,93.0,0.8,False,False,92.98,0.81,False,False
+civil_comments,CoreSet,93.0,0.6,False,False,,,False,False
+civil_comments,High Loss,88.3,4.4,False,False,87.24,4.72,False,False
+civil_comments,Conf Wrong,92.8,0.9,False,False,93.2,0.6,False,False
+civil_comments,EL2N,92.3,0.7,False,False,92.26,0.73,False,False
+civil_comments,Least Conf,94.1,0.3,True,False,94.1,0.31,True,False
+civil_comments,Random+LC,93.3,1.0,False,False,93.32,1.02,False,True
+civil_comments,S_mass,91.4,1.7,False,False,93.05,1.05,False,False
+civil_comments,S_bound,93.4,0.9,False,False,93.79,0.56,False,True
+civil_comments,H_bound,93.7,0.5,False,True,93.98,0.27,False,True

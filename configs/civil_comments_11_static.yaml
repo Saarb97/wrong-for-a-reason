@@ -1,0 +1,56 @@
+data:
+  csv_path: IGNORE_IF_OFFICIAL_USED.csv
+  text_col: text
+  label_col: label
+model:
+  name: distilbert/distilroberta-base
+  adapter: hf_bert
+  freeze_encoder: false
+  max_len: 512
+  batch_size: 32
+  epochs: 12
+  lr: 2.0e-05
+  early_patience: 4
+pipe:
+  do_clean: true
+  do_cluster_pipeline: true
+  embeddings_parquet: clusters/full_embeddings.parquet
+  diagnostics_json: clusters/cluster_diagnostics.json
+  embed_recompute: false
+  max_workers: 50
+  max_requests_per_minute: 3000
+  time_window: 62
+  static_llm_features_path: static_llm_features/civil_comments_llm_features.csv
+  umap:
+    enabled: true
+    n_components: 30
+    n_neighbors: 30
+    min_dist: 0.1
+    metric: cosine
+    random_state: 42
+  kmeans:
+    k_list:
+    - 1
+    n_init: 10
+    random_state: 42
+  single_cluster_ablation: true
+  llm_instruction: |
+    Analyze this collection of online comments to identify exactly five main recurring themes.
+    These comments are labeled as toxic or non-toxic. Focus on patterns that might cause
+    classification difficulty, such as: subtle toxicity, sarcasm, contextual insults,
+    identity-based language, aggressive tone without explicit slurs, or benign comments
+    that superficially resemble toxic patterns.
+    Identify semantic patterns that correlate with toxicity detection errors.
+    After identifying the five main themes, expand on each theme by identifying exactly five specific and coherent subthemes
+    that provide more detail and depth. Ensure each theme is accompanied by precisely five subthemes, with no overlaps or omissions.
+    Do not skip or summarize steps, and ensure the output strictly adheres to the required structure.
+  openai_model: gpt-4o-mini
+exp:
+  seed: 52
+  out_dir: runs/civil_comments_11_static
+  official_train_path: data/civil_comments_train.csv
+  official_test_path: data/civil_comments_test.csv
+  train_n: 2000
+  val_n: 1000
+  reuse_saved_splits: true
+  do_augmentation: true

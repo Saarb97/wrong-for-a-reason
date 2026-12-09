@@ -1,0 +1,86 @@
+dataset,feature,seeds,mean_test_lift
+ade_corpus,Hypersensitivity reactions to medications,14,1.2846850855614413
+ade_corpus,Neurologic disturbances post-medication changes,10,1.5622081305332258
+ade_corpus,Toxic effects from common medications,10,1.5462543073684913
+ade_corpus,Investigation of new medications,10,1.2681568810255204
+ade_corpus,Management of drug interactions,6,1.561555646269044
+ade_corpus,Drug interactions exacerbating symptoms,4,1.0436916296865677
+ade_corpus,Causality assessments for adverse reactions,3,1.8105919310309018
+ade_corpus,Neurotoxicity with anticonvulsants,2,1.5759128396400839
+ade_corpus,Complications from warfarin combinations,2,1.5057137767806046
+ade_corpus,Rare disease manifestations,2,1.3741809528844326
+ade_corpus,Skin reactions to medications,2,1.249639296425387
+ade_corpus,Importance of side effect monitoring,1,1.7932769708539709
+ade_corpus,Importance of pharmacokinetic monitoring,1,1.5591012699446434
+ade_corpus,Neurological effects post-medication,1,1.4990138067061145
+ade_corpus,Frequency of administration and compliance,1,1.20351676978183
+ade_corpus,Health observations related to treatments,1,1.109477094537679
+ade_corpus,Monitoring CYP450 interactions,1,0.988045513466801
+amazon,Differing user experiences lead to mixed reviews,15,1.6695788901955646
+amazon,Frustration due to unclear instructions,12,0.8452188734046687
+amazon,Overall shopping experience influences future purchases,11,2.4249902641775196
+amazon,Consumer feedback influencing design iterations,10,1.7879129255361152
+amazon,Product performance needing regular evaluation,8,0.8204370813207293
+amazon,User-friendliness essential for positive interactions,4,1.559162888088022
+amazon,User engagement improved through clear communication,3,1.0143298912972227
+amazon,Return experiences shaping future purchase patterns,2,1.9550365884453091
+amazon,Discovery of defects highlighting quality control issues,2,0.7506752269602277
+amazon,Impact of online reviews on buyer sentiment,1,2.119248816218112
+amazon,User experiences creating personal connections to products,1,1.4323231748110403
+amazon,Emphasis on quality versus price ratio,1,1.1839729913487915
+amazon,Claims on effectiveness not aligning with experiences,1,1.1495293044369386
+amazon,Disappointment in product functionality,1,0.8606393725388876
+amazon,Product quality not matching customer expectations,1,0.6770838456257982
+amazon,Misleading advertising creating buyer's remorse,1,0.4878874920227591
+amazon,Negative experiences driving brand distrust,1,0.4249943334088879
+imdb,Rehashed themes,13,1.3707167291267166
+imdb,Weak narratives,10,0.7376025213171342
+imdb,Overreliance on clichés,9,1.0938033660827475
+imdb,Weak character arcs,9,0.8899938598038227
+imdb,Satisfactory set design,5,1.0393685925186846
+imdb,Boring character arcs,5,0.9504452384574874
+imdb,Powerful performances,5,0.6589464910109175
+imdb,Nostalgic evocations,3,1.0587771552968626
+imdb,Lack of character depth,3,0.8174319825102976
+imdb,Execution quality,2,1.2103295388326991
+imdb,Cultural reflections,2,1.0794270615791848
+imdb,Flawed scripting,2,0.9290913849833833
+imdb,Believability,1,1.0868554093125948
+imdb,Missed exploration opportunities,1,1.0818764064393285
+imdb,Lack of originality,1,1.023323591292744
+imdb,Historical accuracy,1,0.7948068356021541
+imdb,Visual style clarity,1,0.7837287700634565
+imdb,Weak moral implications,1,0.7116560614899663
+imdb,Cumbersome pacing,1,0.5022929450688879
+agnews,Global terrorism concerns,13,1.39472098454905
+agnews,Aid economic implications,12,1.9774997664523317
+agnews,Responses to consumer demands,11,1.3550833657156656
+agnews,Governance issues with insurgents,9,1.3494546454817724
+agnews,Economic policies and governance,7,2.2966593756955547
+agnews,Role of regulatory agencies,5,1.3598787473609328
+agnews,Civilians affected by insurgencies,5,0.8040727062509841
+agnews,Terrorism and security threats,4,1.6061647694251215
+agnews,Terror threats and counterterrorism,3,1.4166312209004477
+agnews,Terrorism's effect on security,3,1.2485650155628227
+agnews,Economic forecasts and strategies,1,2.333560281415622
+agnews,Climate change economic effects,1,1.4879592769040004
+agnews,Market strategy shifts,1,1.2277206397070703
+tweet_eval,Expressions of Frustration,15,0.7046703402123797
+tweet_eval,Frustration over Issues,15,0.6549533301918213
+tweet_eval,Irony in Posts,13,1.3153818730673064
+tweet_eval,Awkward Situations,13,0.6327248680288604
+tweet_eval,Sarcasm in Posts,12,1.2673550799464397
+tweet_eval,Complaints versus Celebration,4,1.0985810957621371
+tweet_eval,Joyful Milestones,3,0.9394754956211195
+civil_comments,Name-calling and personal attacks,15,3.9815187806674386
+civil_comments,Sarcasm and aggressive rhetoric,15,3.5743185012898926
+civil_comments,Demonization of opposing views,12,3.337073447591776
+civil_comments,Critique of identity politics' consequences,11,1.813516155582318
+civil_comments,Reactions to political correctness,5,2.0212674928526475
+civil_comments,Personal belief biases,5,1.7179366466530503
+civil_comments,Political rhetoric's mental health effects,4,2.7380334151673527
+civil_comments,Humor's intersection with political commentary,3,2.0144784761849803
+civil_comments,Toxicity in political discourse,2,2.308605656433367
+civil_comments,Hostility in political discussions,1,2.716702357397253
+civil_comments,Community reactions to mental health issues,1,2.1266662722621072
+civil_comments,Misinformation interpretations,1,1.649649998181988
